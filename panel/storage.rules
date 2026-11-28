@@ -1,12 +1,16 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
+    function panelOwner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && uid == 'HYMvz06CtsTK1ny44VJRNfLXV0K2'
+        && firestore.exists(/databases/(default)/documents/panelAccess/$(uid))
+        && firestore.get(/databases/(default)/documents/panelAccess/$(uid)).data.enabled == true;
+    }
     // Solo la cuenta propietaria del hub puede usar su ruta privada.
     match /panel-private/{uid}/{fileId} {
-      allow read: if request.auth != null && request.auth.uid == uid
-        && uid == 'HYMvz06CtsTK1ny44VJRNfLXV0K2';
-      allow create, update: if request.auth != null && request.auth.uid == uid
-        && uid == 'HYMvz06CtsTK1ny44VJRNfLXV0K2'
+      allow read: if panelOwner(uid);
+      allow create, update: if panelOwner(uid)
         && request.resource.size < 15 * 1024 * 1024
         && request.resource.contentType.matches('image/(png|jpeg|webp|gif)|video/(mp4|webm)|application/pdf|font/(woff2?|otf|ttf)');
       allow delete: if false;

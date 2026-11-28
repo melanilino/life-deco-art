@@ -1,39 +1,358 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
-    // Panel privado: acceso otorgado únicamente desde la administración de Firebase.
-    function panelOwner(uid) {
-      return request.auth != null && request.auth.uid == uid
-        && exists(/databases/$(database)/documents/panelAccess/$(uid))
-        && get(/databases/$(database)/documents/panelAccess/$(uid)).data.enabled == true;
-    }
-    match /panelAccess/{uid} {
-      allow get: if request.auth != null && request.auth.uid == uid;
-      allow list, write: if false;
-    }
-    match /panelData/{uid}/records/{recordId} {
-      allow read: if panelOwner(uid);
-      allow create: if panelOwner(uid)
-        && request.resource.data.id == recordId
-        && request.resource.data.kind in ['clients','products','calculations','quotes','invoices','orders','materials','purchases','movements','payments','expenses','campaigns','content','resources','accounts','tasks'];
-      allow update: if panelOwner(uid)
-        && request.resource.data.id == resource.data.id
-        && request.resource.data.kind == resource.data.kind
-        && !(resource.data.kind in ['payments','movements'])
-        && (!(resource.data.kind in ['invoices','quotes']) || resource.data.status == 'borrador'
-          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reason','approvedAt','updatedAt','resourceIds']));
-      allow delete: if false;
-    }
-    match /panelData/{uid}/meta/{metaId} {
-      allow read: if panelOwner(uid);
-      allow create, update: if panelOwner(uid) && metaId == 'state'
-        && request.resource.data.version is int;
-      allow delete: if false;
-    }
-    match /panelData/{uid}/history/{entryId} {
-      allow read, create: if panelOwner(uid);
-      allow update, delete: if false;
-    }
-    match /{document=**} { allow read, write: if false; }
+ match /databases/{database}/documents {
+  function own(uid) {return request.auth!=null && request.auth.uid==uid && get(/databases/$(database)/documents/panelAccess/$(uid)).data.enabled==true;}
+  function head(uid) {return get(/databases/$(database)/documents/panelData/$(uid)/meta/state).data;}
+  function operation(uid,op) {return get(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)).data;}
+  function progress(uid,op) {return get(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/progress/state).data;}
+  function nextProgress(uid,op) {return getAfter(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/progress/state).data;}
+  function money(n) {return n is int && n>=0 && n<=9007199254740991;}
+  function finite(n) {return n is number && n>=0 && n<=1000000000000;}
+  function day(d) {return d is string && d.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}') && int(d.split('-')[0])>0 && timestamp.date(int(d.split('-')[0]),int(d.split('-')[1]),int(d.split('-')[2])).day()==int(d.split('-')[2]);}
+  function slotValue(d,v) {return d.get('_financialSlot',0)==2 && !('id' in d) ? (d.version<=v?d.value:d.previous) : d;}
+  function live(uid,collection,id,v) {
+   let p=/databases/$(database)/documents/panelData/$(uid)/$(collection)/$(id);
+   return exists(p)?slotValue(get(p).data,v):null;
   }
+  function record(uid,o,id) {return id in o.receipt.after?o.receipt.after[id]:live(uid,'records',id,o.sourceVersion);}
+  function group(uid,op,id) {return get(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/groupWork/$(id)).data;}
+  function nextGroup(uid,op,id) {return getAfter(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/groupWork/$(id)).data;}
+  function leased(uid,op,o) {return head(uid).pendingId==op && head(uid).version==o.sourceVersion;}
+  function counterSchema(d) {return d is map && d.keys().hasAll(['quotes','orders','invoices','purchases']) && d.keys().hasOnly(['quotes','orders','invoices','purchases']) && money(d.quotes)&&money(d.orders)&&money(d.invoices)&&money(d.purchases);}
+  function countersAdvance(d,b) {return d.quotes>=b.quotes && d.orders>=b.orders && d.invoices>=b.invoices && d.purchases>=b.purchases;}
+  function validReceipt(d,op,uid) {
+   return d.keys().hasAll(['id','at','action','target','changed','before','after','actor','version','intent','result'])
+    && d.keys().hasOnly(['id','at','action','target','changed','before','after','actor','version','intent','result'])
+    && d.id==op && d.at is string && d.action is string && d.action.size()>0 && d.target is string
+    && d.version is int && d.version>0 && money(d.version) && d.intent is string && d.intent.matches('[0-9a-f]{64}')
+    && d.actor is map && d.actor.keys().hasOnly(['uid','email']) && d.actor.uid==uid && d.actor.email is string
+    && d.changed is list && d.changed.size()<=450 && d.changed.size()==d.changed.toSet().size()
+    && d.before is map && d.after is map && d.after.keys().toSet()==d.changed.toSet() && d.before.keys().toSet().hasOnly(d.changed)
+    && (d.result==null || (d.result is string && d.result in d.changed));
+  }
+  function distinct(ids) {return ids is list && ids.size()==ids.toSet().size();}
+  function validOperation(uid,op,d) {
+   let h=getAfter(/databases/$(database)/documents/panelData/$(uid)/meta/state).data;
+   let seal=get(/databases/$(database)/documents/panelData/$(uid)/migration/checkpoint).data;
+   return d.keys().hasOnly(['schema','mode','sourceVersion','receipt','groupIds','balanceIds','paymentIds','calcIds','accountIds'])
+    && d.schema==2 && d.mode in ['command','restore','migration'] && money(d.sourceVersion)
+    && validReceipt(d.receipt,op,uid) && d.receipt.version==d.sourceVersion+1 && h.version==d.sourceVersion && h.pendingId==op
+    && distinct(d.groupIds)&&distinct(d.balanceIds)&&distinct(d.paymentIds)&&distinct(d.calcIds)&&distinct(d.accountIds)
+    && d.paymentIds.toSet().hasOnly(d.receipt.changed) && d.calcIds.toSet().hasOnly(d.receipt.changed)&&d.accountIds.toSet().hasOnly(d.receipt.changed)
+    && (d.mode!='migration' || (h.financialContract==0 && seal.sourceVersion==d.sourceVersion && d.receipt.changed.toSet()==seal.recordIds.toSet() && d.receipt.before==d.receipt.after))
+    && (d.mode!='restore' || d.receipt.action=='restore-missing');
+  }
+  function validHead(d) {
+   return d.keys().hasOnly(['version','counters','settings','operationId','financialContract','pendingId'])
+    && money(d.version)&&counterSchema(d.counters)&&d.settings is map && d.operationId is string && d.pendingId is string && d.financialContract in [0,2];
+  }
+  function beginHead(uid,d,b) {
+   let o=getAfter(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(d.pendingId)).data;
+   let seal=get(/databases/$(database)/documents/panelData/$(uid)/migration/checkpoint).data;
+   return b.get('pendingId','')=='' && d.pendingId!='' && d.version==b.version && d.counters==b.counters && d.settings==b.settings
+    && d.operationId==b.get('operationId','') && d.financialContract==b.get('financialContract',0)
+    && !exists(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(d.pendingId))
+    && o.sourceVersion==b.version && o.receipt.version==b.version+1
+    && (b.get('financialContract',0)==2 || (seal.sourceVersion==b.version && (seal.recordIds.size()==0 || o.mode=='migration')));
+  }
+  function finishHead(uid,d,b) {
+   let o=operation(uid,b.pendingId);let p=progress(uid,b.pendingId);
+   let planned=get(/databases/$(database)/documents/panelData/$(uid)/financeHeads/$(b.pendingId)).data;
+   return b.pendingId!='' && p.phase=='ready' && d==planned && d.pendingId=='' && d.financialContract==2 && d.operationId==b.pendingId
+    && d.version==b.version+1 && countersAdvance(d.counters,b.counters)
+    && !exists(/databases/$(database)/documents/panelData/$(uid)/history/$(b.pendingId))
+    && getAfter(/databases/$(database)/documents/panelData/$(uid)/history/$(b.pendingId)).data==o.receipt;
+  }
+  function validPayment(d) {
+   return d.keys().hasAll(['id','kind','name','target','type','direction','amount','date','method'])
+    && d.keys().hasOnly(['id','kind','name','createdAt','updatedAt','target','type','direction','amount','date','method','reference','reason','originalId'])
+    && d.target is string && d.target.size()>0 && d.type in ['payment','refund'] && d.direction in ['income','expense']
+    && money(d.amount)&&d.amount>0 && day(d.date) && d.method is string
+    && (!('reference' in d)||d.reference is string) && (!('reason' in d)||d.reason is string)
+    && (!('originalId' in d)||d.originalId==null||d.originalId is string)
+    && (d.type!='refund'||(d.originalId is string&&d.originalId.size()>0&&d.reason is string&&d.reason.matches('(?s).*\\S.*')));
+  }
+  function validRecord(d,id) {
+   return d is map && d.id==id && d.name is string && d.name.size()>0
+    && d.kind in ['clients','products','calculations','quotes','invoices','orders','materials','suppliers','purchases','movements','payments','expenses','campaigns','content','resources','accounts','tasks']
+    && (!('createdAt' in d)||d.createdAt is string) && (!('updatedAt' in d)||d.updatedAt is string)
+    && (d.kind!='payments'||validPayment(d))
+    && (d.kind!='movements'||(d.materialId is string&&d.materialId.size()>0&&d.sourceId is string&&day(d.date)&&d.quantity is number&&d.quantity!=0&&d.quantity>=-9007199254740991&&d.quantity<=9007199254740991&&(!('unitCost' in d)||(d.unitCost is number&&d.unitCost>=0&&d.unitCost<=9007199254740991))));
+  }
+  function slotShape(d,o,op,recordSlot) {
+   return d._financialSlot==2 && d.version==o.receipt.version && d.operationId==op
+    && (recordSlot?d.keys().hasOnly(['_financialSlot','value','previous','version','operationId','kind','clientId','previousClientId']):d.keys().hasOnly(['_financialSlot','value','previous','version','operationId']));
+  }
+  function calcResult(uid,o,id) {
+   let d=o.receipt.after[id];
+   let c=get(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(o.receipt.id)/calculations/$(id)).data;
+   let discount=d.get('discountType','')=='percent'?math.round(c.subtotal*d.get('discount',0) / 100.0):math.round(d.get('discount',0)*100);
+   let shipping=math.round(d.get('shipping',0)*100);
+   let tax=math.round((c.subtotal-discount)*d.get('taxPercent',0) / 100.0);
+   let total=c.subtotal-discount+shipping+tax;
+   let advance=d.get('advanceType','')=='percent'?math.round(total*d.get('advance',0) / 100.0):math.round(d.get('advance',0)*100);
+   return id in o.calcIds && c.index==d.get('lines',[]).size() && finite(d.get('discount',0))&&finite(d.get('shipping',0))&&finite(d.get('taxPercent',0))&&finite(d.get('advance',0))
+    && money(discount)&&discount<=c.subtotal&&money(shipping)&&money(tax)&&money(total)&&money(advance)&&advance<=total?{'subtotal':c.subtotal,'discount':discount,'shipping':shipping,'tax':tax,'total':total,'advance':advance}:{'total':-1};
+  }
+  function calcTotal(uid,o,id) {return calcResult(uid,o,id).total;}
+  function newTotal(uid,o,t,oldGroup) {
+   return !(t.id in o.receipt.after)?(t.kind in ['orders','invoices']?oldGroup.components:{'total':oldGroup.totalCents})
+    : t.kind=='purchases'?{'total':finite(t.get('total',0))?math.round(t.get('total',0)*100):-1}
+    : t.kind=='expenses'?{'total':finite(t.get('amount',0))?math.round(t.get('amount',0)*100):-1}:calcResult(uid,o,t.id);
+  }
+  function pointerValid(o,id,next,old) {
+   return next is string && (next==old || ((old=='' || (old in o.receipt.after && o.receipt.after[old].status=='anulada'))
+    && (next=='' || (next in o.receipt.after && o.receipt.after[next].kind=='invoices'&&o.receipt.after[next].advanceOrderId==id&&!(o.receipt.after[next].status in ['borrador','anulada'])))));
+  }
+  function groupInit(uid,op,id,d) {
+   let o=operation(uid,op);let p=progress(uid,op);let t=record(uid,o,id);
+   let previous=o.mode=='migration'?null:live(uid,'financeGroups',id,o.sourceVersion);
+   let old=previous==null?{'paidCents':0,'refundedCents':0,'currentInvoiceId':'','totalCents':0,'lastPaymentDate':''}:previous;
+   let calculation=newTotal(uid,o,t,old);
+   return leased(uid,op,o)&&p.phase=='groups'&&p.prepared<o.groupIds.size()&&o.groupIds[p.prepared]==id&&nextProgress(uid,op).prepared==p.prepared+1
+    && d.keys().hasOnly(['schema','targetId','kind','direction','totalCents','components','paidCents','refundedCents','linkedOrderId','currentInvoiceId','lastPaymentDate','lastPaymentId'])
+    && t.kind in ['orders','invoices','purchases','expenses'] && d.schema==2&&d.targetId==id&&d.kind==t.kind
+    && d.direction==((t.kind in ['orders','invoices']||t.get('direction','')=='income')?'income':'expense')
+    && money(d.totalCents)&&d.totalCents==calculation.total&&d.components==(t.kind in ['orders','invoices']?calculation:null)&&d.paidCents==old.paidCents&&d.refundedCents==old.refundedCents&&d.lastPaymentDate==old.lastPaymentDate&&d.lastPaymentId==''
+    && d.linkedOrderId==(t.kind=='invoices'?t.get('advanceOrderId',''):'')
+    && (t.kind!='orders'?d.currentInvoiceId=='':pointerValid(o,id,d.currentInvoiceId,old.currentInvoiceId));
+  }
+  function paymentOf(o,p) {return o.receipt.after[o.paymentIds[p.paid]];}
+  function paymentAllowed(uid,op,o,pay) {
+   let t=record(uid,o,pay.target);let g=group(uid,op,pay.target);let origin=pay.type=='refund'?record(uid,o,pay.originalId):pay;
+   return validPayment(pay) && pay.id in o.paymentIds && pay.target in o.groupIds && pay.direction==g.direction
+    && t.kind in ['orders','invoices','purchases','expenses'] && (t.kind!='expenses'||t.get('recordType','')=='finance-entry')
+    && (o.mode=='migration'||!(pay.id in o.receipt.before))
+    && (pay.type=='refund'?origin.kind=='payments'&&origin.type=='payment'&&origin.target==pay.target&&pay.date>=origin.date
+     : pay.get('originalId',null) in [null,''] && (o.mode=='migration'||(o.mode=='restore'&&!(pay.target in o.receipt.before)&&live(uid,'records',pay.target,o.sourceVersion)==null)
+       || (!(t.get('status','') in ['borrador','anulada','cancelado'])&&(t.kind!='orders'||g.currentInvoiceId==''))));
+  }
+  function withinBalance(uid,op,g) {
+   let linked=g.linkedOrderId==''?{'paidCents':0,'refundedCents':0}:group(uid,op,g.linkedOrderId);
+   return g.paidCents-g.refundedCents+linked.paidCents-linked.refundedCents<=g.totalCents;
+  }
+  function groupPayment(uid,op,id,d) {
+   let o=operation(uid,op);let p=progress(uid,op);let pay=paymentOf(o,p);
+   return leased(uid,op,o)&&p.phase=='payments'&&pay.target==id&&paymentAllowed(uid,op,o,pay)&&nextProgress(uid,op).paid==p.paid+1
+    && d.diff(resource.data).affectedKeys().hasOnly(['paidCents','refundedCents','lastPaymentDate','lastPaymentId'])&&d.lastPaymentId==pay.id
+    && d.lastPaymentDate==(pay.type=='payment'&&pay.date>resource.data.lastPaymentDate?pay.date:resource.data.lastPaymentDate)
+    && d.paidCents==resource.data.paidCents+(pay.type=='payment'?pay.amount:0)&&d.refundedCents==resource.data.refundedCents+(pay.type=='refund'?pay.amount:0)
+    && money(d.paidCents)&&money(d.refundedCents)&&d.refundedCents<=d.paidCents&&(pay.type!='payment'||withinBalance(uid,op,d));
+  }
+  function balancePayment(uid,op,id,d,creating) {
+   let o=operation(uid,op);let p=progress(uid,op);let pay=paymentOf(o,p);let original=pay.type=='payment'?pay:record(uid,o,pay.originalId);
+   let prior=creating?live(uid,'paymentBalances',id,o.sourceVersion):resource.data;
+   let before=prior==null?{'refundedCents':0,'amountCents':original.amount}:prior;
+   return leased(uid,op,o)&&p.phase=='payments'&&id in o.balanceIds&&id==(pay.type=='payment'?pay.id:pay.originalId)&&nextProgress(uid,op).paid==p.paid+1
+    && d.keys().hasOnly(['schema','paymentId','groupId','amountCents','refundedCents','lastPaymentId'])&&d.schema==2&&d.paymentId==id&&d.groupId==pay.target&&d.amountCents==original.amount&&d.lastPaymentId==pay.id
+    && money(d.amountCents)&&d.amountCents>0&&money(d.refundedCents)&&d.refundedCents<=d.amountCents
+    && (pay.type=='payment'?creating&&prior==null&&d.refundedCents==0:d.refundedCents==before.refundedCents+pay.amount&&original.type=='payment'&&original.target==pay.target&&pay.date>=original.date);
+  }
+  function invoiceLink(uid,op,o,d) {
+   let order=record(uid,o,d.advanceOrderId);let g=group(uid,op,d.advanceOrderId);
+   let previous=o.receipt.before.get(d.id,{});
+   let established=previous.get('advanceOrderId','')==d.advanceOrderId&&!(previous.get('status','borrador') in ['borrador','anulada']);
+   return d.advanceOrderId in o.groupIds&&order.kind=='orders'&&order.clientId==d.clientId
+    && (d.status=='borrador'||(d.status=='anulada'?g.currentInvoiceId!=d.id:((established||o.mode in ['migration','restore']||!(order.status in ['borrador','cancelado']))&&g.currentInvoiceId==d.id)));
+  }
+  function orderEdit(uid,op,o,d,b) {
+   let previous=live(uid,'financeGroups',d.id,o.sourceVersion);let g=group(uid,op,d.id);
+   return previous==null||((previous.paidCents==previous.refundedCents||(d.clientId==b.clientId&&d.get('quoteId','')==b.get('quoteId','')&&g.totalCents>=previous.paidCents-previous.refundedCents))
+    && (previous.currentInvoiceId==''||(d.clientId==b.clientId&&d.get('quoteId','')==b.get('quoteId','')&&g.components==previous.components))
+    && (b.get('quoteId','')==''||g.components==previous.components));
+  }
+  function recordFinancial(uid,op,o,id,d,b) {
+   let g=d.kind in ['orders','invoices','purchases','expenses']?group(uid,op,id):null;
+   return (d.kind!='payments'||(id in o.paymentIds&&get(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/paymentProofs/$(id)).data.paymentId==id))
+    && (!(d.kind in ['orders','invoices','purchases','expenses'])||(id in o.groupIds&&g.targetId==id))
+    && (d.kind!='invoices'||d.get('advanceOrderId','')==''||invoiceLink(uid,op,o,d))
+    && (d.kind!='orders'||b==null||orderEdit(uid,op,o,d,b))
+    && (d.kind!='purchases'||b==null||(b.get('confirmed',false)?d.diff(b).affectedKeys().hasOnly(['updatedAt','resourceIds']):g.paidCents==0||d.diff(b).affectedKeys().hasOnly(['confirmed','status','allocations','receivedAt','updatedAt','resourceIds'])))
+    && (d.kind!='expenses'||b==null||b.get('recordType','')!='finance-entry'||d.diff(b).affectedKeys().hasOnly(['subscriptionId','subscriptionPeriod','updatedAt','resourceIds']))
+    && (d.kind!='accounts'||accountCertified(uid,op,o,id,d,b))
+    && (d.kind!='expenses'||b==null||b.get('subscriptionId','')==''||(d.get('subscriptionId','')==b.subscriptionId&&d.get('subscriptionPeriod','')==b.subscriptionPeriod))
+    && (d.kind!='expenses'||d.get('subscriptionId','')==''||(b!=null&&b.get('subscriptionId','')==d.subscriptionId&&b.get('subscriptionPeriod','')==d.subscriptionPeriod)||expenseCertified(uid,op,id,d,b));
+  }
+  function accountCertified(uid,op,o,id,d,b) {
+   return id in o.accountIds && d.get('charges',[]) is list
+    && get(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/accountWork/$(id)).data.index==d.get('charges',[]).size()
+    && (b==null||d.get('charges',[]).hasAll(b.get('charges',[])));
+  }
+  function expenseCertified(uid,op,id,d,b) {
+   let proof=get(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/chargeProofs/$(id)).data;
+   return b!=null&&b.get('subscriptionId','')==d.subscriptionId&&b.get('subscriptionPeriod','')==d.subscriptionPeriod
+    ||proof.expenseId==id&&proof.accountId==d.subscriptionId&&proof.period==d.subscriptionPeriod;
+  }
+  function chargeValid(uid,op,o,id,c) {
+   let expense=record(uid,o,c.expenseId);
+   let g=c.expenseId in o.groupIds?group(uid,op,c.expenseId):live(uid,'financeGroups',c.expenseId,o.sourceVersion);
+   let historic=o.mode in ['migration','restore']||o.receipt.before.get(id,{}).get('charges',[]).hasAny([c]);
+   let converted=math.round(c.amount*(c.currency=='DOP'?1:c.rate)*100) / 100.0;
+   return c.keys().hasOnly(['id','period','date','amount','currency','rate','rateDate','dopAmount','expenseId','at'])&&day(c.period)&&day(c.date)
+    && finite(c.amount)&&c.amount>0&&finite(c.rate)&&c.rate>0&&finite(c.dopAmount)&&c.dopAmount>0
+    && c.currency in ['DOP','USD','EUR','CAD','GBP','MXN']&&(c.currency=='DOP'?c.rate==1:day(c.rateDate))
+    && c.dopAmount==converted&&expense.kind=='expenses'&&expense.recordType=='finance-entry'&&expense.direction=='expense'
+    && expense.subscriptionId==id&&expense.subscriptionPeriod==c.period&&math.round(expense.amount*100)==math.round(c.dopAmount*100)
+    && (historic||(g.paidCents-g.refundedCents==g.totalCents&&c.date==g.lastPaymentDate));
+  }
+  function accountStep(uid,op,id,d) {
+   let o=operation(uid,op);let account=o.receipt.after[id];let i=resource.data.index;let c=account.charges[i];
+   return leased(uid,op,o)&&progress(uid,op).phase=='records'&&id in o.accountIds&&d=={'index':i+1}&&i<account.charges.size()
+    && chargeValid(uid,op,o,id,c)
+    && getAfter(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/chargeProofs/$(c.expenseId)).data=={'accountId':id,'index':i,'expenseId':c.expenseId,'period':c.period}
+    && periodMatches(uid,id,c);
+  }
+  function periodMatches(uid,id,c) {let d=getAfter(/databases/$(database)/documents/panelData/$(uid)/subscriptionPeriods/$(id+'_'+c.period)).data;return d.accountId==id&&d.period==c.period&&d.expenseId==c.expenseId;}
+  function numberRoot(d) {return d.kind=='quotes'?(d.get('rootId',null)==null?d.id:d.rootId):d.id;}
+  function numbered(d) {return d.kind in ['quotes','orders','invoices','purchases'];}
+  function numberValid(uid,o,d,b) {
+   let parts=d.number.split('-');let n=int(parts[1]);
+   let index=getAfter(/databases/$(database)/documents/panelData/$(uid)/financialNumbers/$(d.kind+'-'+string(n))).data;
+   let planned=get(/databases/$(database)/documents/panelData/$(uid)/financeHeads/$(o.receipt.id)).data;
+   return parts.size()==2&&parts[0]==(d.kind=='quotes'?'COT':d.kind=='orders'?'PED':d.kind=='invoices'?'FAC':'COM')&&n>0&&n<=planned.counters[d.kind]
+    && index.kind==d.kind&&index.number==n&&index.rootId==numberRoot(d)&&(b==null||d.number==b.number)
+    && (b!=null||o.mode in ['restore','migration']||n>head(uid).counters[d.kind]||(d.kind=='quotes'&&record(uid,o,numberRoot(d)).number==d.number));
+  }
+  function recordCheck(uid,op,id) {
+   let o=operation(uid,op);let p=progress(uid,op);let previous=live(uid,'records',id,o.sourceVersion);let d=o.receipt.after[id];
+   return leased(uid,op,o)&&p.phase=='records'&&p.records<o.receipt.changed.size()&&o.receipt.changed[p.records]==id
+    && o.receipt.before.get(id,null)==previous&&validRecord(d,id)&&(previous==null||d.kind==previous.kind)
+    && (previous==null||previous.kind!='invoices'||previous.status=='borrador'||d.status==previous.status||d.status=='anulada')
+    && (o.mode=='migration'?d==previous:((previous==null||!(previous.kind in ['payments','movements']))
+      && (previous==null||!(previous.kind in ['quotes','invoices'])||previous.status=='borrador'||d.diff(previous).affectedKeys().hasOnly(['status','reason','approvedAt','updatedAt','resourceIds']))))
+    ;
+  }
+  function financialProof(uid,op,id) {
+   let o=operation(uid,op);let p=progress(uid,op);let d=o.receipt.after[id];let b=o.receipt.before.get(id,null);
+   return leased(uid,op,o)&&p.phase=='records'&&p.records<o.receipt.changed.size()&&o.receipt.changed[p.records]==id&&recordFinancial(uid,op,o,id,d,b);
+  }
+  function numberProof(uid,op,id) {
+   let o=operation(uid,op);let p=progress(uid,op);let d=o.receipt.after[id];let b=o.receipt.before.get(id,null);
+   return leased(uid,op,o)&&p.phase=='records'&&p.records<o.receipt.changed.size()&&o.receipt.changed[p.records]==id&&numbered(d)
+    && (d.kind=='purchases'||record(uid,o,d.clientId).kind=='clients')&&(d.kind!='quotes'||calcTotal(uid,o,id)>=0)&&numberValid(uid,o,d,b);
+  }
+  function stageRecord(uid,id,d,b) {
+   let op=d.operationId;let o=operation(uid,op);let p=progress(uid,op);let previous=b==null?null:slotValue(b,o.sourceVersion);
+   return leased(uid,op,o)&&p.phase=='records'&&p.records<o.receipt.changed.size()&&o.receipt.changed[p.records]==id&&nextProgress(uid,op).records==p.records+1
+    && slotShape(d,o,op,true)&&d.value==o.receipt.after[id]&&d.previous==previous&&o.receipt.before.get(id,null)==previous
+    && get(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/recordProofs/$(id)).data.recordId==id
+    && (!(d.value.kind in ['orders','invoices','purchases','expenses','payments','accounts'])||get(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/financialProofs/$(id)).data.recordId==id)
+    && (!numbered(d.value)||get(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/numberProofs/$(id)).data.recordId==id)
+    && d.kind==d.value.kind&&d.clientId==d.value.get('clientId','')&&d.previousClientId==(previous==null?'':previous.get('clientId',''));
+  }
+  function stagedGroup(uid,op,o,id) {
+   let g=group(uid,op,id);let linked=g.linkedOrderId==''?{'paidCents':0,'refundedCents':0}:group(uid,op,g.linkedOrderId);
+   let effective=g.paidCents-g.refundedCents+linked.paidCents-linked.refundedCents;
+   return money(effective)&&(effective<=g.totalCents||(record(uid,o,id).kind=='invoices'&&((record(uid,o,id).status=='borrador'&&g.paidCents==g.refundedCents)||(record(uid,o,id).status=='anulada'&&g.paidCents-g.refundedCents<=g.totalCents))));
+  }
+  function balanceSummary(d,w) {return d.keys().hasOnly(['schema','paymentId','groupId','amountCents','refundedCents'])&&d.schema==w.schema&&d.paymentId==w.paymentId&&d.groupId==w.groupId&&d.amountCents==w.amountCents&&d.refundedCents==w.refundedCents;}
+  function groupNumbers(uid,op,g) {
+   let linked=g.linkedOrderId==''?{'paidCents':0,'refundedCents':0}:group(uid,op,g.linkedOrderId);
+   return g.effectivePaidCents==g.paidCents-g.refundedCents+linked.paidCents-linked.refundedCents&&g.balanceCents==g.totalCents-g.effectivePaidCents;
+  }
+  function stageSummary(uid,collection,id,d,b) {
+   let op=d.operationId;let o=operation(uid,op);let p=progress(uid,op);let groups=collection=='financeGroups';
+   let index=groups?p.groups:p.balances;let ids=groups?o.groupIds:o.balanceIds;
+   let work=groups?group(uid,op,id):get(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/balanceWork/$(id)).data;
+   return leased(uid,op,o)&&p.phase==(groups?'groups-final':'balances')&&index<ids.size()&&ids[index]==id
+    && (groups?nextProgress(uid,op).groups==index+1:nextProgress(uid,op).balances==index+1)&&slotShape(d,o,op,false)&&d.previous==(b==null?null:slotValue(b,o.sourceVersion))
+    && (groups?stagedGroup(uid,op,o,id)&&d.value.diff(work).affectedKeys().hasOnly(['lastPaymentId'])&&!('lastPaymentId' in d.value):balanceSummary(d.value,work));
+  }
+  function phaseAdvance(o,p,to) {
+   return (p.phase=='groups'&&to=='payments'&&p.prepared==o.groupIds.size())||(p.phase=='payments'&&to=='records'&&p.paid==o.paymentIds.size())
+    ||(p.phase=='records'&&to=='groups-final'&&p.records==o.receipt.changed.size())||(p.phase=='groups-final'&&to=='balances'&&p.groups==o.groupIds.size())||(p.phase=='balances'&&to=='ready'&&p.balances==o.balanceIds.size());
+  }
+  function paymentProgress(uid,op,o,p) {
+   let pay=paymentOf(o,p);let balanceId=pay.type=='payment'?pay.id:pay.originalId;
+   return getAfter(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/paymentProofs/$(pay.id)).data=={'index':p.paid,'paymentId':pay.id}
+    && nextGroup(uid,op,pay.target).lastPaymentId==pay.id&&getAfter(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/balanceWork/$(balanceId)).data.lastPaymentId==pay.id;
+  }
+  function progressCount(uid,op,o,b,d) {
+   return (b.phase=='groups'&&d.diff(b).affectedKeys().hasOnly(['prepared'])&&d.prepared==b.prepared+1&&b.prepared<o.groupIds.size()&&nextGroup(uid,op,o.groupIds[b.prepared]).targetId==o.groupIds[b.prepared])
+    ||(b.phase=='payments'&&d.diff(b).affectedKeys().hasOnly(['paid'])&&d.paid==b.paid+1&&b.paid<o.paymentIds.size()&&paymentProgress(uid,op,o,b))
+    ||(b.phase=='records'&&d.diff(b).affectedKeys().hasOnly(['records'])&&d.records==b.records+1&&b.records<o.receipt.changed.size()&&getAfter(/databases/$(database)/documents/panelData/$(uid)/records/$(o.receipt.changed[b.records])).data.operationId==op)
+    ||(b.phase=='groups-final'&&d.diff(b).affectedKeys().hasOnly(['groups'])&&d.groups==b.groups+1&&b.groups<o.groupIds.size()&&getAfter(/databases/$(database)/documents/panelData/$(uid)/financeGroups/$(o.groupIds[b.groups])).data.operationId==op)
+    ||(b.phase=='balances'&&d.diff(b).affectedKeys().hasOnly(['balances'])&&d.balances==b.balances+1&&b.balances<o.balanceIds.size()&&getAfter(/databases/$(database)/documents/panelData/$(uid)/paymentBalances/$(o.balanceIds[b.balances])).data.operationId==op);
+  }
+  function progressStep(uid,op,d) {let o=operation(uid,op);let b=resource.data;return leased(uid,op,o)&&d.keys()==b.keys()&&(b.phase=='aborting'?rollbackProgress(uid,op,o,b,d):d.phase=='aborting'?d.diff(b).affectedKeys().hasOnly(['phase']):d.phase==b.phase?progressCount(uid,op,o,b,d):d.diff(b).affectedKeys().hasOnly(['phase'])&&phaseAdvance(o,b,d.phase));}
+  function calculationStep(uid,op,id,d) {
+   let o=operation(uid,op);let lines=o.receipt.after[id].get('lines',[]);let i=resource.data.index;let line=lines[i];let amount=math.round(line.get('quantity',0)*math.round(line.get('price',0)*100));
+   return leased(uid,op,o)&&progress(uid,op).phase=='groups'&&id in o.calcIds&&i<lines.size()&&d.keys().hasOnly(['index','subtotal'])&&d.index==i+1
+    && finite(line.get('quantity',0))&&finite(line.get('price',0))&&money(amount)&&money(d.subtotal)&&d.subtotal==resource.data.subtotal+amount;
+  }
+  function paymentProof(uid,op,id,d) {let o=operation(uid,op);let p=progress(uid,op);return leased(uid,op,o)&&p.phase=='payments'&&p.paid<o.paymentIds.size()&&o.paymentIds[p.paid]==id&&d=={'index':p.paid,'paymentId':id}&&nextProgress(uid,op).paid==p.paid+1&&paymentProgress(uid,op,o,p);}
+  function numberIndex(uid,id,d) {
+   let h=head(uid);let o=operation(uid,h.pendingId);let r=record(uid,o,d.rootId);
+   return leased(uid,h.pendingId,o)&&progress(uid,h.pendingId).phase=='records'&&numbered(r)&&d.keys().hasOnly(['kind','number','rootId','reservedBy'])
+    && d.kind==r.kind&&d.number==int(r.number.split('-')[1])&&id==r.kind+'-'+string(d.number)&&d.rootId==numberRoot(r)&&d.reservedBy==h.pendingId;
+  }
+  match /panelAccess/{uid} {allow get:if request.auth!=null&&request.auth.uid==uid;allow list,write:if false;}
+  match /panelData/{uid}/migration/{id} {allow read:if own(uid);allow write:if false;}
+  match /panelData/{uid}/meta/state {
+   allow read:if own(uid);
+   allow create:if own(uid)&&validHead(request.resource.data)&&beginHead(uid,request.resource.data,{'version':0,'counters':{'quotes':0,'orders':0,'invoices':0,'purchases':0},'settings':request.resource.data.settings});
+   allow update:if own(uid)&&validHead(request.resource.data)&&(beginHead(uid,request.resource.data,resource.data)||finishHead(uid,request.resource.data,resource.data)||abortHead(uid,request.resource.data,resource.data));
+  }
+  match /panelData/{uid}/financeOperations/{op} {
+   allow read:if own(uid);allow create:if own(uid)&&validOperation(uid,op,request.resource.data);
+   match /progress/state {allow read:if own(uid);allow create:if own(uid)&&request.resource.data=={'phase':'groups','prepared':0,'paid':0,'records':0,'groups':0,'balances':0}&&getAfter(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)).data.receipt.id==op;allow update:if own(uid)&&progressStep(uid,op,request.resource.data);}
+   match /calculations/{id} {allow read:if own(uid);allow create:if own(uid)&&leased(uid,op,operation(uid,op))&&progress(uid,op).phase=='groups'&&id in operation(uid,op).calcIds&&request.resource.data=={'index':0,'subtotal':0};allow update:if own(uid)&&calculationStep(uid,op,id,request.resource.data);}
+   match /groupWork/{id} {allow read:if own(uid);allow create:if own(uid)&&groupInit(uid,op,id,request.resource.data);allow update:if own(uid)&&groupPayment(uid,op,id,request.resource.data);}
+   match /balanceWork/{id} {allow read:if own(uid);allow create:if own(uid)&&balancePayment(uid,op,id,request.resource.data,true);allow update:if own(uid)&&balancePayment(uid,op,id,request.resource.data,false);}
+   match /paymentProofs/{id} {allow read:if own(uid);allow create:if own(uid)&&paymentProof(uid,op,id,request.resource.data);}
+   match /recordProofs/{id} {allow read:if own(uid);allow create:if own(uid)&&request.resource.data=={'recordId':id}&&recordCheck(uid,op,id);}
+   match /financialProofs/{id} {allow read:if own(uid);allow create:if own(uid)&&request.resource.data=={'recordId':id}&&financialProof(uid,op,id);}
+   match /numberProofs/{id} {allow read:if own(uid);allow create:if own(uid)&&request.resource.data=={'recordId':id}&&numberProof(uid,op,id);}
+   match /accountWork/{id} {allow read:if own(uid);allow create:if own(uid)&&leased(uid,op,operation(uid,op))&&progress(uid,op).phase=='records'&&id in operation(uid,op).accountIds&&request.resource.data=={'index':0};allow update:if own(uid)&&accountStep(uid,op,id,request.resource.data);}
+   match /chargeProofs/{id} {allow read:if own(uid);allow create:if own(uid)&&chargeProof(uid,op,id,request.resource.data);}
+  }
+  function chargeProof(uid,op,id,d) {
+   let o=operation(uid,op);let account=o.receipt.after[d.accountId];let i=get(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/accountWork/$(d.accountId)).data.index;
+   return leased(uid,op,o)&&progress(uid,op).phase=='records'&&d.accountId in o.accountIds&&d=={'accountId':d.accountId,'index':i,'expenseId':id,'period':account.charges[i].period}
+    && account.charges[i].expenseId==id&&getAfter(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)/accountWork/$(d.accountId)).data.index==i+1;
+  }
+  match /panelData/{uid}/subscriptionPeriods/{id} {
+   allow read:if own(uid);allow create:if own(uid)&&subscriptionPeriod(uid,id,request.resource.data);allow update:if own(uid)&&(request.resource.data==resource.data||reusePeriod(uid,id,request.resource.data));
+  }
+  function subscriptionPeriod(uid,id,d) {
+   let h=head(uid);let o=operation(uid,h.pendingId);let i=get(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(h.pendingId)/accountWork/$(d.accountId)).data.index;
+   let c=o.receipt.after[d.accountId].charges[i];
+   return leased(uid,h.pendingId,o)&&progress(uid,h.pendingId).phase=='records'&&d.keys().hasOnly(['accountId','period','expenseId','reservedBy'])&&id==d.accountId+'_'+c.period&&d.period==c.period&&d.expenseId==c.expenseId&&d.reservedBy==h.pendingId;
+  }
+  match /panelData/{uid}/financeHeads/{op} {allow read:if own(uid);allow create:if own(uid)&&validHead(request.resource.data)&&request.resource.data.financialContract==2&&request.resource.data.pendingId==''&&request.resource.data.operationId==op&&request.resource.data.version==getAfter(/databases/$(database)/documents/panelData/$(uid)/financeOperations/$(op)).data.receipt.version&&countersAdvance(request.resource.data.counters,getAfter(/databases/$(database)/documents/panelData/$(uid)/meta/state).data.counters);}
+  match /panelData/{uid}/records/{id} {allow read:if own(uid);allow create:if own(uid)&&stageRecord(uid,id,request.resource.data,null);allow update:if own(uid)&&(stageRecord(uid,id,request.resource.data,resource.data)||rollbackSlot(uid,'records',id,request.resource.data));allow delete:if own(uid)&&rollbackSlot(uid,'records',id,null);}
+  match /panelData/{uid}/financeGroups/{id} {allow read:if own(uid);allow create:if own(uid)&&stageSummary(uid,'financeGroups',id,request.resource.data,null);allow update:if own(uid)&&(stageSummary(uid,'financeGroups',id,request.resource.data,resource.data)||rollbackSlot(uid,'financeGroups',id,request.resource.data));allow delete:if own(uid)&&rollbackSlot(uid,'financeGroups',id,null);}
+  match /panelData/{uid}/paymentBalances/{id} {allow read:if own(uid);allow create:if own(uid)&&stageSummary(uid,'paymentBalances',id,request.resource.data,null);allow update:if own(uid)&&(stageSummary(uid,'paymentBalances',id,request.resource.data,resource.data)||rollbackSlot(uid,'paymentBalances',id,request.resource.data));allow delete:if own(uid)&&rollbackSlot(uid,'paymentBalances',id,null);}
+  match /panelData/{uid}/financialNumbers/{id} {allow read:if own(uid);allow create:if own(uid)&&numberIndex(uid,id,request.resource.data);allow update:if own(uid)&&(request.resource.data==resource.data||reuseNumber(uid,id,request.resource.data));}
+  match /panelData/{uid}/history/{id} {allow read:if own(uid);allow create:if own(uid)&&request.resource.data==operation(uid,id).receipt&&progress(uid,id).phase=='ready'&&getAfter(/databases/$(database)/documents/panelData/$(uid)/meta/state).data.operationId==id&&getAfter(/databases/$(database)/documents/panelData/$(uid)/meta/state).data.version==request.resource.data.version;}
+  function reuseNumber(uid,id,d) {
+   let h=head(uid);let previous=resource.data;
+   return progress(uid,previous.reservedBy).phase=='aborted'&&live(uid,'records',previous.rootId,h.version)==null&&numberIndex(uid,id,d);
+  }
+  function reusePeriod(uid,id,d) {
+   let h=head(uid);let previous=resource.data;let expense=live(uid,'records',previous.expenseId,h.version);
+   return progress(uid,previous.reservedBy).phase=='aborted'&&(expense==null||expense.get('subscriptionId','')!=previous.accountId||expense.get('subscriptionPeriod','')!=previous.period)&&subscriptionPeriod(uid,id,d);
+  }
+  function rollbackKey(o,p,collection) {return collection=='paymentBalances'?o.balanceIds[p.balances-1]:collection=='financeGroups'?o.groupIds[p.groups-1]:o.receipt.changed[p.records-1];}
+  function rollbackExpected(p,collection) {return p.phase=='aborting'&&(collection=='paymentBalances'?p.balances>0:collection=='financeGroups'?p.balances==0&&p.groups>0:p.balances==0&&p.groups==0&&p.records>0);}
+  function rollbackSlot(uid,collection,id,d) {
+   let h=head(uid);let op=h.pendingId;let o=operation(uid,op);let p=progress(uid,op);let next=nextProgress(uid,op);let b=resource.data;
+   return leased(uid,op,o)&&rollbackExpected(p,collection)&&id==rollbackKey(o,p,collection)&&b.operationId==op&&b.version==o.receipt.version
+    && (collection=='paymentBalances'?next.balances==p.balances-1:collection=='financeGroups'?next.groups==p.groups-1:next.records==p.records-1)
+    && (b.previous==null?d==null:d!=null&&d.value==b.previous&&d.previous==null&&d.version==o.sourceVersion&&d.operationId==op&&d._financialSlot==2
+      && (collection!='records'||d.kind==b.previous.kind&&d.clientId==b.previous.get('clientId','')&&d.previousClientId==''));
+  }
+  function rollbackApplied(uid,op,o,p,collection) {
+   let id=rollbackKey(o,p,collection);let path=/databases/$(database)/documents/panelData/$(uid)/$(collection)/$(id);let b=get(path).data;
+   return b.previous==null?!existsAfter(path):getAfter(path).data.value==b.previous&&getAfter(path).data.version==o.sourceVersion;
+  }
+  function rollbackProgress(uid,op,o,b,d) {
+   return (d.phase=='aborted'&&b.balances==0&&b.groups==0&&b.records==0&&d.diff(b).affectedKeys().hasOnly(['phase']))
+    ||(d.phase=='aborting'&&b.balances>0&&d.balances==b.balances-1&&d.diff(b).affectedKeys().hasOnly(['balances'])&&rollbackApplied(uid,op,o,b,'paymentBalances'))
+    ||(d.phase=='aborting'&&b.balances==0&&b.groups>0&&d.groups==b.groups-1&&d.diff(b).affectedKeys().hasOnly(['groups'])&&rollbackApplied(uid,op,o,b,'financeGroups'))
+    ||(d.phase=='aborting'&&b.balances==0&&b.groups==0&&b.records>0&&d.records==b.records-1&&d.diff(b).affectedKeys().hasOnly(['records'])&&rollbackApplied(uid,op,o,b,'records'));
+  }
+  function abortHead(uid,d,b) {return b.pendingId!=''&&progress(uid,b.pendingId).phase=='aborted'&&d.diff(b).affectedKeys().hasOnly(['pendingId'])&&d.pendingId=='';}
+  match /{document=**} {allow read,write:if false;}
+ }
 }

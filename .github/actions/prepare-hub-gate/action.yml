@@ -1,0 +1,23 @@
+name: Prepare Hub publication gate
+description: Prepara las pruebas locales que deben pasar antes de cualquier push de este job.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+        cache: npm
+        cache-dependency-path: tests/firebase/package-lock.json
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '21'
+    - name: Herramientas fijadas de emulador
+      shell: bash
+      run: npm ci --prefix tests/firebase --ignore-scripts --no-audit --no-fund
+    - name: Instalar control previo a publicar en este runner
+      shell: bash
+      run: |
+        git config core.filemode false
+        chmod +x .github/hooks/pre-push
+        git config core.hooksPath .github/hooks

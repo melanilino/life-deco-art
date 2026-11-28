@@ -1,0 +1,17 @@
+import {spawnSync} from 'node:child_process';
+import {readdirSync,existsSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {resolve,delimiter} from 'node:path';
+const root=resolve(import.meta.dirname,'../..'),javaRoot=resolve(root,'.tools/java');
+const guarded=['panel/firestore.rules','panel/financial-contract.mjs','panel/financial-ledger.mjs','scripts/financial-migration-local.mjs','scripts/hub-fresh-start.mjs','tests/firebase/financial-contract.test.mjs'];
+const hashes=()=>guarded.map(file=>createHash('sha256').update(readFileSync(resolve(root,file))).digest('hex')).join(':');
+const before=hashes();
+const executable=process.platform==='win32'?'java.exe':'java';
+const candidates=existsSync(javaRoot)?readdirSync(javaRoot).map(name=>resolve(javaRoot,name,'bin')):[];
+if(process.env.JAVA_HOME)candidates.push(resolve(process.env.JAVA_HOME,'bin'));
+const java=candidates.find(path=>existsSync(resolve(path,executable)));
+if(!java&&spawnSync(executable,['-version'],{stdio:'ignore'}).status!==0)throw Error('Falta Java para ejecutar el contrato financiero local.');
+const env={...process.env,CI:'1',FIREBASE_CLI_DISABLE_UPDATE_CHECK:'true',XDG_CONFIG_HOME:resolve(root,'.tools/config'),FIREBASE_EMULATORS_PATH:resolve(root,'.tools/emulators'),PATH:[java,resolve(process.execPath,'..'),process.env.PATH].filter(Boolean).join(delimiter)};
+delete env.GOOGLE_APPLICATION_CREDENTIALS;delete env.FIREBASE_TOKEN;
+const result=spawnSync(process.execPath,[resolve(import.meta.dirname,'node_modules/firebase-tools/lib/bin/firebase.js'),'emulators:exec','--config','firebase.a01-contract.json','--project','demo-lda-a01-contract','--only','firestore','node --test tests/firebase/financial-contract.test.mjs'],{cwd:root,env,stdio:'inherit'});
+if(result.error)throw result.error;if(hashes()!==before)throw Error('El contrato cambió durante el ensayo; repite con el candidato estable.');process.exitCode=result.status??1;

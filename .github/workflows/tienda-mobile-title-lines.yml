@@ -1,9 +1,6 @@
 name: Tienda mobile title layout
 on:
-  push:
-    paths:
-      - '.github/workflows/tienda-mobile-title-lines.yml'
-  workflow_dispatch:
+  workflow_dispatch: null
 permissions:
   contents: write
 jobs:
@@ -11,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Preparar control de pruebas antes de publicar
+        uses: ./.github/actions/prepare-hub-gate
       - name: Apply mobile product title and price display adjustments
         shell: python
         run: |

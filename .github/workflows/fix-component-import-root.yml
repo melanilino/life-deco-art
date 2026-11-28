@@ -1,9 +1,6 @@
 name: Fix component import root
 on:
-  push:
-    paths:
-      - '.github/workflows/fix-component-import-root.yml'
-  workflow_dispatch:
+  workflow_dispatch: null
 permissions:
   contents: write
 jobs:
@@ -11,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Preparar control de pruebas antes de publicar
+        uses: ./.github/actions/prepare-hub-gate
       - name: Fix absolute component fetch paths
         run: |
           python - <<'PY'

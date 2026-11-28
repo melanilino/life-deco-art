@@ -1,0 +1,37 @@
+name: Hub tests
+on:
+  pull_request:
+  push:
+    branches: ['main', 'codex/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hub-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tests/firebase/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Pruebas de lógica e interfaz
+        run: node --experimental-vm-modules --test tests/*.test.mjs
+      - name: Herramientas de emulador con versiones fijadas
+        run: npm ci --prefix tests/firebase --ignore-scripts --no-audit --no-fund
+      - name: Reglas y recorridos del Hub en demo local
+        run: node tests/firebase/run.mjs hub
+      - name: Contrato financiero completo en demo local
+        run: node tests/firebase/financial-contract-run.mjs
+      - name: Compatibilidad de reglas del CMS en demo local
+        run: node tests/firebase/run.mjs cms
+      - name: Recuperación de acceso, contrato financiero y archivos en demo local
+        run: node tests/firebase/recovery-run.mjs
+      - name: Respaldo automático de archivos en demo local
+        run: node tests/firebase/backup-run.mjs

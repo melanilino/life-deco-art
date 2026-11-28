@@ -1,12 +1,7 @@
 name: CMS hotfix deploy pulse 2118
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.vercel-redeploy-cms-20260811-2118.txt'
-      - '.github/workflows/cms-hotfix-deploy-pulse-2118.yml'
-
+  workflow_dispatch:
 permissions:
   contents: write
 
@@ -17,6 +12,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Preparar control de pruebas antes de publicar
+        uses: ./.github/actions/prepare-hub-gate
       - name: Touch CMS content safely
         run: |
           python - <<'PY'

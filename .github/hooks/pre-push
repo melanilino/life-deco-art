@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+# No publicar un árbol distinto del que se está comprobando.
+git diff --quiet
+git diff --cached --quiet
+node --experimental-vm-modules --test tests/*.test.mjs
+node tests/firebase/run.mjs hub
+node tests/firebase/financial-contract-run.mjs
+node tests/firebase/run.mjs cms
+node tests/firebase/recovery-run.mjs
+node tests/firebase/backup-run.mjs

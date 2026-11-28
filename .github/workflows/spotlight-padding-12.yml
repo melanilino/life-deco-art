@@ -1,11 +1,7 @@
 name: Spotlight padding 12
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/spotlight-padding-12.yml'
-
+  workflow_dispatch:
 permissions:
   contents: write
 
@@ -16,6 +12,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Preparar control de pruebas antes de publicar
+        uses: ./.github/actions/prepare-hub-gate
       - name: Adjust spotlight spacing
         shell: bash
         run: |

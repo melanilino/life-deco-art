@@ -1,21 +1,32 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Habilitar solo el UID de la propietaria, verificado en Authentication del CMS.
+    // La lista se administra desde Firebase, nunca desde el navegador.
+    function cmsOwner() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/cmsAccess/$(request.auth.uid))
+        && get(/databases/$(database)/documents/cmsAccess/$(request.auth.uid)).data.enabled == true;
+    }
+    match /cmsAccess/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
     // El contenido publicado debe poder leerse sin iniciar sesión.
     match /content/{pageId} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if cmsOwner();
     }
 
     // Catálogos administrados por el CMS (productos, cursos, servicios, etc.).
     match /cmsEntities/{type}/items/{itemId} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if cmsOwner();
     }
 
     // El historial es exclusivamente administrativo.
     match /cmsHistory/{snapshotId} {
-      allow read, write: if request.auth != null;
+      allow read, write: if cmsOwner();
     }
 
     // Todo lo que no esté expresamente previsto queda cerrado.

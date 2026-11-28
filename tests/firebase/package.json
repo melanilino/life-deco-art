@@ -1,0 +1,10 @@
+{
+  "name": "lda-local-rules-tests",
+  "private": true,
+  "description": "Herramientas de prueba locales; no son dependencias de la web",
+  "devDependencies": {
+    "firebase-tools": "15.37.0",
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.4.0"
+  }
+}

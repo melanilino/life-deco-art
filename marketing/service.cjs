@@ -15,11 +15,11 @@ const subscriberMonth = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/Santo_Domingo', year: 'numeric', month: '2-digit',
 });
 
-async function subscriberSummary(db, now = new Date(), includeMail = false) {
+async function subscriberSummary(db, now = new Date(), includeMail = false, firstPage) {
   const currentMonth = subscriberMonth.format(now);
   const totals = { total: 0, active: 0, cancelled: 0, newThisMonth: 0 };
   const mail = { sentThisMonth: 0, lastSent: '' };
-  let cursor = '';
+  let cursor = firstPage||'';
   do {
     const page = await db.list(subscribers, cursor, 300);
     totals.total += page.rows.length;
@@ -37,8 +37,10 @@ async function subscriberSummary(db, now = new Date(), includeMail = false) {
       }
     }
     cursor = page.next;
+    if(firstPage!==undefined)break;
   } while (cursor);
-  return includeMail ? mail : totals;
+  const result=includeMail ? mail : totals;
+  return firstPage!==undefined?{...result,next:cursor}:result;
 }
 
 function service(db, mail, secret, site, sequences) {

@@ -1,9 +1,6 @@
 name: Clean Tienda product titles
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/tienda-remove-personalizado-titles.yml'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -11,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Preparar control de pruebas antes de publicar
+        uses: ./.github/actions/prepare-hub-gate
       - name: Replace repetitive product display titles
         run: |
           python - <<'PY'

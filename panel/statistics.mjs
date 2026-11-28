@@ -1,4 +1,4 @@
-import {list,totals,money,today,cents} from './domain.mjs';
+import {list,totals,money,today,cents,safeMoney} from './domain.mjs';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>d.toISOString().slice(0,10);
 const day=86400000;
@@ -27,7 +27,7 @@ function saleLineAmounts(sale){
 export function statisticsData(state,from,to,now=today()){
  const range=statisticsRange(from,to,now),all=confirmedSales(state),inside=(d,start=range.start,end=range.end)=>Boolean(d)&&d>=start&&d<=end;
  const sales=all.filter(r=>inside(r.saleDate)),previous=all.filter(r=>inside(r.saleDate,range.previousStart,range.previousEnd));
- const revenue=sales.reduce((n,r)=>n+r.amount,0),previousRevenue=previous.reduce((n,r)=>n+r.amount,0);
+ const revenue=sales.reduce((n,r)=>safeMoney(n+r.amount),0),previousRevenue=previous.reduce((n,r)=>safeMoney(n+r.amount),0);
  const buyers=[...new Set(sales.map(r=>r.clientId).filter(Boolean))].map(id=>{const profile=state.records[id]||sales.find(r=>r.clientId===id)?.client||{};return {...profile,id,name:profile.name||'Cliente sin perfil',recurrent:all.some(r=>r.clientId===id&&r.saleDate&&r.saleDate<range.start)};});
  const orders=list(state,'orders',true).filter(r=>r.status==='entregado'&&inside(dateValue(r.deliveredAt)));
  const months=[];for(let d=new Date(range.start+'T12:00:00Z');iso(d).slice(0,7)<=to;d.setUTCMonth(d.getUTCMonth()+1)){const key=iso(d).slice(0,7),rows=sales.filter(r=>r.saleDate.startsWith(key));months.push({key,label:new Intl.DateTimeFormat('es-DO',{month:'short',year:'numeric',timeZone:'UTC'}).format(d),sales:rows,amount:rows.reduce((n,r)=>n+r.amount,0)});}

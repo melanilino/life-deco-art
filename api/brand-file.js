@@ -7,6 +7,7 @@ const allowedType = /^(?:image\/(?:png|jpeg|webp|gif)|application\/pdf|font\/(?:
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  if(process.env.VERCEL_ENV!=='production')return res.status(503).end();
   if (req.method !== 'GET') return res.status(405).end();
   const token = req.headers.authorization?.match(/^Bearer ([\w.-]+)$/)?.[1];
   if (!token || token.length > 5000) return res.status(401).end();
@@ -21,6 +22,13 @@ module.exports = async function handler(req, res) {
     if (!accountResponse.ok) return res.status(accountResponse.status < 500 ? 403 : 502).end();
     const account = (await accountResponse.json()).users?.[0];
     if (!/^[\w-]{1,128}$/.test(account?.localId || '') || account.disabled) return res.status(403).end();
+    const accessUrl = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/panelAccess/${account.localId}`;
+    const accessResponse = await fetch(accessUrl, {
+      headers: { Authorization: `Bearer ${token}` }, redirect: 'error', signal: AbortSignal.timeout(5000),
+    });
+    if (!accessResponse.ok) return res.status(accessResponse.status >= 500 ? 502 : 403).end();
+    const access = await accessResponse.json();
+    if (access.fields?.enabled?.booleanValue !== true) return res.status(403).end();
     const path = encodeURIComponent(`panel-private/${account.localId}/${file}`);
     const url = `https://firebasestorage.googleapis.com/v0/b/${firebaseConfig.storageBucket}/o/${path}?alt=media`;
     const upstream = await fetch(url, { headers: { Authorization: `Firebase ${token}` }, redirect: 'error', signal: AbortSignal.timeout(20000) });

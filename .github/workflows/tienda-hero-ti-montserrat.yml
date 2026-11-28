@@ -1,8 +1,6 @@
 name: Tienda hero ti Montserrat
 on:
-  push:
-    paths:
-      - '.github/workflows/tienda-hero-ti-montserrat.yml'
+  workflow_dispatch:
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -10,6 +8,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - name: Preparar control de pruebas antes de publicar
+        uses: ./.github/actions/prepare-hub-gate
       - name: Change ti to Montserrat in Tienda hero
         run: |
           python - <<'PY'

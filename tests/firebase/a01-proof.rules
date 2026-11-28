@@ -1,0 +1,203 @@
+// PROTOTIPO AISLADO. Solo firebase.a01-proof.json / demo-lda-a01-proof.
+// No sustituye las reglas del Hub ni autoriza una migración.
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function own(uid) {
+   return request.auth != null && request.auth.uid == uid
+    && get(/databases/$(database)/documents/proofAccess/$(uid)).data.enabled == true;
+  }
+  function money(n) { return n is int && n >= 0 && n <= 9007199254740991; }
+  function validCalendarDate(d) {
+   return d is string && d.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+    && timestamp.date(int(d.split('-')[0]),int(d.split('-')[1]),int(d.split('-')[2])).day() == int(d.split('-')[2]);
+  }
+  function receipt(uid,op) {return getAfter(/databases/$(database)/documents/proof/$(uid)/receipts/$(op)).data;}
+  function payment(uid,id) {return getAfter(/databases/$(database)/documents/proof/$(uid)/payments/$(id)).data;}
+  function validPay(uid,id) {
+   let p=request.resource.data;
+   let r=receipt(uid,p.operationId);
+   let g=getAfter(/databases/$(database)/documents/proof/$(uid)/groups/$(p.groupId)).data;
+   let t=get(/databases/$(database)/documents/proof/$(uid)/targets/$(p.targetId)).data;
+   return p.keys().hasOnly(['id','operationId','groupId','targetId','type','amount','direction','originalId','date','reason'])
+    && p.id == id && p.operationId is string && p.groupId is string && p.targetId is string
+    && p.type in ['payment','refund'] && money(p.amount) && p.amount > 0 && validCalendarDate(p.date)
+    && p.direction in ['income','expense'] && p.direction == g.direction && p.reason is string
+    && t.groupId == p.groupId && t.kind in ['invoices','orders','purchases','expenses']
+    && r.paymentId == id && r.groupId == p.groupId && r.amount == p.amount && r.type == p.type
+    && g.operationId == p.operationId
+    && (p.type == 'payment'
+      ? p.originalId == '' && g.targetId == p.targetId && !(t.status in ['borrador','anulada','cancelado'])
+      : p.originalId is string && p.originalId != id && p.reason.size() > 0 && refundOrigin(uid,p));
+  }
+  function refundOrigin(uid,p) {
+   let original=get(/databases/$(database)/documents/proof/$(uid)/payments/$(p.originalId)).data;
+   return original.type == 'payment' && original.groupId == p.groupId && original.targetId == p.targetId && p.date >= original.date;
+  }
+  function validGroup(uid,id) {
+   let d=request.resource.data;
+   let r=receipt(uid,d.operationId);
+   let p=payment(uid,r.paymentId);
+   return d.diff(resource.data).affectedKeys().hasOnly(['paid','refunded','version','operationId'])
+    && d.version is int && d.version <= 9007199254740991 && d.version == resource.data.version + 1 && d.operationId == p.operationId && r.groupId == id && p.groupId == id
+    && money(d.total)
+    && money(d.paid) && money(d.refunded) && d.refunded <= d.paid && d.paid - d.refunded <= d.total
+    && (p.type == 'payment' ? d.paid == resource.data.paid + p.amount && d.refunded == resource.data.refunded
+      : d.paid == resource.data.paid && d.refunded == resource.data.refunded + p.amount);
+  }
+  function validBalance(uid,id,creating) {
+   let b=request.resource.data;
+   let r=receipt(uid,b.operationId);
+   let p=payment(uid,r.paymentId);
+   return b.keys().hasOnly(['paymentId','groupId','amount','refunded','version','operationId'])
+    && b.paymentId == id && b.groupId == p.groupId && r.balanceId == id && p.operationId == b.operationId
+    && b.version is int && b.version <= 9007199254740991 && money(b.amount) && money(b.refunded) && b.refunded <= b.amount
+    && (creating ? p.type == 'payment' && p.id == id && b.amount == p.amount && b.refunded == 0 && b.version == 1
+      : p.type == 'refund' && p.originalId == id && b.amount == resource.data.amount
+       && b.paymentId == resource.data.paymentId && b.groupId == resource.data.groupId
+       && b.refunded == resource.data.refunded + p.amount && b.version == resource.data.version + 1);
+  }
+  function validReceipt(uid,id) {
+   let r=request.resource.data;
+   let head=getAfter(/databases/$(database)/documents/proof/$(uid)/head/state).data;
+   let before=get(/databases/$(database)/documents/proof/$(uid)/head/state).data;
+   let p=payment(uid,r.paymentId);
+   let g=getAfter(/databases/$(database)/documents/proof/$(uid)/groups/$(r.groupId)).data;
+   let b=getAfter(/databases/$(database)/documents/proof/$(uid)/balances/$(r.balanceId)).data;
+   return r.keys().hasOnly(['operationId','paymentId','balanceId','groupId','type','amount','version','actor'])
+    && r.operationId == id && r.actor == uid && r.version is int && r.version == before.version + 1
+    && head.operationId == id && head.version == r.version
+    && !exists(/databases/$(database)/documents/proof/$(uid)/payments/$(r.paymentId))
+    && p.operationId == id && p.groupId == r.groupId && p.amount == r.amount && p.type == r.type
+    && r.balanceId == (p.type == 'payment' ? p.id : p.originalId)
+    && g.operationId == id && b.operationId == id;
+  }
+  match /proof/{uid}/payments/{id} {allow read:if own(uid);allow create:if own(uid)&&validPay(uid,id);}
+  match /proof/{uid}/groups/{id} {allow read:if own(uid);allow update:if own(uid)&&validGroup(uid,id);}
+  match /proof/{uid}/balances/{id} {
+   allow read:if own(uid);allow create:if own(uid)&&validBalance(uid,id,true);allow update:if own(uid)&&validBalance(uid,id,false);
+  }
+  match /proof/{uid}/receipts/{id} {allow read:if own(uid);allow create:if own(uid)&&validReceipt(uid,id);}
+  match /proof/{uid}/head/state {
+   allow read:if own(uid);
+   allow update:if own(uid)&&request.resource.data.keys().hasOnly(['version','operationId'])
+    && request.resource.data.version is int && request.resource.data.version <= 9007199254740991 && request.resource.data.version == resource.data.version + 1
+    && receipt(uid,request.resource.data.operationId).version == request.resource.data.version;
+  }
+  match /proof/{uid}/targets/{id} {allow read:if own(uid);}
+
+  // Proyección de líneas y cierre: prueba separada del saldo, no emisión del Hub.
+  function lineValid(uid,id,creating) {
+   let d=request.resource.data;
+   let before=get(/databases/$(database)/documents/totals/$(uid)/sums/$(d.draftId)).data;
+   let after=getAfter(/databases/$(database)/documents/totals/$(uid)/sums/$(d.draftId)).data;
+   return d.keys().hasOnly(['draftId','unitPrice','unitCents','quantity','total','version','operationId'])
+    && d.unitPrice is number && d.unitPrice >= 0 && d.unitPrice <= 1000000000000 && money(d.unitCents) && d.unitCents == math.round(d.unitPrice*100)
+    && d.quantity is number && d.quantity >= 0 && d.quantity <= 1000000000000
+    && money(d.total) && d.total == math.round(d.quantity*d.unitCents)
+    && !before.sealed && after.lineId == id && after.operationId == d.operationId && after.version == before.version + 1
+    && (creating ? d.version == 1 : d.draftId == resource.data.draftId && d.version == resource.data.version + 1);
+  }
+  function sumStep(uid) {
+   let d=request.resource.data;
+   let row=/databases/$(database)/documents/totals/$(uid)/lines/$(d.lineId);
+   let existed=exists(row);
+   let after=getAfter(row).data;
+   return after.draftId == draftIdFromSum(d) && after.operationId == d.operationId
+    && after.version == (existed ? get(row).data.version + 1 : 1)
+    && d.count == resource.data.count + (existed ? 0 : 1)
+    && money(d.subtotal) && d.subtotal == resource.data.subtotal - (existed ? get(row).data.total : 0) + after.total;
+  }
+  function draftIdFromSum(d) {return d.draftId;}
+  match /totals/{uid}/lines/{id} {
+   allow read:if own(uid);allow create:if own(uid)&&lineValid(uid,id,true);allow update:if own(uid)&&lineValid(uid,id,false);
+  }
+  match /totals/{uid}/sums/{id} {
+   allow read:if own(uid);
+   allow create:if own(uid)&&request.resource.data == {'draftId':id,'count':0,'subtotal':0,'version':0,'lineId':'','operationId':'','sealed':false,'issuedId':''};
+   allow update:if own(uid)&&request.resource.data.keys()==resource.data.keys()
+    && request.resource.data.draftId == id && !resource.data.sealed && request.resource.data.version == resource.data.version + 1
+    && (request.resource.data.sealed
+     ? request.resource.data.diff(resource.data).affectedKeys().hasOnly(['version','operationId','sealed','issuedId'])
+       && !exists(/databases/$(database)/documents/totals/$(uid)/issued/$(request.resource.data.issuedId))
+       && getAfter(/databases/$(database)/documents/totals/$(uid)/issued/$(request.resource.data.issuedId)).data.operationId == request.resource.data.operationId
+     : request.resource.data.issuedId == '' && sumStep(uid));
+  }
+  function issueValid(uid,id) {
+   let d=request.resource.data;
+   let before=get(/databases/$(database)/documents/totals/$(uid)/sums/$(d.sumId)).data;
+   let after=getAfter(/databases/$(database)/documents/totals/$(uid)/sums/$(d.sumId)).data;
+   let discount=d.discountType == 'percent' ? math.round(before.subtotal*d.discount / 100.0) : math.round(d.discount*100);
+   let tax=math.round((before.subtotal-discount)*d.taxPercent / 100.0);
+   let total=before.subtotal-discount+math.round(d.shipping*100)+tax;
+   let advance=d.advanceType == 'percent' ? math.round(total*d.advance / 100.0) : math.round(d.advance*100);
+   return d.keys().hasOnly(['sumId','operationId','subtotal','discountType','discount','discountCents','shipping','taxPercent','taxCents','total','advanceType','advance','advanceCents'])
+    && !before.sealed && before.count > 0 && after.sealed && after.issuedId == id
+    && after.operationId == d.operationId && after.version == before.version + 1 && d.subtotal == before.subtotal
+    && d.discountType in ['fixed','percent'] && d.advanceType in ['fixed','percent']
+    && d.discount >= 0 && d.discount <= 1000000000000 && d.shipping >= 0 && d.shipping <= 1000000000000
+    && d.taxPercent >= 0 && d.taxPercent <= 1000000000000 && d.advance >= 0 && d.advance <= 1000000000000
+    && money(discount) && discount <= before.subtotal && d.discountCents == discount
+    && money(tax) && d.taxCents == tax && money(total) && d.total == total
+    && money(advance) && advance <= total && d.advanceCents == advance;
+  }
+  match /totals/{uid}/issued/{id} {allow read:if own(uid);allow create:if own(uid)&&issueValid(uid,id);}
+
+  // Publicación atómica de 400 filas: solo fixtures de clientes, no migración financiera.
+  match /stage/{uid}/builds/{id} {
+   allow read:if own(uid);
+   allow create:if own(uid)&&request.resource.data == {'generation':id,'count':0,'expected':400,'lastRow':'','version':0,'status':'building'};
+   allow update:if own(uid)&&buildStep(uid,id);
+  }
+  function buildStep(uid,id) {
+   let d=request.resource.data;
+   let row=getAfter(/databases/$(database)/documents/stage/$(uid)/rows/$(d.lastRow)).data;
+   let log=getAfter(/databases/$(database)/documents/stage/$(uid)/receipts/$(d.lastRow)).data;
+   return d.keys()==resource.data.keys() && resource.data.status=='building' && d.generation==id && d.expected==400
+    && d.count==resource.data.count+1 && d.count<=400 && d.version==resource.data.version+1
+    && d.status==(d.count==400?'ready':'building') && row.generation==id && row.ordinal==resource.data.count
+    && !exists(/databases/$(database)/documents/stage/$(uid)/rows/$(d.lastRow)) && log.rowId==d.lastRow && log.ordinal==row.ordinal;
+  }
+  function stageRow(uid,id){
+   let d=request.resource.data;
+   let before=get(/databases/$(database)/documents/stage/$(uid)/builds/$(d.generation)).data;
+   let after=getAfter(/databases/$(database)/documents/stage/$(uid)/builds/$(d.generation)).data;
+   let log=getAfter(/databases/$(database)/documents/stage/$(uid)/receipts/$(id)).data;
+   return d.keys().hasOnly(['generation','ordinal','payload']) && d.payload.keys().hasOnly(['id','kind','name'])
+    && d.payload.kind=='clients' && d.payload.name is string && d.payload.name.size()>0
+    && id==d.generation+'_'+d.payload.id && before.status=='building' && d.ordinal==before.count
+    && after.count==before.count+1 && after.lastRow==id && log.rowId==id && log.ordinal==d.ordinal;
+  }
+  match /stage/{uid}/rows/{id} {
+   allow create:if own(uid)&&stageRow(uid,id);
+   allow read:if own(uid)&&resource.data.generation==get(/databases/$(database)/documents/stage/$(uid)/active/state).data.generation;
+  }
+  match /stage/{uid}/receipts/{id} {
+   allow read:if own(uid);
+   allow create:if own(uid)&&request.resource.data.keys().hasOnly(['rowId','generation','ordinal','actor'])
+    && request.resource.data.rowId==id && request.resource.data.actor==uid
+    && getAfter(/databases/$(database)/documents/stage/$(uid)/rows/$(id)).data.ordinal==request.resource.data.ordinal
+    && getAfter(/databases/$(database)/documents/stage/$(uid)/rows/$(id)).data.generation==request.resource.data.generation;
+  }
+  match /stage/{uid}/active/state {
+   allow read:if own(uid);
+   allow update:if own(uid)&&request.resource.data.keys().hasOnly(['generation','count','version'])
+    && request.resource.data.version==resource.data.version+1 && request.resource.data.count==400
+    && get(/databases/$(database)/documents/stage/$(uid)/builds/$(request.resource.data.generation)).data.status=='ready';
+  }
+
+  // Sonda explícita de límites del emulador, sin permisos en rutas financieras.
+  function eight(uid,id){
+   return get(/databases/$(database)/documents/budgetFixtures/$(uid)/$(id)/a).data.ok
+    && get(/databases/$(database)/documents/budgetFixtures/$(uid)/$(id)/b).data.ok
+    && get(/databases/$(database)/documents/budgetFixtures/$(uid)/$(id)/c).data.ok
+    && get(/databases/$(database)/documents/budgetFixtures/$(uid)/$(id)/d).data.ok
+    && get(/databases/$(database)/documents/budgetFixtures/$(uid)/$(id)/e).data.ok
+    && get(/databases/$(database)/documents/budgetFixtures/$(uid)/$(id)/f).data.ok
+    && get(/databases/$(database)/documents/budgetFixtures/$(uid)/$(id)/g).data.ok
+    && get(/databases/$(database)/documents/budgetFixtures/$(uid)/$(id)/h).data.ok;
+  }
+  match /budget/{uid}/writes/{id} {allow create:if request.auth!=null&&request.auth.uid==uid&&eight(uid,id);}
+  match /{document=**} {allow read,write:if false;}
+ }
+}

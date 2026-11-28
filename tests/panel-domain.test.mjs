@@ -1,8 +1,44 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {emptyState,applyCommand,calculate,totals,balance,paid,stock,nextDate,cashflow,get,list,events} from '../panel/domain.mjs';
 import {documentPdf} from '../panel/pdf.mjs';
-function setup(){let s=emptyState(),i=0;const run=cmd=>{const out=applyCommand(s,cmd,{id:`id-${++i}`,at:'2026-09-07T12:00:00Z'});s=out.state;return out.result;};const client=run({action:'save',kind:'clients',data:{name:'Prueba'}});return {run,client,get state(){return s;}};}
+function setup(){let s=emptyState(),i=0;const history=[];const run=cmd=>{const out=applyCommand(s,cmd,{id:`id-${++i}`,at:'2026-09-07T12:00:00Z'});s=out.state;history.push(out.history);return out.result;};const client=run({action:'save',kind:'clients',data:{name:'Prueba'}});return {run,client,history,get state(){return s;}};}
+test('A19 omite stage solo al convertir a factura y lo conserva para pedidos',()=>{
+ const x=setup(),quote=x.run({action:'save',kind:'quotes',data:{name:'Prueba',clientId:x.client,lines:[{description:'Pieza',quantity:1,price:10}],stage:'valor heredado'}});
+ x.run({action:'issue',id:quote});x.run({action:'approve',id:quote});
+ const order=x.run({action:'convert',id:quote,kind:'orders'}),invoice=x.run({action:'convert',id:quote,kind:'invoices'});
+ assert.equal(get(x.state,order).stage,'pendiente');assert.equal(Object.hasOwn(get(x.state,invoice),'stage'),false);
+ assert.equal(get(x.state,quote).stage,'valor heredado');
+});
 const quoteData=client=>({name:'Encargo',clientId:client,date:'2026-09-07',lines:[{description:'Pieza',quantity:2,price:100}],discount:0,shipping:0});
+
+test('pedido cancelado permite retomar la cotización sin borrar historial ni duplicar pedidos vigentes',()=>{
+ const x=setup(),q=x.run({action:'save',kind:'quotes',data:quoteData(x.client)});
+ x.run({action:'issue',id:q});x.run({action:'approve',id:q});
+ const first=x.run({action:'convert',id:q,kind:'orders'});
+ assert.throws(()=>x.run({action:'convert',id:q,kind:'orders'}),/Ya existe/);
+ x.run({action:'status',id:first,status:'cancelado',reason:'Trabajo aplazado'});
+ const cancelled=structuredClone(get(x.state,first)),history=structuredClone(x.history);
+ const second=x.run({action:'convert',id:q,kind:'orders'});
+ assert.notEqual(second,first);assert.equal(get(x.state,second).number,'PED-0002');
+ assert.equal(get(x.state,second).quoteId,q);assert.equal(get(x.state,second).status,'pendiente');
+ assert.deepEqual(get(x.state,first),cancelled);
+ assert.deepEqual(x.history.slice(0,history.length),history);
+ assert.deepEqual(x.history.at(-1).changed,[second]);
+ assert.throws(()=>x.run({action:'convert',id:q,kind:'orders'}),/Ya existe/);
+});
+
+test('importes calculados fuera del entero seguro se rechazan antes de guardar',()=>{
+ assert.throws(()=>totals({lines:[{quantity:1e12,price:1e12}]}),/precisión/);
+ assert.throws(()=>totals({lines:[{quantity:90,price:1e12},{quantity:90,price:1e12}]}),/precisión/);
+ assert.throws(()=>totals({lines:[{quantity:1,price:NaN}]}),/números válidos/);
+ assert.throws(()=>calculate({hours:1,hourly:100,mode:'margin',margin:99.99999999999999}),/precisión/);
+ assert.equal(totals({lines:[{quantity:3,price:0.1}]}).total,30);
+});
+
+test('la suma de facturas válidas no desborda silenciosamente las cuentas por cobrar',()=>{
+ const s=emptyState();for(const id of ['a','b'])s.records[id]={id,kind:'invoices',name:'Prueba',status:'pendiente',lines:[{description:'Prueba',quantity:90,price:1e12}]};
+ assert.equal(totals(s.records.a).total,9e15);assert.throws(()=>cashflow(s),/precisión/);
+});
 test('cliente nuevo exige contacto y registra su creación',()=>{let state=emptyState();assert.throws(()=>applyCommand(state,{action:'save',kind:'clients',data:{name:'Laura Méndez',clientType:'person'}},{id:'client-1',at:'2026-09-20T12:00:00Z'}),/medio de contacto/);const out=applyCommand(state,{action:'save',kind:'clients',data:{name:'Laura Méndez',clientType:'person',phone:'8095550192'}},{id:'client-1',at:'2026-09-20T12:00:00Z'}),client=get(out.state,out.result);assert.equal(client.name,'Laura Méndez');assert.deepEqual(client.activity,[{label:'Cliente creado',at:'2026-09-20T12:00:00Z'}]);});
 test('margen sobre venta, comisión y mano de obra no se confunden con recargo',()=>{const c=calculate({units:2,hours:1,hourly:100,materials:[{quantity:2,unitCost:50}],mode:'margin',margin:40,feePercent:10});assert.equal(c.cost,20000);assert.equal(c.sale,40000);assert.equal(c.profit,16000);assert.equal(c.margin,40);assert.equal(c.markup,80);assert.throws(()=>calculate({margin:90,feePercent:10}),/menores/);});
 test('descuento, envío, impuesto y anticipo con validación',()=>{const t=totals({lines:[{quantity:2,price:100}],discountType:'percent',discount:10,shipping:20,taxPercent:10,advanceType:'percent',advance:50});assert.equal(t.total,21800);assert.equal(t.advance,10900);assert.throws(()=>totals({lines:[{quantity:1,price:2}],discount:3}),/supera/);});

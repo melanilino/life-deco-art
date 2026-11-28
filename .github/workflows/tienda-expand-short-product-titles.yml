@@ -1,8 +1,6 @@
 name: Expand Tienda short product titles
 on:
-  push:
-    paths:
-      - '.github/workflows/tienda-expand-short-product-titles.yml'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -10,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Preparar control de pruebas antes de publicar
+        uses: ./.github/actions/prepare-hub-gate
       - name: Expand short mobile product titles
         run: |
           python - <<'PY'

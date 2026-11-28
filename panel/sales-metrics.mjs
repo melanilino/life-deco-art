@@ -1,4 +1,4 @@
-import {list,totals,documentStatus,cashflow,today} from './domain.mjs';
+import {list,totals,documentStatus,cashflow,today,safeMoney} from './domain.mjs';
 import {confirmedSales} from './statistics.mjs';
 
 // A replacement draft does not supersede a proposal that was already sent.
@@ -18,7 +18,7 @@ export function quoteMetrics(state,date=today()){
  const pending=active.filter(r=>documentStatus(state,r,date)==='enviada');
  const end=new Date(date+'T12:00:00Z');end.setUTCDate(end.getUTCDate()+7);const limit=end.toISOString().slice(0,10);
  const expiring=pending.filter(r=>r.validUntil&&r.validUntil>=date&&r.validUntil<=limit);
- return {active,pending,expiring,quoted:active.reduce((sum,r)=>sum+totals(r).total,0)};
+ return {active,pending,expiring,quoted:active.reduce((sum,r)=>safeMoney(sum+totals(r).total),0)};
 }
 export function invoiceMetrics(state,date=today()){
  const from=date.slice(0,7)+'-01',flow=cashflow(state,from,date);
@@ -27,5 +27,5 @@ export function invoiceMetrics(state,date=today()){
  // Count each actual cash movement once, including refunds and advances before invoicing.
  // Applying an old advance to a new invoice creates no new payment and adds no cash.
  const collections=flow.entries.filter(r=>['invoices','orders'].includes(r.origin)&&r.direction==='income');
- return {issued,overdue,receivable:flow.receivable,collections,collected:collections.reduce((sum,r)=>sum+r.signed,0)};
+ return {issued,overdue,receivable:flow.receivable,collections,collected:safeMoney(collections.reduce((sum,r)=>safeMoney(sum+r.signed),0))};
 }

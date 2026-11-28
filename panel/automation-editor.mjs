@@ -1,5 +1,6 @@
 import { triggerOptions, originOptions, flowStages, starter, emptyMail, normalizeFlow, flowChecks, sequenceLabel, precedingWaits, deliveryTiming, https } from './automation-model.mjs';
 import { syncReturnHeader } from './panel-layout.mjs';
+import { collectFlowMetrics, collectFlowList } from './automation-metrics.mjs';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 const dateLabel = value => value ? new Date(value).toLocaleTimeString('es-DO', { hour:'2-digit', minute:'2-digit', timeZone:'America/Santo_Domingo' }) : '';
@@ -92,17 +93,20 @@ export function bindAutomations(root, request, report, ask, { user, icon, getSta
     const number=index+1;
     return `<button type="button" data-stage="${number}" aria-label="${number}. ${label}" ${stage===number?'aria-current="step"':''} ${!flow?'disabled':''}><span class="auto-step-number" aria-hidden="true">${number}</span><span>${label}</span></button>`;
   }).join('')}</nav>`;
-  function home() {
+  function listRows() {
     const list = rows.filter(row => (!stateFilter || row.status === stateFilter)
       && (row.draft?.name || '').toLocaleLowerCase('es').includes(search.toLocaleLowerCase('es')));
+    return list.map(row => `<tr><td><button type="button" data-open="${row.id}">${escape(row.draft.name || 'Sin nombre')}</button></td><td>${triggerLabel(row.draft)}</td>
+            <td>${row.draft.steps.length}</td><td>${stateLabel(row)}</td><td><button type="button" class="mkt-contact-actions" data-actions="${row.id}" popovertarget="auto-actions-${row.id}" aria-expanded="false" aria-label="Acciones de ${escape(row.draft.name || 'Sin nombre')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button>
+            <div popover id="auto-actions-${row.id}" class="auto-actions-menu" aria-label="Acciones de ${escape(row.draft.name || 'Sin nombre')}"><button type="button" data-open="${row.id}">Editar</button><button type="button" data-delete="${row.id}">Eliminar</button></div></td></tr>`).join('') ||
+          (loading ? '' : `<tr><td colspan="5">${loadFailed ? 'No se pudieron cargar las automatizaciones.' : 'No hay automatizaciones con estos filtros.'}</td></tr>`);
+  }
+  function home() {
     return `${panel('', `<div class="auto-list-filters"><label class="sales-search">${icon('search')}<input type="search" data-list-search aria-label="Buscar automatización" placeholder="Buscar automatización" value="${escape(search)}"></label>
         <select data-list-status aria-label="Estado">${selectOptions([['','Todos los estados'],['draft','Borradores'],['active','Activas'],['paused','Pausadas']],stateFilter)}</select>
         <button type="button" class="finance-register" data-auto="new" ${loadFailed || loading ? 'disabled' : ''}>${icon('plus')} Nueva automatización</button></div>
         <div class="mkt-table-scroll" aria-busy="${loading}"><table class="sales-table auto-list"><thead><tr><th>Automatización</th><th>Disparador</th><th>Pasos</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
-          ${list.map(row => `<tr><td><button type="button" data-open="${row.id}">${escape(row.draft.name || 'Sin nombre')}</button></td><td>${triggerLabel(row.draft)}</td>
-            <td>${row.draft.steps.length}</td><td>${stateLabel(row)}</td><td><button type="button" class="mkt-contact-actions" data-actions="${row.id}" popovertarget="auto-actions-${row.id}" aria-expanded="false" aria-label="Acciones de ${escape(row.draft.name || 'Sin nombre')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button>
-            <div popover id="auto-actions-${row.id}" class="auto-actions-menu" aria-label="Acciones de ${escape(row.draft.name || 'Sin nombre')}"><button type="button" data-open="${row.id}">Editar</button><button type="button" data-delete="${row.id}">Eliminar</button></div></td></tr>`).join('') ||
-          (loading ? '' : `<tr><td colspan="5">${loadFailed ? 'No se pudieron cargar las automatizaciones.' : 'No hay automatizaciones con estos filtros.'}</td></tr>`)}</tbody></table></div>
+          ${listRows()}</tbody></table></div>
         ${loadFailed ? button('Volver a intentar', 'reload') : ''}`)}`;
   }
   function triggerScreen() {
@@ -299,7 +303,8 @@ export function bindAutomations(root, request, report, ask, { user, icon, getSta
     location.hash = `#marketing-automation/${row.id}`;
   }
   async function loadMetrics() {
-    metric = await request('flow-metrics', null, '', { id: current.id });
+    const id=current.id,total=await collectFlowMetrics(request,id,()=>current?.id===id&&root.isConnected);
+    if(!total)return;metric=total;
     render();
   }
   function mutateMail(changeMail) {
@@ -314,7 +319,7 @@ export function bindAutomations(root, request, report, ask, { user, icon, getSta
     render();
     report('');
     try {
-      const response = await request('automations');
+      const response = await collectFlowList(request);
       rows = response.rows; mailReady = response.mailReady; sampleName = response.sampleName || ''; taskScheduling = response.scheduler === 'tasks';
       loadFailed = false; loading = false;
       if (editing && editorId === 'new') { await create('blank'); return; }
@@ -338,8 +343,8 @@ export function bindAutomations(root, request, report, ask, { user, icon, getSta
     const target = event.target;
     if (target.matches('[data-list-search]')) {
       search = target.value;
-      const table = result.querySelector('.auto-list');
-      for (const row of table.querySelectorAll('tbody tr')) row.hidden = !row.textContent.toLocaleLowerCase('es').includes(search.toLocaleLowerCase('es'));
+      const body = result.querySelector('.auto-list tbody');
+      if(body)body.innerHTML=listRows();
       return;
     }
     if (!flow) return;

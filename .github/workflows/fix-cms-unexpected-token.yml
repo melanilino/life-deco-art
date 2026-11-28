@@ -1,8 +1,6 @@
 name: Fix CMS unexpected token
 on:
-  push:
-    paths:
-      - '.github/workflows/fix-cms-unexpected-token.yml'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -10,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Preparar control de pruebas antes de publicar
+        uses: ./.github/actions/prepare-hub-gate
       - name: Fix malformed CMS condition
         run: |
           python - <<'PY'

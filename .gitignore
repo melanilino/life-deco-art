@@ -1,4 +1,9 @@
 # Evidencia sintética de verificación local.
+.tools/
+tests/firebase/node_modules/
+firebase-debug.log
+firestore-debug.log
+storage-debug.log
 .impeccable/review/
 # Script temporal ya aplicado durante el refinamiento visual.
 scripts/panel-ui-refinements.mjs

@@ -1,10 +1,7 @@
 name: Fix Aprende FAQ single gap
 
 on:
-  push:
-    paths:
-      - '.github/workflows/fix-aprende-faq-single-gap.yml'
-
+  workflow_dispatch:
 permissions:
   contents: write
 
@@ -13,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Preparar control de pruebas antes de publicar
+        uses: ./.github/actions/prepare-hub-gate
       - name: Use one 60px gap above and below FAQ
         run: |
           python3 <<'PY'

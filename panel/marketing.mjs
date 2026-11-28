@@ -1,4 +1,6 @@
 import { bindAutomations } from './automation-editor.mjs';
+import { marketingRequestError } from './marketing-error.mjs';
+import { collectSubscriberSummary } from './automation-metrics.mjs';
 
 const sourceLabel = { footer: 'Footer', community: 'Comunidad' };
 const consentLabel = { 'community-email-v1': 'Casilla de suscripción', 'community-email-v2': 'Botón para unirse' };
@@ -61,7 +63,7 @@ export function bindMarketing(view, user, ask, context) {
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || 'No se pudo completar la operación.');
+    if (!response.ok) throw marketingRequestError(data,response.headers.get('X-Request-Id')||'');
     return data;
   }
   function report(message, error = false) {
@@ -134,7 +136,7 @@ function bindContacts(root, result, request, report, ask) {
   async function refreshSummary() {
     const current = ++summaryRequest;
     try {
-      const summary = await request('subscriber-summary');
+      const summary = await collectSubscriberSummary(request);
       if (current !== summaryRequest) return;
       for (const element of root.querySelectorAll('[data-metric]')) {
         element.textContent = new Intl.NumberFormat('es-DO').format(summary[element.dataset.metric]);

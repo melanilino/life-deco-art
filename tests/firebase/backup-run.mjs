@@ -1,0 +1,16 @@
+import {spawnSync} from 'node:child_process';
+import {readFileSync,readdirSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {resolve,delimiter} from 'node:path';
+const root=resolve(import.meta.dirname,'../..');
+const guarded=['scripts/hub-backup/backup.mjs','scripts/hub-backup/storage.mjs','scripts/hub-backup/run.mjs','tests/firebase/backup.test.mjs','firebase.backup.json'];
+const hashes=()=>guarded.map(f=>createHash('sha256').update(readFileSync(resolve(root,f))).digest('hex')).join(':');const before=hashes();
+const javaRoot=resolve(root,'.tools/java'),executable=process.platform==='win32'?'java.exe':'java';
+const candidates=existsSync(javaRoot)?readdirSync(javaRoot).map(name=>resolve(javaRoot,name,'bin')):[];
+if(process.env.JAVA_HOME)candidates.push(resolve(process.env.JAVA_HOME,'bin'));
+const java=candidates.find(path=>existsSync(resolve(path,executable)));
+if(!java&&spawnSync(executable,['-version'],{stdio:'ignore'}).status!==0)throw Error('Falta Java para el emulador local.');
+const env={...process.env,CI:'1',FIREBASE_CLI_DISABLE_UPDATE_CHECK:'true',XDG_CONFIG_HOME:resolve(root,'.tools/config'),FIREBASE_EMULATORS_PATH:resolve(root,'.tools/emulators'),PATH:[java,resolve(process.execPath,'..'),process.env.PATH].filter(Boolean).join(delimiter)};
+delete env.GOOGLE_APPLICATION_CREDENTIALS;delete env.FIREBASE_TOKEN;
+const result=spawnSync(process.execPath,[resolve(import.meta.dirname,'node_modules/firebase-tools/lib/bin/firebase.js'),'emulators:exec','--config','firebase.backup.json','--project','demo-lda-backup','--only','storage','node --test tests/firebase/backup.test.mjs'],{cwd:root,env,stdio:'inherit'});
+if(result.error)throw result.error;if(hashes()!==before)throw Error('Las fuentes cambiaron durante el ensayo. Repetir con candidato estable.');process.exitCode=result.status??1;

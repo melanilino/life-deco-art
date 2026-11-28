@@ -8,13 +8,21 @@ import {contentEvents,validateContent} from './content-model.mjs';
 export const kinds = ['clients','products','calculations','quotes','invoices','orders','materials','suppliers','purchases','movements','payments','expenses','campaigns','content','resources','accounts','tasks'];
 export const today = () => new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 export const money = cents => new Intl.NumberFormat('es-DO',{style:'currency',currency:'DOP'}).format((Number(cents)||0)/100);
-export const cents = value => Math.round(finite(value)*100);
-export function finite(v,min=0) { const n=Number(v||0); if(!Number.isFinite(n)||n<min||n>1e12) throw Error('Revisa los importes y cantidades: deben ser números válidos.'); return n; }
+export function safeMoney(value){if(!Number.isSafeInteger(value))throw Error('El importe calculado es demasiado grande o no es válido para guardarlo con precisión. Revisa las cantidades y precios.');return value;}
+export const cents = value => safeMoney(Math.round(finite(value)*100));
+export function finite(v,min=0) { const n=Number(v??0); if(!Number.isFinite(n)||n<min||n>1e12) throw Error('Revisa los importes y cantidades: deben ser números válidos.'); return n; }
 export function required(v,label='Nombre') { if(!String(v||'').trim()) throw Error(`${label} es obligatorio.`); return String(v).trim(); }
 function financialDate(value,label='Fecha'){
  required(value,label);
  const date=new Date(`${value}T12:00:00Z`);
  if(!/^\d{4}-\d{2}-\d{2}$/.test(value)||value.startsWith('0000')||!Number.isFinite(+date)||date.toISOString().slice(0,10)!==value)throw Error(`${label}: selecciona una fecha válida.`);
+ return value;
+}
+export function birthDate(value){
+ if(value==='')return '';
+ if(typeof value!=='string')throw Error('Fecha de nacimiento: selecciona una fecha válida.');
+ financialDate(value,'Fecha de nacimiento');
+ if(value>today())throw Error('La fecha de nacimiento no puede estar en el futuro.');
  return value;
 }
 export function emptyState(){ return {version:0,counters:{quotes:0,orders:0,invoices:0,purchases:0},settings:{name:'Life Deco Art',currency:'DOP',timezone:'America/Santo_Domingo',dateFormat:'DD/MM/AAAA',validDays:0,hourly:0,terms:'',paymentInstructions:''},records:{}}; }
@@ -25,21 +33,21 @@ export function calculate(c){
  const materialCost=(c.materials||[]).reduce((sum,r)=>sum+finite(r.quantity)*finite(r.unitCost),0);
  const cost=cents(materialCost+hours*hourly+other+packaging), fee=finite(c.feePercent)/100, margin=finite(c.margin)/100;
  if(fee>=1||margin>=1||fee+margin>=1)throw Error('El margen y la comisión sumados deben ser menores del 100 %.');
- const sale=c.mode==='margin'?Math.ceil(cost/(1-fee-margin)):cents(finite(c.sale)*units);
- const commission=Math.round(sale*fee), profit=sale-cost-commission;
- return {units,cost,unitCost:Math.ceil(cost/units),sale,unitSale:Math.ceil(sale/units),commission,feePercent:finite(c.feePercent),profit,margin:sale?profit/sale*100:0,markup:cost?profit/cost*100:0};
+ const sale=safeMoney(c.mode==='margin'?Math.ceil(cost/(1-fee-margin)):cents(finite(c.sale)*units));
+ const commission=safeMoney(Math.round(sale*fee)), profit=safeMoney(sale-cost-commission);
+ return {units,cost,unitCost:safeMoney(Math.ceil(cost/units)),sale,unitSale:safeMoney(Math.ceil(sale/units)),commission,feePercent:finite(c.feePercent),profit,margin:sale?profit/sale*100:0,markup:cost?profit/cost*100:0};
 }
 export function totals(d){
- const subtotal=(d.lines||[]).reduce((sum,l)=>sum+Math.round(finite(l.quantity)*cents(l.price)),0);
- const discount=d.discountType==='percent'?Math.round(subtotal*finite(d.discount)/100):cents(d.discount);
+ const subtotal=(d.lines||[]).reduce((sum,l)=>safeMoney(sum+safeMoney(Math.round(finite(l.quantity)*cents(l.price)))),0);
+ const discount=safeMoney(d.discountType==='percent'?Math.round(subtotal*finite(d.discount)/100):cents(d.discount));
  if(discount>subtotal)throw Error('El descuento supera el subtotal.');
- const shipping=cents(d.shipping), tax=Math.round((subtotal-discount)*finite(d.taxPercent)/100),total=subtotal-discount+shipping+tax;
- const advance=d.advanceType==='percent'?Math.round(total*finite(d.advance)/100):cents(d.advance);
+ const shipping=cents(d.shipping), tax=safeMoney(Math.round((subtotal-discount)*finite(d.taxPercent)/100)),total=safeMoney(subtotal-discount+shipping+tax);
+ const advance=safeMoney(d.advanceType==='percent'?Math.round(total*finite(d.advance)/100):cents(d.advance));
  if(advance>total)throw Error('El anticipo supera el total.');
  return {subtotal,discount,shipping,tax,total,advance};
 }
-export function paid(s,id){const r=s.records[id];return list(s,'payments',true).filter(p=>p.target===id||(r?.kind==='invoices'&&r.advanceOrderId&&p.target===r.advanceOrderId)).reduce((a,p)=>a+(p.type==='refund'?-p.amount:p.amount),0);}
-export function balance(s,r){return (r.kind==='purchases'?cents(r.total):r.kind==='expenses'?cents(r.amount):totals(r).total)-paid(s,r.id);}
+export function paid(s,id){const r=s.records[id];return list(s,'payments',true).filter(p=>p.target===id||(r?.kind==='invoices'&&r.advanceOrderId&&p.target===r.advanceOrderId)).reduce((a,p)=>safeMoney(a+(p.type==='refund'?-p.amount:p.amount)),0);}
+export function balance(s,r){return safeMoney((r.kind==='purchases'?cents(r.total):r.kind==='expenses'?cents(r.amount):totals(r).total)-paid(s,r.id));}
 export function documentStatus(s,r,date=today()){
  if(r.status==='anulada'||r.status==='cancelado')return r.status;
  if(r.kind==='invoices'&&r.status!=='borrador'){if(balance(s,r)<=0)return 'pagada';return r.due&&r.due<date?'vencida':'pendiente';}
@@ -76,6 +84,7 @@ export function applyCommand(state,cmd,{id=crypto.randomUUID(),at=new Date().toI
   if(old?.kind==='purchases'&&(old.confirmed||paid(s,old.id)!==0))throw Error('La compra ya tiene movimientos; registra un ajuste.');
   if(old?.kind==='expenses'&&old.recordType==='finance-entry')throw Error('Conserva el registro financiero y corrige sus pagos desde el detalle.');
   const data=normalize({...old,...cmd.data,kind:cmd.kind});
+  if(cmd.kind==='clients'&&Object.hasOwn(cmd.data,'dateOfBirth'))data.dateOfBirth=birthDate(cmd.data.dateOfBirth);
   if(cmd.kind==='content')validateContent(data);
   if(old?.kind==='orders'&&paid(s,old.id)>0&&(old.quoteId!==data.quoteId||old.clientId!==data.clientId||totals(data).total<paid(s,old.id)))throw Error('Conserva el vínculo y el importe del pedido que tiene anticipos.');
   if(old?.kind==='orders'&&old.quoteId&&JSON.stringify(totals(old))!==JSON.stringify(totals(data)))throw Error('Este pedido procede de una cotización aprobada. Revisa la cotización antes de cambiar los importes.');
@@ -194,8 +203,9 @@ export function applyCommand(state,cmd,{id=crypto.randomUUID(),at=new Date().toI
   result=create(r.kind,{...r,rootId:null,revision:1,status:r.kind==='quotes'?'borrador':'activo',number:r.kind==='quotes'?number('quotes'):null,name:`${r.name} · copia`,issuedAt:null,approvedAt:null},id);
  }else if(cmd.action==='convert'){
   const r=get(s,cmd.id);if(r.kind!=='quotes'||r.status!=='aprobada'||!['orders','invoices'].includes(cmd.kind))throw Error('Selecciona una cotización aprobada.');
-  const existing=list(s,cmd.kind,true).find(x=>x.quoteId===r.id&&x.status!=='anulada');if(existing)throw Error(`Ya existe ${existing.number} para esta cotización.`);
-  result=create(cmd.kind,{...snapshot(r),name:r.name,quoteId:r.id,number:number(cmd.kind),status:cmd.kind==='orders'?'pendiente':'borrador',stage:cmd.kind==='orders'?'pendiente':undefined,condition:'',rootId:null,revision:1,issuedAt:null,approvedAt:null,due:r.due||''});
+  const existing=list(s,cmd.kind,true).find(x=>x.quoteId===r.id&&x.status!==(cmd.kind==='orders'?'cancelado':'anulada'));if(existing)throw Error(`Ya existe ${existing.number} para esta cotización.`);
+  const source=snapshot(r);if(cmd.kind==='invoices')delete source.stage;
+  result=create(cmd.kind,{...source,name:r.name,quoteId:r.id,number:number(cmd.kind),status:cmd.kind==='orders'?'pendiente':'borrador',...(cmd.kind==='orders'?{stage:'pendiente'}:{}),condition:'',rootId:null,revision:1,issuedAt:null,approvedAt:null,due:r.due||''});
  }else if(cmd.action==='order-progress'){
   const r=get(s,cmd.id);if(r.kind!=='orders')throw Error('Selecciona un pedido válido.');if(cmd.stage==='cancelado')required(cmd.reason,'Motivo');result=update(r,{...orderProgressPatch(r,cmd,at),reason:cmd.reason||r.reason||''});
  }else if(cmd.action==='status'){
@@ -254,5 +264,5 @@ export function applyCommand(state,cmd,{id=crypto.randomUUID(),at=new Date().toI
 export function cashflow(s,from='',to='9999',clientId='',orderId=''){
  const invoices=list(s,'invoices',true),orders=list(s,'orders',true);
  const entries=[...list(s,'payments',true).map(p=>{const t=s.records[p.target];return {...p,concept:t?.name||p.name,origin:t?.kind||'payments',sourceNumber:t?.number||'',clientId:t?.clientId||'',orderId:t?.kind==='orders'?t.id:t?.orderId||t?.advanceOrderId||orders.find(o=>o.quoteId&&o.quoteId===t?.quoteId)?.id||'',signed:(p.direction==='income'?1:-1)*(p.type==='refund'?-1:1)*p.amount};}),...list(s,'expenses',true).filter(e=>e.recordType!=='finance-entry').map(e=>({...e,concept:e.name,origin:'expenses',direction:'expense',signed:-cents(e.amount)}))].filter(e=>(e.date||'')>=from&&(e.date||'')<=to&&(!clientId||e.clientId===clientId)&&(!orderId||e.orderId===orderId)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- return {entries,income:entries.filter(e=>e.direction==='income').reduce((a,e)=>a+e.signed,0),expense:entries.filter(e=>e.direction==='expense').reduce((a,e)=>a-e.signed,0),receivable:invoices.filter(r=>!['borrador','anulada'].includes(r.status)).reduce((a,r)=>a+Math.max(0,balance(s,r)),0),payable:[...list(s,'purchases',true).filter(r=>!['anulada','cancelado'].includes(r.status)),...list(s,'expenses',true).filter(r=>r.recordType==='finance-entry'&&r.direction==='expense')].reduce((a,r)=>a+Math.max(0,balance(s,r)),0)};
+ return {entries,income:entries.filter(e=>e.direction==='income').reduce((a,e)=>safeMoney(a+e.signed),0),expense:entries.filter(e=>e.direction==='expense').reduce((a,e)=>safeMoney(a-e.signed),0),receivable:invoices.filter(r=>!['borrador','anulada'].includes(r.status)).reduce((a,r)=>safeMoney(a+Math.max(0,balance(s,r))),0),payable:[...list(s,'purchases',true).filter(r=>!['anulada','cancelado'].includes(r.status)),...list(s,'expenses',true).filter(r=>r.recordType==='finance-entry'&&r.direction==='expense')].reduce((a,r)=>safeMoney(a+Math.max(0,balance(s,r))),0)};
 }

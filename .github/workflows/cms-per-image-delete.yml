@@ -1,8 +1,6 @@
 name: Fix CMS trash icon markup
 on:
-  push:
-    paths:
-      - '.github/workflows/cms-per-image-delete.yml'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -10,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Preparar control de pruebas antes de publicar
+        uses: ./.github/actions/prepare-hub-gate
       - name: Repair CMS delete controls
         run: |
           python -c "from pathlib import Path; p=Path('CMS.dc.html'); s=p.read_text(); import re; s=re.sub(r'M19 6l-1 14(?:onSobremiHeroRemove|onSobremiFeaturedRemove|ph\.onRemove|onTiendaBannerRemove|f\.onRemove|onAprendeBannerRemove)6L5 6','M19 6l-1 14H6L5 6',s); s=s.replace('),\\\\n      on', '),\\n      on'); p.write_text(s)"

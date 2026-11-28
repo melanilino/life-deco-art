@@ -1,9 +1,6 @@
 name: Bust subpage runtime cache
 on:
-  push:
-    paths:
-      - '.github/workflows/bust-subpage-runtime-cache.yml'
-  workflow_dispatch:
+  workflow_dispatch: null
 permissions:
   contents: write
 jobs:
@@ -11,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Preparar control de pruebas antes de publicar
+        uses: ./.github/actions/prepare-hub-gate
       - name: Version support runtime on five subpages
         run: |
           python - <<'PY'

@@ -176,6 +176,15 @@ test('cumpleaños e inactividad entran una vez cuando los datos cumplen las cond
   assert.equal(x.messages.length,2);
 });
 
+test('A12 la fecha completa del formulario alimenta cumpleaños una vez y al borrar no usa el dato antiguo',async()=>{
+ const x=fixture();await x.publish('welcome',flow=>{flow.trigger='birthday';});x.contact();
+ x.domain.push({id:'client',kind:'clients',email:'ana@example.org',dateOfBirth:'2000-11-22',birthday:'1999-01-01'});
+ await x.api.drain();await x.fresh().drain();assert.equal(x.messages.length,1);
+ const y=fixture();await y.publish('welcome',flow=>{flow.trigger='birthday';});y.contact();
+ y.domain.push({id:'client',kind:'clients',email:'ana@example.org',dateOfBirth:'',birthday:'2000-11-22'});
+ await y.api.drain();assert.equal(y.messages.length,0);
+});
+
 test('las métricas usan envíos y píxeles firmados, y no inventan canjes',async()=>{
   const x=fixture();
   await x.publish();

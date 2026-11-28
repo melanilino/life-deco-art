@@ -4,7 +4,7 @@ import { setImmediate as flush } from 'node:timers/promises';
 import { bindAutomations } from '../panel/automation-editor.mjs';
 import { starter } from '../panel/automation-model.mjs';
 
-async function navigationFixture(run, { fail = false, gate = false } = {}) {
+async function navigationFixture(run, { fail = false, gate = false,home = false } = {}) {
   const original = new Map();
   const install = (key,value) => { original.set(key,Object.getOwnPropertyDescriptor(globalThis,key));Object.defineProperty(globalThis,key,{value,writable:true,configurable:true}); };
   const listeners = {}, storage = new Map(), requests = [], errors = [];
@@ -12,10 +12,11 @@ async function navigationFixture(run, { fail = false, gate = false } = {}) {
   const delay = gate ? new Promise(resolve=>{release=resolve;}) : null;
   const flow = starter('welcome','paused-flow','mail-one');flow.stage=0;
   let row = { id:flow.id,draft:flow,status:'paused',version:1,savedAt:'2026-11-23T12:00:00Z' };
-  const result = { innerHTML:'',querySelector:()=>null,addEventListener:(type,fn)=>{listeners[type]=fn;} };
+  const body={innerHTML:''};
+  const result = { innerHTML:'',querySelector:selector=>selector==='.auto-list tbody'?body:null,addEventListener:(type,fn)=>{listeners[type]=fn;} };
   const workspace = { querySelector:()=>null,addEventListener:(type,fn)=>{listeners['workspace-'+type]=fn;},removeEventListener(){},scrollIntoView(){} };
   const root = { isConnected:true,parentNode:{},querySelector:()=>result,closest:()=>workspace };
-  install('location',{hash:'#marketing-automation/paused-flow'});
+  install('location',{hash:home?'#marketing-automation':'#marketing-automation/paused-flow'});
   install('window',{addEventListener(){},removeEventListener(){}});
   install('localStorage',{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)});
   install('MutationObserver',class{observe(){}disconnect(){}});
@@ -36,11 +37,22 @@ async function navigationFixture(run, { fail = false, gate = false } = {}) {
     let prevented=false;
     const back = () => listeners.click({target:{closest:selector=>selector==='a[href="#marketing-automation"]'?{}:null},preventDefault:()=>{prevented=true;}});
     const headerBack = () => listeners['workspace-click']({target:{closest:selector=>selector==='.section-action-header a[href="#marketing-automation"]'?{}:null},preventDefault:()=>{prevented=true;}});
-    await run({edit,back,headerBack,requests,errors,release,row:()=>row,prevented:()=>prevented});
+    const search=value=>listeners.input({target:{value,matches:selector=>selector==='[data-list-search]'}});
+    await run({edit,back,headerBack,requests,errors,release,search,body,result,row:()=>row,prevented:()=>prevented});
   } finally {
     for(const [key,descriptor] of original){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}
   }
 }
+
+test('A18 búsqueda sin coincidencias muestra vacío y al borrar recupera filas sin reconstruir el buscador',async()=>{
+ await navigationFixture(async f=>{
+  const initial=f.result.innerHTML;
+  f.search('sin-coincidencias');assert.match(f.body.innerHTML,/No hay automatizaciones con estos filtros/);
+  assert.doesNotMatch(f.body.innerHTML,/data-open=/);assert.equal(f.result.innerHTML,initial);
+  f.search('');assert.match(f.body.innerHTML,/data-open="paused-flow"/);assert.doesNotMatch(f.body.innerHTML,/No hay automatizaciones/);
+  assert.equal(f.result.innerHTML,initial);assert.equal(f.requests.length,0);
+ },{home:true});
+});
 
 test('volver a la lista guarda la edición inmediata y conserva la pausa', async()=>{
   await navigationFixture(async f=>{

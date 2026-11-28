@@ -1,7 +1,18 @@
 # Herramientas de prueba y evidencia local; no forman parte del sitio publicado.
+.tools/
+docs/
+firebase.hub.json
+firebase.cms.json
+firebase.recovery.json
+firebase.a01-proof.json
+firebase.a01-contract.json
 tests/
 .impeccable/
 PRODUCT.md
 panel/*.md
 scripts/panel-dev-server.mjs
 scripts/panel-ui-refinements.mjs
+scripts/financial-migration-local.mjs
+scripts/hub-fresh-start.mjs
+scripts/hub-backup/
+firebase.backup.json

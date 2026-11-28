@@ -1,4 +1,4 @@
-import {list} from './domain.mjs';
+import {list,birthDate} from './domain.mjs';
 export function clientFormValues(record={}){
  const company=record.clientType==='company';
  return {...record,clientType:company?'company':'person',personName:company?'':record.name||'',personPhone:company?'':record.phone||'',personEmail:company?'':record.email||'',companyName:company?record.name||record.companyName||'':'',companyPhone:company?record.phone||'':'',companyEmail:company?record.email||'':'',interests:Array.isArray(record.interests)?record.interests:String(record.interests||'').split(',').map(v=>v.trim()).filter(Boolean)};
@@ -23,6 +23,7 @@ export function clientData(fd){
  const data={name,clientType:type,phone,email,companyName:company?name:'',ageRange:company?'':value('ageRange'),gender:company?'':value('gender'),interests:fd.getAll('interests')};
  for(const key of ['contactName','role','instagram','rnc','source','preferredChannel','tags','observations','identityNumber','address','sector','city','deliveryReference','deliveryPreference'])data[key]=value(key);
  if(fd.has('notes'))data.notes=value('notes');
+ if(fd.has('dateOfBirth'))data.dateOfBirth=birthDate(value('dateOfBirth'));
  return data;
 }
 export function createClientGuard({ask,getHash,setHash}){

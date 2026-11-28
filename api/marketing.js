@@ -4,9 +4,15 @@ const core = require('../marketing/core.cjs');
 const { service, settingsPath, subscribers, subscriberSummary } = require('../marketing/service.cjs');
 const { automations, validId } = require('../marketing/automations.cjs');
 const { tasks } = require('../marketing/tasks.cjs');
+const { backupPage } = require('../marketing/backup.cjs');
+const {randomUUID}=require('node:crypto');
+const {auditAction}=require('../marketing/audit.cjs');
+const {reindexStep}=require('../marketing/query-index.cjs');
 
 const site = 'https://lifedecoart.com';
 const unsubscribePattern = /^[a-f0-9]{64}\.[a-f0-9]{64}$/;
+// Cuenta propietaria del Hub, la misma que delimita panel/storage.rules.
+const marketingOwnerUid = 'HYMvz06CtsTK1ny44VJRNfLXV0K2';
 
 async function owner(req, db) {
   const idToken = req.headers.authorization?.match(/^Bearer ([\w.-]+)$/)?.[1];
@@ -14,7 +20,7 @@ async function owner(req, db) {
   let claims;
   try { claims = JSON.parse(Buffer.from(idToken.split('.')[1], 'base64url')); }
   catch { return false; }
-  if (claims.aud !== project || claims.iss !== `https://securetoken.google.com/${project}`) return false;
+  if (claims.aud !== project || claims.iss !== `https://securetoken.google.com/${project}` || claims.sub !== marketingOwnerUid) return false;
   const { firebaseConfig } = await import('../panel/firebase-config.mjs');
   const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${firebaseConfig.apiKey}`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken }),
@@ -22,9 +28,11 @@ async function owner(req, db) {
   });
   if (!response.ok) return false;
   const account = (await response.json()).users?.[0];
-  if (!account || account.disabled || account.localId !== claims.sub || !/^[\w-]+$/.test(account.localId || '')) return false;
+  if (!account || account.disabled || account.localId !== claims.sub || account.localId !== marketingOwnerUid) return false;
   const access = await db.read(`panelAccess/${account.localId}`);
-  return access?.data.enabled?.booleanValue === true ? account : false;
+  if(access?.data.enabled?.booleanValue !== true)return false;
+  db.setAuditActor({kind:'owner',uid:account.localId});
+  return account;
 }
 
 function publicPage(res, title, body) {
@@ -45,18 +53,26 @@ function subscriberRow(id, data) {
 async function admin(req, res, url, action, marketing, db, sequences, scheduler) {
   const account = await owner(req, db);
   if (!account) return res.status(403).json({ error: 'Inicia sesión con una cuenta autorizada del Hub.' });
+  if (req.method === 'GET' && action === 'backup') {
+    try { return res.json(await backupPage(db,url.searchParams.get('collection'),url.searchParams.get('page')||'')); }
+    catch { return res.status(503).json({error:'No se pudo completar la copia de Marketing. No se descargará una copia parcial.'}); }
+  }
   if (req.method === 'GET' && action === 'automations') {
-    return res.json({ rows: await sequences.list(), mailReady: gmail.configured(),
+    if(url.searchParams.get('paged')!=='1')return res.status(426).json({error:'Actualiza el Hub para consultar el listado completo.'});
+    return res.json({ ...await sequences.list(url.searchParams.get('page')||''), mailReady: gmail.configured(),
       sampleName: account.displayName || account.email.split('@')[0], scheduler: scheduler.configured() ? 'tasks' : 'daily' });
   }
   if (req.method === 'GET' && action === 'flow-wait-test-status') {
     return res.json(await sequences.testStatus(url.searchParams.get('id'),account.localId));
   }
   if (req.method === 'GET' && action === 'flow-metrics' && validId(url.searchParams.get('id'))) {
-    return res.json(await sequences.metrics(url.searchParams.get('id')));
+    if(url.searchParams.get('paged')!=='1')return res.status(426).json({error:'Actualiza el Hub para consultar las métricas completas.'});
+    return res.json(await sequences.metrics(url.searchParams.get('id'),url.searchParams.get('page')||''));
   }
-  if (req.method === 'GET' && action === 'subscriber-summary') return res.json(await subscriberSummary(db));
-  if (req.method === 'GET' && action === 'automation-summary') return res.json(await subscriberSummary(db, new Date(), true));
+  if (req.method === 'GET' && ['subscriber-summary','automation-summary'].includes(action)) {
+    if(url.searchParams.get('paged')!=='1')return res.status(426).json({error:'Actualiza el Hub para consultar el resumen completo.'});
+    return res.json(await subscriberSummary(db,new Date(),action==='automation-summary',url.searchParams.get('page')||''));
+  }
   if (req.method === 'GET' && action === 'subscribers') {
     const page = await db.list(subscribers, url.searchParams.get('page') || '');
     return res.json({ next: page.next, rows: page.rows.map(({ id, data }) => subscriberRow(id, data)) });
@@ -70,6 +86,7 @@ async function admin(req, res, url, action, marketing, db, sequences, scheduler)
     return res.json({ next: page.next, rows: page.rows.map(({ data }) => data) });
   }
   if (req.method !== 'POST') return res.status(405).end();
+  if(action==='prepare-queries')return res.json(await reindexStep(db,{restart:req.body?.restart===true}));
   const { body } = req;
   if (action === 'flow-wait-test') {
     if (!validId(body?.id)) return res.status(400).json({error:'Selecciona una automatización válida.'});
@@ -154,19 +171,23 @@ async function admin(req, res, url, action, marketing, db, sequences, scheduler)
 }
 
 module.exports = async function handler(req, res) {
+  const requestId=randomUUID();
+  res.setHeader('X-Request-Id',requestId);
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Referrer-Policy', 'no-referrer');
+  if(process.env.VERCEL_ENV!=='production')return res.status(503).json({error:'Marketing real no está disponible en este entorno de pruebas.'});
   try {
     const url = new URL(req.url, site);
     const action = url.searchParams.get('action');
     const secret = process.env.MARKETING_SECRET;
     if (!secret || secret.length < 32) return res.status(503).json({ error: 'Marketing todavía necesita configuración.' });
-    const db = forIdentity(req.headers['x-vercel-oidc-token']);
+    const db = forIdentity(req.headers['x-vercel-oidc-token'],{requestId,action:auditAction(action),actor:{kind:'public'}});
     const scheduler = tasks(req.headers['x-vercel-oidc-token'],secret,site);
     const sequences = automations(db, gmail, secret, site,() => new Date(),scheduler);
     const marketing = service(db, gmail, secret, site, sequences);
     if (action === 'task-wake') {
       if (req.method !== 'POST' || !scheduler.validWake(req.body)) return res.status(403).end();
+      db.setAuditActor({kind:'system',source:'cloud-tasks'});
       await sequences.wake(req.body.jobId);
       return res.json({ok:true});
     }
@@ -213,12 +234,14 @@ module.exports = async function handler(req, res) {
     }
     if (action === 'queue') {
       if (req.method !== 'GET' || !process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) return res.status(403).end();
+      db.setAuditActor({kind:'system',source:'cron'});
       await marketing.drain();
       await sequences.drain();
       return res.json({ ok: true });
     }
     return await admin(req, res, url, action, marketing, db, sequences, scheduler);
   } catch {
-    return res.status(503).json({ error: 'No pudimos completar la operación. Inténtalo nuevamente.' });
+    console.error(JSON.stringify({event:'marketing-request-failed',requestId}));
+    return res.status(503).json({ error: 'No pudimos completar la operación. Inténtalo nuevamente.',requestId });
   }
 };

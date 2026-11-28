@@ -3,6 +3,18 @@ import assert from 'node:assert/strict';
 import {clientFormValues,findClientDuplicate,clientData,createClientGuard} from '../panel/client-model.mjs';
 import {emptyState,applyCommand} from '../panel/domain.mjs';
 const fd=values=>{const d=new FormData();for(const [key,value]of Object.entries(values))for(const v of Array.isArray(value)?value:[value])d.append(key,v);return d;};
+
+test('A12 fecha de nacimiento opcional se guarda y rechaza fechas imposibles o futuras',()=>{
+ const values={personName:'Cliente ficticio',personPhone:'809',dateOfBirth:'2000-02-29'};
+ const data=clientData(fd(values));assert.equal(data.dateOfBirth,'2000-02-29');
+ const created=applyCommand(emptyState(),{action:'save',kind:'clients',data},{id:'birth-fixture'});
+ assert.equal(clientFormValues(created.state.records['birth-fixture']).dateOfBirth,'2000-02-29');
+ assert.equal(clientData(fd({...values,dateOfBirth:''})).dateOfBirth,'');
+ for(const dateOfBirth of ['2001-02-29','2000-13-01','0000-01-01','9999-01-01','11-22']){
+  assert.throws(()=>clientData(fd({...values,dateOfBirth})),/fecha/i);
+  assert.throws(()=>applyCommand(emptyState(),{action:'save',kind:'clients',data:{name:'Ficticio',dateOfBirth}},{id:'bad'}),/fecha/i);
+ }
+});
 test('precarga persona/empresa e intereses antiguos sin perder campos',()=>{const person=clientFormValues({name:'Ana',phone:'809',email:'a@example.invalid',interests:'Lettering, Regalos',notes:'Conservar'});assert.equal(person.personName,'Ana');assert.equal(person.personPhone,'809');assert.deepEqual(person.interests,['Lettering','Regalos']);assert.equal(person.notes,'Conservar');const company=clientFormValues({clientType:'company',name:'Taller',phone:'123',email:'t@example.invalid',rnc:'ABC'});assert.equal(company.companyName,'Taller');assert.equal(company.companyPhone,'123');assert.equal(company.rnc,'ABC');assert.equal(company.personName,'');});
 test('crear y editar usan las mismas validaciones y actualizan el mismo registro',()=>{let s=emptyState();const create=clientData(fd({clientType:'person',personName:' Ana ',personPhone:'809',interests:['Lettering','Regalos'],observations:'Texto'}));s=applyCommand(s,{action:'save',kind:'clients',data:{...create,notes:'Nota previa'}},{id:'c'}).state;const update=clientData(fd({clientType:'person',personName:'Ana nueva',personPhone:'809',interests:['Regalos'],ageRange:'25–34'}));s=applyCommand(s,{action:'save',kind:'clients',id:'c',data:update}).state;assert.equal(Object.keys(s.records).length,1);assert.equal(s.records.c.name,'Ana nueva');assert.equal(s.records.c.notes,'Nota previa');assert.deepEqual(s.records.c.interests,['Regalos']);assert.throws(()=>clientData(fd({clientType:'person',personName:'Ana'})),/teléfono/);assert.throws(()=>clientData(fd({clientType:'company',companyPhone:'123'})),/nombre de la empresa/);const company=clientData(fd({clientType:'company',companyName:'Empresa',companyPhone:'123',ageRange:'25–34',gender:'Mujer'}));assert.equal(company.ageRange,'');assert.equal(company.gender,'');});
 test('duplicados excluyen el propio cliente y distinguen teléfono de correo',()=>{const s=emptyState();s.records.c={id:'c',kind:'clients',phone:'(809) 555-0101',email:'ana@example.invalid'};assert.equal(findClientDuplicate(s,{phone:'8095550101',email:'ANA@example.invalid'},'c'),null);assert.deepEqual(findClientDuplicate(s,{phone:'999',email:'ANA@example.invalid'}).fields,['correo']);assert.deepEqual(findClientDuplicate(s,{phone:'8095550101'}).fields,['teléfono']);assert.deepEqual(findClientDuplicate(s,{phone:'8095550101',email:'ana@example.invalid'}).fields,['teléfono','correo']);});
