@@ -1,5 +1,14 @@
 # Cierre del Hub y publicación pendiente
 
+## Publicado y verificado — 28 de noviembre de 2026
+
+La propietaria autorizó publicación y limpieza. **El Hub está publicado y el inicio limpio comprobado en producción.** Commit `c0cd7563f845cd3ba1f276237dc8b90856b6b035`, Vercel `dpl_5JLtJWpjtJr664PvzBbDxh2dskCR` READY, dominio oficial confirmado. Suite completa GitHub en success antes de integrar; 394 pruebas locales superadas.
+
+Se eliminaron atómicamente 84 documentos de trabajo, se conservaron acceso/configuración y seis archivos originales, y se inicializaron contrato financiero 2 y consultas esquema 2. Guardado real de configuración confirmado desde la interfaz sin inventar ventas: versión 45, una entrada legítima de historial administrativo, cero registros de negocio y cuatro contadores en cero. Imágenes/PDF descargados correctamente; acceso sin autenticación ni token rechazado. Sin correos enviados ni automatizaciones activadas para probar. Reglas CMS, cambios previos ajenos y prototipos no publicados.
+
+[Informe de publicación y estado por hallazgo](publicacion-hub-20261128.md). A16 conserva únicamente la autorización pendiente para proteger permanentemente main: la revisión automática rechazó añadir esas restricciones sin confirmación exacta. El workflow ya está publicado y funciona. No se afirma protección de rama ni cierre de esa decisión todavía. Esta actualización sustituye los estados inferiores de «sin publicar», «limpieza pendiente» y «98 %», que se conservan como antecedentes.
+
+
 28 de noviembre de 2026. Este documento sustituye la secuencia de migración de datos antiguos para el inicio limpio autorizado. No autoriza ni acredita una publicación.
 
 ## Decisión y límite del trabajo
