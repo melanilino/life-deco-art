@@ -1,5 +1,14 @@
 # Hub publicado e inicio limpio verificado
 
+## Cierre completado — 28 de noviembre de 2026
+
+**100 % del alcance de cierre acordado para el Hub.** Publicación y limpieza ejecutadas, guardado real de configuración comprobado, archivos conservados/descargados y respaldo recuperable verificado. Diseño y funciones conservados; sin correos ni automatizaciones activados para probar.
+
+La propietaria delegó el criterio tras conocer las cuatro protecciones concretas de main. Se activaron y releyeron: `hub-tests` obligatorio, rama actualizada antes de integrar, exigencia también a administradores, borrado y push forzado deshabilitados. A16 queda cerrado para este alcance. El rechazo inicial de revisión automática quedó resuelto con esa decisión posterior; no se eludió.
+
+Las menciones inferiores a autorización pendiente son antecedentes anteriores a esta confirmación. A02 conserva la excepción explícita de seis enlaces; CMS y mejoras opcionales fuera del alcance no se presentan como trabajo pendiente del cierre del Hub. «Listo para usar» no constituye una garantía de cero errores futuros.
+
+
 28 de noviembre de 2026, America/Santo_Domingo. La propietaria autorizó expresamente publicación y limpieza («Sí, ambos») y posteriormente la lectura mínima de Firestore para el agente administrado de Storage.
 
 ## Resultado operativo
@@ -51,7 +60,7 @@ Los seis archivos originales de Storage se conservaron, según la excepción apr
 | A08/A15 | Cabeceras, reglas y permiso mínimo publicados/verificados; configuración y acceso originales conservados |
 | A09/A10/A11/A12 | Correcciones integradas y pruebas locales/remotas verdes; no se crearon registros financieros ficticios reales |
 | A13/A14 | Backend/cliente publicados, esquema vacío 2 listo y consultas de Marketing reales en cero; sin activar correos o tareas para probar |
-| A16 | Workflow automático publicado y ejecutado con éxito; reparaciones antiguas manuales. Protección permanente de `main` pendiente de autorización exacta tras rechazo de revisión automática |
+| A16 | Workflow automático publicado y ejecutado con éxito; reparaciones antiguas manuales. Protección de main activa y releída tras la decisión delegada de la propietaria: check obligatorio, strict, administradores incluidos, sin borrado ni push forzado |
 | A17/A18/A19/A20/A21 | Correcciones integradas y verificadas por la suite; páginas vacías y navegación revisadas en producción |
 
 ## Protección de publicaciones: decisión pendiente

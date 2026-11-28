@@ -1,5 +1,14 @@
 # Auditoría del HUB — diagnóstico y seguimiento de correcciones
 
+## Cierre completado — 28 de noviembre de 2026
+
+**100 % del alcance de cierre acordado para el Hub.** Publicación y limpieza ejecutadas, guardado real de configuración comprobado, archivos conservados/descargados y respaldo recuperable verificado. Diseño y funciones conservados; sin correos ni automatizaciones activados para probar.
+
+La propietaria delegó el criterio tras conocer las cuatro protecciones concretas de main. Se activaron y releyeron: `hub-tests` obligatorio, rama actualizada antes de integrar, exigencia también a administradores, borrado y push forzado deshabilitados. A16 queda cerrado para este alcance. El rechazo inicial de revisión automática quedó resuelto con esa decisión posterior; no se eludió.
+
+Las menciones inferiores a autorización pendiente son antecedentes anteriores a esta confirmación. A02 conserva la excepción explícita de seis enlaces; CMS y mejoras opcionales fuera del alcance no se presentan como trabajo pendiente del cierre del Hub. «Listo para usar» no constituye una garantía de cero errores futuros.
+
+
 ## Publicado y verificado — 28 de noviembre de 2026
 
 La propietaria autorizó publicación y limpieza. **El Hub está publicado y el inicio limpio comprobado en producción.** Commit `c0cd7563f845cd3ba1f276237dc8b90856b6b035`, Vercel `dpl_5JLtJWpjtJr664PvzBbDxh2dskCR` READY, dominio oficial confirmado. Suite completa GitHub en success antes de integrar; 394 pruebas locales superadas.

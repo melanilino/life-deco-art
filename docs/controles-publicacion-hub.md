@@ -1,5 +1,14 @@
 # Controles de publicación compartida que protegen el Hub
 
+## Cierre completado — 28 de noviembre de 2026
+
+**100 % del alcance de cierre acordado para el Hub.** Publicación y limpieza ejecutadas, guardado real de configuración comprobado, archivos conservados/descargados y respaldo recuperable verificado. Diseño y funciones conservados; sin correos ni automatizaciones activados para probar.
+
+La propietaria delegó el criterio tras conocer las cuatro protecciones concretas de main. Se activaron y releyeron: `hub-tests` obligatorio, rama actualizada antes de integrar, exigencia también a administradores, borrado y push forzado deshabilitados. A16 queda cerrado para este alcance. El rechazo inicial de revisión automática quedó resuelto con esa decisión posterior; no se eludió.
+
+Las menciones inferiores a autorización pendiente son antecedentes anteriores a esta confirmación. A02 conserva la excepción explícita de seis enlaces; CMS y mejoras opcionales fuera del alcance no se presentan como trabajo pendiente del cierre del Hub. «Listo para usar» no constituye una garantía de cero errores futuros.
+
+
 26 de noviembre de 2026. Archivos preparados en la rama de trabajo. **Ningún workflow se ha ejecutado en GitHub durante esta corrección; no hubo commit, push ni despliegue.**
 
 ## Decisión de la propietaria
