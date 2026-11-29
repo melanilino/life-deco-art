@@ -1,5 +1,18 @@
 # Hub publicado e inicio limpio verificado
 
+## A02 cerrado — seis enlaces antiguos revocados, 28 de noviembre de 2026
+
+La propietaria autorizó expresamente revocar los seis enlaces para comenzar de cero. Esta decisión sustituye la conservación temporal anterior; esa excepción ya no sigue vigente.
+
+Se retiró únicamente el metadato del token de descarga de los seis objetos inventariados en el bucket original del Hub, usando precondiciones de generación y metageneración. Se guardó la metadata previa solo en un directorio privado de Cloud Shell. No se copiaron tokens al repositorio ni al informe.
+
+**Resultado verificado:** seis objetos actualizados y seis enlaces anteriores rechazados con 401/403. Los seis archivos conservan la misma generación, tamaño, tipo y SHA-256 de contenido; los demás metadatos permanecen iguales. La lectura administrativa de los bytes sigue funcionando. No se borraron archivos, no se crearon enlaces de reemplazo ni se cambiaron reglas, IAM, diseño, configuración del Hub, registros de negocio o servicios de respaldo. No hubo correos ni automatizaciones ejecutados.
+
+Archivos: Prueba Hub - logo principal.png; Life Deco Art.png; Prueba Hub - documento.pdf; Camelia Beauty.ttf; Montserrat-Light.otf; Prueba Hub - logo adicional.png. Las fichas antiguas ya fueron vaciadas durante el inicio limpio autorizado; se puede cargar el contenido nuevo desde el Hub.
+
+Evidencia privada: `hub-token-revocation-result.log` y directorio privado `hub-token-revocation-*` de la cuenta propietaria en Cloud Shell. Una recuperación futura no debe reintroducir tokens antiguos; no se ha restaurado ninguno. Las secciones inferiores quedan como historial del estado anterior.
+
+
 ## Cierre completado — 28 de noviembre de 2026
 
 **100 % del alcance de cierre acordado para el Hub.** Publicación y limpieza ejecutadas, guardado real de configuración comprobado, archivos conservados/descargados y respaldo recuperable verificado. Diseño y funciones conservados; sin correos ni automatizaciones activados para probar.
