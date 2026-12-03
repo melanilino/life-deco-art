@@ -5,6 +5,14 @@
   ],
   "headers": [
     {
+      "source": "/",
+      "headers": [{"key": "Content-Security-Policy", "value": "frame-ancestors 'self'"}]
+    },
+    {
+      "source": "/(sobre-mi|tienda|aprende|blog|encargo-personalizado|contacto|politica-de-privacidad|terminos-y-condiciones|servicios)(.*)",
+      "headers": [{"key": "Content-Security-Policy", "value": "frame-ancestors 'self'"}]
+    },
+    {
       "source": "/panel(.html)?",
       "headers": [
         {"key": "Cache-Control", "value": "no-store"},
