@@ -33,3 +33,7 @@ WEB-01: publicado y verificado en Vercel READY, commit b0004a41f50d90cee4270acc7
 ## WEB-10 — Contacto con teclado
 
 Se utiliza un formulario real, envío semántico y prevención de navegación. Se conserva el estilo y las validaciones existentes; no se ha cambiado el destino ni el criterio de éxito de Apps Script (WEB-03 sigue pendiente). Tres pruebas aprobadas: estructura de envío, datos vacíos, correo inválido y bloqueo de doble envío. Publicación pendiente.
+
+## WEB-04 — Estados de publicación
+
+Blog, recursos, cursos/talleres e Inicio admiten únicamente Activo, Publicado y registros heredados sin estado. Los estados archivados/borradores de entidades prevalecen sobre copias antiguas y los detalles no reviven un ID retirado mediante su placeholder. Los placeholders que no tienen un registro retirado se conservan. Cuatro pruebas aprobadas sobre lógica real de plantillas. Esto controla la presentación; no cierra la lectura directa de WEB-02 y no se afirma lo contrario. Publicación pendiente.

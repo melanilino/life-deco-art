@@ -239,9 +239,9 @@ class Component extends DCLogic {
       const entityType = type === 'taller' ? 'workshops' : 'courses';
       const [data, entities, allCourses, allWorkshops, globalData] = await Promise.all([
         cms.getPageContent('aprende'),
-        cms.getEntities(entityType).catch(() => []),
-        cms.getEntities('courses').catch(() => []),
-        cms.getEntities('workshops').catch(() => []),
+        cms.getEntities(entityType, { includeDrafts: true }).catch(() => []),
+        cms.getEntities('courses', { includeDrafts: true }).catch(() => []),
+        cms.getEntities('workshops', { includeDrafts: true }).catch(() => []),
         cms.getPageContent('global').catch(() => ({})),
       ]);
       const legacyItems = type === 'taller' ? (Array.isArray(data.talleres) ? data.talleres : []) : (Array.isArray(data.cursos) ? data.cursos : []);
@@ -251,10 +251,10 @@ class Component extends DCLogic {
       const entityById = new Map(entityItems.map((entry, index) => [String(entry.id || (type === 'taller' ? `w${index + 1}` : `cu${index + 1}`)), entry]));
       const itemIds = [...new Set([...legacyById.keys(), ...entityById.keys()])];
       const items = itemIds.map((itemId) => ({ ...useful(legacyById.get(itemId)), ...useful(entityById.get(itemId)), id: itemId }));
-      const item = items.filter((entry) => (entry.status || 'Activo') !== 'Borrador').find((entry, index) => String(entry.id || (type === 'taller' ? `w${index + 1}` : `cu${index + 1}`)) === String(id));
+      const item = items.filter((entry) => (!entry.status || ['Activo', 'Publicado'].includes(entry.status))).find((entry, index) => String(entry.id || (type === 'taller' ? `w${index + 1}` : `cu${index + 1}`)) === String(id));
       if (item) {
         const relation = String(item.nextItemId || '').split(':'), relatedList = relation[0] === 'taller' ? ((data.talleres && data.talleres.length) ? data.talleres : allWorkshops) : ((data.cursos && data.cursos.length) ? data.cursos : allCourses);
-        const relatedItem = relation[1] ? relatedList.filter((entry) => (entry.status || 'Activo') !== 'Borrador').find((entry) => String(entry.id) === relation[1]) : null;
+        const relatedItem = relation[1] ? relatedList.filter((entry) => (!entry.status || ['Activo', 'Publicado'].includes(entry.status))).find((entry) => String(entry.id) === relation[1]) : null;
         this.setState({ liveItem: { ...item, relatedItem }, whatsappNumber: String(globalData.whatsappNumber || '18495390410').replace(/\D/g, '') || '18495390410' });
       } else {
         const placeholders = type === 'taller'
@@ -267,7 +267,7 @@ class Component extends DCLogic {
               { id: 'cu2', name: 'Lettering digital', level: 'Nivel avanzado · Online', price: '$60 / persona', desc: 'Lleva tus trazos a tablet: pinceles, texturas y acabados listos para imprimir.' },
             ];
         const placeholder = placeholders.find((entry) => entry.id === id);
-        if (placeholder) this.setState({ liveItem: placeholder, whatsappNumber: String(globalData.whatsappNumber || '18495390410').replace(/\D/g, '') || '18495390410' });
+        if (placeholder && !items.some(entry => String(entry.id) === String(id))) this.setState({ liveItem: placeholder, whatsappNumber: String(globalData.whatsappNumber || '18495390410').replace(/\D/g, '') || '18495390410' });
         else window.location.replace(`/aprende?tab=${type === 'taller' ? 'Talleres' : 'Cursos'}`);
       }
     } catch (error) {

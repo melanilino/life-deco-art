@@ -513,18 +513,24 @@ class Component extends DCLogic {
       const cms = await import('./cms.js');
       const [data, cursos, talleres, gratis, blog, esenciales, comunidad, globalData] = await Promise.all([
         cms.getPageContent('aprende'),
-        cms.getEntities('courses').catch(() => []),
-        cms.getEntities('workshops').catch(() => []),
-        cms.getEntities('resources').catch(() => []),
-        cms.getEntities('posts').catch(() => []),
-        cms.getEntities('essentials').catch(() => []),
-        cms.getEntities('communities').catch(() => []),
+        cms.getEntities('courses', { includeDrafts: true }).catch(() => []),
+        cms.getEntities('workshops', { includeDrafts: true }).catch(() => []),
+        cms.getEntities('resources', { includeDrafts: true }).catch(() => []),
+        cms.getEntities('posts', { includeDrafts: true }).catch(() => []),
+        cms.getEntities('essentials', { includeDrafts: true }).catch(() => []),
+        cms.getEntities('communities', { includeDrafts: true }).catch(() => []),
         cms.getPageContent('global').catch(() => ({})),
       ]);
       const mergeAdjustments = (entities, pageItems) => {
         const map = Object.fromEntries((pageItems || []).map((item) => [item.id, item]));
         return entities.map((item) => ({ ...item, imageAdjustments: item.imageAdjustments || (map[item.id] && map[item.id].imageAdjustments) || {} }));
       };
+      // A hidden entity must not be revived by an older copy in a page array.
+      for (const [field, entities] of [['cursos',cursos],['talleres',talleres],['gratis',gratis],['blog',blog],['esenciales',esenciales],['comunidad',comunidad]]) {
+        const states = new Map(entities.map(item => [String(item.id), item.status]));
+        if (Array.isArray(data[field])) data[field] = data[field].map(item => states.has(String(item.id)) && states.get(String(item.id))
+          ? {...item, status:states.get(String(item.id))} : item);
+      }
       const cursosMerged = mergeAdjustments(cursos, data.cursos);
       const talleresMerged = mergeAdjustments(talleres, data.talleres);
       const gratisMerged = mergeAdjustments(gratis, data.gratis);
@@ -730,9 +736,9 @@ class Component extends DCLogic {
     const isCursos = category === 'Cursos';
     const isComunidad = category === 'Comunidad';
     const live = this.state.aprendeLive || {};
-    const publishedOrPlaceholders = (items, placeholders, isPublished = (item) => (item.status || 'Activo') !== 'Borrador') => {
+    const publishedOrPlaceholders = (items, placeholders, isPublished = (item) => (!item.status || ['Activo', 'Publicado'].includes(item.status))) => {
       const published = (Array.isArray(items) ? items : []).filter(isPublished);
-      return published.length ? published : placeholders;
+      return Array.isArray(items) && items.length ? published : placeholders;
     };
     const imageProps = (item, fallback) => ({ imageSrcset: (item.imageMeta && item.imageMeta.imageUrl && item.imageMeta.imageUrl.srcset) || '', imageAlt: (item.imageAlts && item.imageAlts.imageUrl) || item.name || item.title || fallback });
     const communitySource = publishedOrPlaceholders(live.comunidad, [{}]);

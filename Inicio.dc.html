@@ -770,7 +770,7 @@ class Component extends DCLogic {
     const aprende = this.state.aprendeContent || {};
     const spotlightType = c.spotlightDestinationType || 'section';
     const spotlightTarget = c.spotlightDestinationId || 'Talleres';
-    const published = (items) => (Array.isArray(items) ? items : []).filter((item) => (item.status || 'Activo') !== 'Borrador');
+    const published = (items) => (Array.isArray(items) ? items : []).filter((item) => (!item.status || ['Activo', 'Publicado'].includes(item.status)));
     const listByType = { course: aprende.cursos, workshop: aprende.talleres, free: aprende.gratis, blog: aprende.blog, community: aprende.comunidad };
     const spotlightItem = published(listByType[spotlightType]).find((item) => String(item.id) === String(spotlightTarget)) || null;
     const sectionNames = { Esenciales: 'Esenciales', Cursos: 'Cursos', Talleres: 'Talleres', Gratis: 'Gratis', Blog: 'Blog', Comunidad: 'Comunidad' };

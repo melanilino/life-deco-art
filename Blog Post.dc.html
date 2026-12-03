@@ -209,7 +209,7 @@ class Component extends DCLogic {
       this.sanitizePostHtml = cms.sanitizeRichHtml;
       const [data, entities] = await Promise.all([
         cms.getPageContent('aprende'),
-        cms.getEntities('posts').catch(() => []),
+        cms.getEntities('posts', { includeDrafts: true }).catch(() => []),
       ]);
       const legacyPosts = Array.isArray(data.blog) ? data.blog : [];
       const entityPosts = Array.isArray(entities) ? entities : [];
@@ -246,7 +246,7 @@ class Component extends DCLogic {
     const container = document.querySelector('.post-body');
     if (!container) return;
     const posts = (this.state.allPosts.length ? this.state.allPosts : this.DEFAULT_POSTS)
-      .filter(post => (post.status || 'Activo') !== 'Borrador');
+      .filter(post => (!post.status || ['Activo', 'Publicado'].includes(post.status)));
     const id = new URLSearchParams(window.location.search).get('id') || (posts[0] && posts[0].id);
     const found = posts.find(post => String(post.id) === String(id));
     const raw = found && found.content ? String(found.content) : '';
@@ -284,7 +284,7 @@ class Component extends DCLogic {
 
   renderVals() {
     const { loading, allPosts } = this.state;
-    const posts = (allPosts.length ? allPosts : this.DEFAULT_POSTS).filter(post => (post.status || 'Activo') !== 'Borrador');
+    const posts = (allPosts.length ? allPosts : this.DEFAULT_POSTS).filter(post => (!post.status || ['Activo', 'Publicado'].includes(post.status)));
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id') || (posts[0] && posts[0].id);
     const found = posts.find(p => String(p.id) === String(id)) || null;

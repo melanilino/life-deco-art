@@ -140,7 +140,7 @@ class Component extends DCLogic {
       const cms = await import('/cms.js');
       const [data, entities] = await Promise.all([
         cms.getPageContent('aprende'),
-        cms.getEntities('resources').catch(() => []),
+        cms.getEntities('resources', { includeDrafts: true }).catch(() => []),
       ]);
       const legacyResources = Array.isArray(data.gratis) ? data.gratis : [];
       const entityResources = Array.isArray(entities) ? entities : [];
@@ -149,11 +149,11 @@ class Component extends DCLogic {
       const entityById = new Map(entityResources.map((entry, index) => [String(entry.id || `g${index + 1}`), entry]));
       const resourceIds = [...new Set([...legacyById.keys(), ...entityById.keys()])];
       const resources = resourceIds.map((resourceId) => ({ ...useful(legacyById.get(resourceId)), ...useful(entityById.get(resourceId)), id: resourceId }));
-      const resource = resources.filter((entry) => (entry.status || 'Activo') !== 'Borrador').find((entry, index) => String(entry.id || `g${index + 1}`) === String(id));
+      const resource = resources.filter((entry) => (!entry.status || ['Activo', 'Publicado'].includes(entry.status))).find((entry, index) => String(entry.id || `g${index + 1}`) === String(id));
       if (resource) {
         const relation = String(resource.nextItemId || '').split(':');
         const list = relation[0] === 'taller' ? (data.talleres || []) : (data.cursos || []);
-        const related = list.filter((entry) => (entry.status || 'Activo') !== 'Borrador').find((entry) => String(entry.id) === relation.slice(1).join(':')) || null;
+        const related = list.filter((entry) => (!entry.status || ['Activo', 'Publicado'].includes(entry.status))).find((entry) => String(entry.id) === relation.slice(1).join(':')) || null;
         this.setState({ resource, related, galleryIndex: 0 });
       } else {
         const placeholders = [
@@ -165,7 +165,7 @@ class Component extends DCLogic {
           { id: 'g6', format: 'PDF', title: 'Cuaderno de práctica de 30 días' },
         ];
         const placeholder = placeholders.find((entry) => entry.id === id);
-        if (placeholder) this.setState({ resource: placeholder, related: null, galleryIndex: 0 });
+        if (placeholder && !resources.some(entry => String(entry.id) === String(id))) this.setState({ resource: placeholder, related: null, galleryIndex: 0 });
         else window.location.replace('/aprende?tab=Gratis');
       }
     } catch (error) {
