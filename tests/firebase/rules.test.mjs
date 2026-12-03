@@ -17,6 +17,7 @@ import {indexFields,reindexStep} from '../../marketing/query-index.cjs';
 import {planMarketingRecovery} from '../../marketing/recovery.cjs';
 import {collections as marketingCollections} from '../../marketing/backup.cjs';
 import {automations} from '../../marketing/automations.cjs';
+import {publicationStore} from '../../cms-publication.mjs';
 
 const target=process.env.LDA_RULES_TARGET;
 if(!['hub','cms'].includes(target))throw Error('Ejecuta con run.mjs, solo en emuladores locales.');
@@ -104,17 +105,38 @@ test('la autorización no puede crearse ni modificarse desde ningún cliente',as
 
 if(target==='cms'){
  test('CMS: propietaria administra contenido y catálogo; otra cuenta y anónimo no escriben',async()=>{
-  for(const path of ['content/home','cmsEntities/products/items/product','cmsHistory/snapshot']){
+  for(const path of ['content/home','cmsEntities/products/items/product','publicContent/home','publicEntities/products/items/product','cmsHistory/snapshot']){
    await assertSucceeds(setDoc(doc(own().firestore(),path),{fixture:true}));
    for(const ctx of [alien(),anon()])await assertFails(setDoc(doc(ctx.firestore(),path),{fixture:false}));
   }
  });
  test('CMS: contenido publicado sigue siendo público; historial sigue privado',async()=>{
-  for(const path of ['content/home','cmsEntities/products/items/product','cmsHistory/snapshot'])await setDoc(doc(own().firestore(),path),{fixture:true});
-  await assertSucceeds(getDoc(doc(anon().firestore(),'content/home')));
-  await assertSucceeds(getDoc(doc(anon().firestore(),'cmsEntities/products/items/product')));
+  for(const path of ['content/home','cmsEntities/products/items/product','publicContent/home','publicEntities/products/items/product','cmsHistory/snapshot'])await setDoc(doc(own().firestore(),path),{fixture:true});
+  await assertSucceeds(getDoc(doc(anon().firestore(),'publicContent/home')));
+  await assertSucceeds(getDoc(doc(anon().firestore(),'publicEntities/products/items/product')));
+  for(const context of [anon(),alien()]){
+    await assertFails(getDoc(doc(context.firestore(),'content/home')));
+    await assertFails(getDoc(doc(context.firestore(),'cmsEntities/products/items/product')));
+    await assertFails(getDocs(collection(context.firestore(),'cmsEntities','products','items')));
+  }
   await assertFails(getDoc(doc(anon().firestore(),'cmsHistory/snapshot')));
   await assertFails(getDoc(doc(alien().firestore(),'cmsHistory/snapshot')));
+ });
+ test('CMS: publicación real preserva editorial privado, oculta borradores y retira una entidad',async()=>{
+  const db=own().firestore(),store=publicationStore(db,firestoreSDK);
+  await store.page('aprende',{blog:[{id:'b1',status:'Borrador',content:'Privado'},{id:'b2',status:'Publicado',content:'Visible'}]});
+  const publicPage=(await getDoc(doc(anon().firestore(),'publicContent/aprende'))).data();
+  assert.equal(publicPage.blog[0].content,undefined);assert.equal(publicPage.blog[1].content,'Visible');
+  assert.equal((await getDoc(doc(db,'content/aprende'))).data().blog[0].content,'Privado');
+  await store.entity('products','p1',{name:'Propio',status:'Publicado',price:0});
+  await store.entity('products','p1',{status:'Borrador'});
+  assert.deepEqual((await getDoc(doc(anon().firestore(),'publicEntities/products/items/p1'))).data(),{id:'p1',status:'Borrador'});
+  assert.equal((await getDoc(doc(db,'cmsEntities/products/items/p1'))).data().name,'Propio');
+  await store.entity('products','p1',{status:'Publicado'});
+  assert.equal((await getDoc(doc(anon().firestore(),'publicEntities/products/items/p1'))).data().price,0);
+  await store.remove('products','p1');
+  assert.equal((await getDoc(doc(db,'cmsEntities/products/items/p1'))).exists(),false);
+  assert.equal((await getDoc(doc(anon().firestore(),'publicEntities/products/items/p1'))).data().status,'Archivado');
  });
  test('CMS: Storage limita subida y borrado a la propietaria habilitada',async()=>{
   const path='fixtures/image.png';

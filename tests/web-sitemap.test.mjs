@@ -18,7 +18,7 @@ test('sitemap incluye entidades paginadas y un archivo prevalece sobre el legado
   const fields=id=>({id:{stringValue:id}});
   const result=await run(undefined,async url=>({ok:true,json:async()=>{
     if(url.endsWith('/tienda'))return {fields:{products:{arrayValue:{values:[{mapValue:{fields:fields('retirado')}}]}}}};
-    if(url.includes('/cmsEntities/products/'))return url.includes('pageToken=next')
+    if(url.includes('/publicEntities/products/'))return url.includes('pageToken=next')
       ? {documents:[{fields:fields('nuevo2')}]}
       : {documents:[{fields:fields('nuevo1')},{fields:{...fields('retirado'),status:{stringValue:'Archivado'}}}],nextPageToken:'next'};
     return {};
@@ -30,7 +30,7 @@ test('sitemap no cachea un catálogo parcial ante fallo de Firebase',async()=>{
   assert.equal(result.code,503);assert.equal(result.headers['Cache-Control'],'no-store');
 });
 test('sitemap detecta paginación repetida sin quedarse en bucle',async()=>{
-  const result=await run(undefined,async url=>({ok:true,json:async()=>url.includes('/cmsEntities/')?{nextPageToken:'same'}:{}}));
+  const result=await run(undefined,async url=>({ok:true,json:async()=>url.includes('/publicEntities/')?{nextPageToken:'same'}:{}}));
   assert.equal(result.code,503);
 });
 test('sitemap admite campos ausentes y listas vacías',async()=>{

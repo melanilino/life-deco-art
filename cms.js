@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, collection, getDocs, deleteDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, collection, getDocs, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject, getMetadata, updateMetadata } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 import { firebaseConfig } from "./firebase-config.js";
@@ -12,6 +12,9 @@ export { signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged,
 
 import { sanitizeRichHtml, sanitizePageContent, sanitizeEntityContent } from "./web-rich-text.js";
 export { sanitizeRichHtml };
+import { publicationStore } from './cms-publication.mjs';
+const publications = publicationStore(db, {doc,runTransaction,serverTimestamp});
+const pageCacheKey = pageId => `lda:${auth.currentUser ? `private:${auth.currentUser.uid}` : 'public'}:page:${pageId}`;
 
 const IMAGE_MAX_EDGE = 1800;
 const IMAGE_QUALITY = 0.88;
@@ -312,7 +315,7 @@ export async function ensurePublicMediaCache(url) {
 export function getCachedPageContent(pageId) {
   try {
     if (typeof sessionStorage === 'undefined') return null;
-    const cached = JSON.parse(sessionStorage.getItem(`lda:page:${pageId}`) || 'null');
+    const cached = JSON.parse(sessionStorage.getItem(pageCacheKey(pageId)) || 'null');
     return cached && typeof cached === 'object' ? sanitizePageContent(pageId, cached) : null;
   } catch (_) {
     return null;
@@ -320,26 +323,23 @@ export function getCachedPageContent(pageId) {
 }
 
 export async function getPageContent(pageId) {
-  const dref = doc(db, "content", pageId);
+  const dref = doc(db, auth.currentUser ? 'content' : 'publicContent', pageId);
   const snap = await getDoc(dref);
   const data = sanitizePageContent(pageId, snap.exists() ? snap.data() : {});
   try {
     if (typeof sessionStorage !== 'undefined') {
-      sessionStorage.setItem(`lda:page:${pageId}`, JSON.stringify(data));
+      sessionStorage.setItem(pageCacheKey(pageId), JSON.stringify(data));
     }
   } catch (_) {}
   return data;
 }
 
 export async function savePageContent(pageId, data) {
-  const dref = doc(db, "content", pageId);
   const safeData = sanitizePageContent(pageId, data);
-  await setDoc(dref, safeData, { merge: true });
+  const complete = await publications.page(pageId, safeData);
   try {
     if (typeof sessionStorage !== 'undefined') {
-      const key = `lda:page:${pageId}`;
-      const previous = JSON.parse(sessionStorage.getItem(key) || '{}');
-      sessionStorage.setItem(key, JSON.stringify({ ...previous, ...safeData }));
+      sessionStorage.setItem(pageCacheKey(pageId), JSON.stringify(complete));
     }
   } catch (_) {}
 }
@@ -355,7 +355,7 @@ function assertEntityType(type) {
 
 export async function getEntities(type, options = {}) {
   assertEntityType(type);
-  const snapshot = await getDocs(collection(db, 'cmsEntities', type, 'items'));
+  const snapshot = await getDocs(collection(db, auth.currentUser ? 'cmsEntities' : 'publicEntities', type, 'items'));
   const items = snapshot.docs.map((item) => sanitizeEntityContent(type, { id: item.id, ...item.data() }));
   const visible = options.includeDrafts ? items : items.filter((item) => !item.status || item.status === 'Publicado' || item.status === 'Activo');
   return visible.sort((a, b) => Number(a.order || 0) - Number(b.order || 0));
@@ -364,19 +364,12 @@ export async function getEntities(type, options = {}) {
 export async function saveEntity(type, id, data) {
   assertEntityType(type);
   if (!id) throw new Error('El contenido necesita un identificador estable.');
-  const target = doc(db, 'cmsEntities', type, 'items', String(id));
-  await setDoc(target, { ...data, id: String(id), updatedAt: serverTimestamp() }, { merge: true });
+  await publications.entity(type, id, data);
 }
 
 export async function saveEntities(type, items) {
   assertEntityType(type);
-  const batch = writeBatch(db);
-  (items || []).forEach((item, index) => {
-    if (!item || !item.id) return;
-    const target = doc(db, 'cmsEntities', type, 'items', String(item.id));
-    batch.set(target, { ...item, order: Number.isFinite(Number(item.order)) ? Number(item.order) : index, updatedAt: serverTimestamp() }, { merge: true });
-  });
-  await batch.commit();
+  await publications.entities(type, items);
 }
 
 export async function archiveEntity(type, id) {
@@ -385,7 +378,7 @@ export async function archiveEntity(type, id) {
 
 export async function deleteEntity(type, id) {
   assertEntityType(type);
-  await deleteDoc(doc(db, 'cmsEntities', type, 'items', String(id)));
+  await publications.remove(type, id);
 }
 
 export async function createContentSnapshot(label, payload) {

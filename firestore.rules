@@ -12,14 +12,22 @@ service cloud.firestore {
       allow get: if request.auth != null && request.auth.uid == uid;
       allow list, write: if false;
     }
-    // El contenido publicado debe poder leerse sin iniciar sesión.
+    // Editorial content is private; only the filtered projection is public.
     match /content/{pageId} {
+      allow read: if cmsOwner();
+      allow write: if cmsOwner();
+    }
+    match /publicContent/{pageId} {
       allow read: if true;
       allow write: if cmsOwner();
     }
 
     // Catálogos administrados por el CMS (productos, cursos, servicios, etc.).
     match /cmsEntities/{type}/items/{itemId} {
+      allow read: if cmsOwner();
+      allow write: if cmsOwner();
+    }
+    match /publicEntities/{type}/items/{itemId} {
       allow read: if true;
       allow write: if cmsOwner();
     }
