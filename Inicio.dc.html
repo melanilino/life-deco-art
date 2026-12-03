@@ -671,6 +671,8 @@ class Component extends DCLogic {
     });
   }
   startHeroVideo = () => {
+    // Keep the existing poster when the visitor requests less motion.
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const v = document.querySelector('video[data-video-src]');
     if (!v) return;
     const src = v.getAttribute('data-video-src');
