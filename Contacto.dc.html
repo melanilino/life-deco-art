@@ -287,12 +287,13 @@ class Component extends DCLogic {
         }
         this.setState({ submitting: true, submitError: '' });
         try {
-          await fetch('https://script.google.com/macros/s/AKfycbzOw5oScxeBcbshUQ5FtxO9EnuxmWGTGA-jx_ls8CW726W2w92_fkvFugwIkLUbrgZ9/exec', {
+          const response = await fetch('/api/contact', {
             method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain' },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(form),
           });
+          const result = await response.json();
+          if (!response.ok || result?.ok !== true) throw new Error('No se confirmó la aceptación del mensaje.');
           this.setState({ submitted: true, submitting: false });
         } catch (e) {
           console.error('No se pudo enviar el formulario de contacto.', e);

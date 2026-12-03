@@ -2,6 +2,12 @@
 
 Plan autorizado el 2 de diciembre de 2026. Pesos: WEB-01 20%, WEB-02 20%, WEB-03 15%, WEB-04 10%, WEB-05 10%, WEB-06 5%, WEB-07 8%, WEB-08 4%, WEB-09 4%, WEB-10 4%.
 
+## Estado vigente
+
+**85% publicado y verificado.** WEB-01, WEB-02 y WEB-04 a WEB-10 están aplicados. WEB-03 está corregido y probado localmente, pendiente de publicación y de la única prueba de correo autorizada. El texto posterior es una bitácora: las menciones de pendiente corresponden al momento en que se preparó cada commit.
+
+WEB-02 se publicó en `7c5621b2a7fd97aacf50369452f46bcd53848589`, con Vercel READY. Se respaldaron los originales y las reglas; se crearon cinco copias públicas, se comprobó su contenido y se cerró el acceso anónimo editorial. Las comprobaciones HTTP confirman 403 editorial y 200 público, sin interrumpir el sitemap. Detalles en `docs/web-publicacion-segura.md`.
+
 ## WEB-01 — Protección de HTML
 
 Corrección implementada: sanitizador compartido en `web-rich-text.js`; lectura del blog heredado, entidades posts y campos legales; defensa adicional antes de insertar HTML del blog y del DOM. Se conservan los formatos permitidos del blog y las clases y estilos tipográficos utilizados por los títulos y secciones legales. No se cambian reglas Firebase ni datos almacenados.
@@ -42,7 +48,7 @@ Blog, recursos, cursos/talleres e Inicio admiten únicamente Activo, Publicado y
 
 Una oferta real utiliza únicamente sus propios precios, materiales, condiciones, módulos, disponibilidad y testimonios. Las listas vacías y el precio cero se conservan. Los ejemplos preparados siguen en código y solo se usan cuando se selecciona expresamente un placeholder; una carga pendiente o fallida no muestra una oferta ajena. Ocho pruebas de oferta y publicación aprobadas. Sin cambios de estilos, colores, tipografía ni estructura de secciones. Publicación pendiente.
 
-## Accesos externos pendientes
+## Bloqueos de acceso encontrados y resueltos después
 
 Firebase del CMS: las dos cuentas activas consultadas no tienen permiso para abrir lifedecoart-cms. La cuenta empresarial registrada aparece sin sesión activa. No se han modificado reglas ni datos reales. WEB-02 continúa pendiente.
 
@@ -51,3 +57,9 @@ Apps Script: el proyecto accesible llamado Contacto Web LDA no tiene implementac
 ### Seguimiento de WEB-04 y WEB-07 — Tienda y ficha coherentes
 
 La comprobación del sitemap detectó que la ficha elegía el catálogo heredado completo y podía ignorar un producto existente solo como entidad. Tienda y ficha ahora conservan el orden y ajustes visuales heredados, incorporan productos de entidad y respetan su retirada. El sitemap no inventa IDs de registros incompletos. Nueve pruebas de catálogo/sitemap aprobadas. Publicación pendiente.
+
+## WEB-03 — Confirmación verificable de Contacto
+
+La implementación empresarial activa de Apps Script coincide con la URL existente de la web. El código envía a la dirección empresarial y solo devuelve `result: success` después de `MailApp.sendEmail`. No se cambió esa implementación ni su destinatario.
+
+Se sustituye la petición opaca del navegador por `/api/contact`, que valida los datos, limita tamaño y tiempo de espera y acepta únicamente la confirmación JSON del receptor. Un error HTTP, HTML, timeout o respuesta sin confirmación devuelve error al formulario. Ocho pruebas específicas aprobadas. La propietaria autorizó un único mensaje técnico a la dirección empresarial, con tipo Otro y sin constituir un pedido. Su ejecución real y el despliegue de este bloque estaban pendientes al preparar este registro.
