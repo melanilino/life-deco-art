@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFile } from 'node:fs/promises';
+const source = await readFile(new URL('../api/sitemap.js', import.meta.url), 'utf8');
+async function run(products) {
+  const context = {module:{exports:{}}, fetch:async url => ({ok:true,json:async()=>({fields:url.endsWith('/tienda')?{products}: {}})})};
+  vm.runInNewContext(source,context);
+  const result={headers:{},setHeader(k,v){this.headers[k]=v;},status(v){this.code=v;return this;},send(v){this.body=v;}};
+  await context.module.exports({},result); return result;
+}
+test('sitemap rechaza listas mal formadas sin cachear ni lanzar una excepción',async()=>{
+  for (const products of [{mapValue:{fields:{}}},{stringValue:'incorrecto'}]) {
+    const result=await run(products); assert.equal(result.code,503);assert.equal(result.headers['Cache-Control'],'no-store');
+  }
+});
+test('sitemap admite campos ausentes y listas vacías',async()=>{
+  for(const products of [undefined,{arrayValue:{values:[]}}])assert.equal((await run(products)).code,200);
+});
+test('sitemap mantiene enlaces y codifica identificadores',async()=>{
+  const result=await run({arrayValue:{values:[{mapValue:{fields:{id:{stringValue:'p & 1'}}}}]}});
+  assert.equal(result.code,200);assert.ok(result.body.includes('id=p%20%26%201'));
+});

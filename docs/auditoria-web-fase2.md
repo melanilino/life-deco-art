@@ -11,3 +11,7 @@ Verificaciones: 16 comprobaciones reales de DOM en Chrome (`node tests/web-rich-
 La línea preexistente `auth.languageCode = 'es'` de `cms.js` y las ediciones de `panel.html` y `panel/login.css` quedan fuera del commit de esta corrección.
 
 Publicación y comprobación remota: pendientes al preparar este registro. El bloque no cuenta como publicado hasta verificarlas. Los otros nueve bloques siguen pendientes.
+
+## WEB-06 — Tipos de datos del sitemap
+
+Se validan las listas antes de recorrerlas y un catálogo mal formado devuelve 503 sin caché, en lugar de una excepción sin controlar. Tres pruebas Node aprobadas: formato incorrecto, ausencia/lista vacía e identificadores válidos codificados. Sin cambios visuales. Publicación pendiente.
