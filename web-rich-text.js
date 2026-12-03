@@ -6,6 +6,34 @@ const RICH_TEXT_DROP_CONTENT_TAGS = new Set([
   'SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'MATH'
 ]);
 
+// Check the browser-parsed protocol, including embedded tabs/newlines. Keep
+// approved relative links and placeholders; never allow executable URL schemes.
+export function safePublicHref(value) {
+  if (typeof value !== 'string' || !value.trim()) return '';
+  try {
+    const parsed = new URL(value.trim(), 'https://lifedecoart.com/');
+    return ['http:', 'https:', 'mailto:', 'tel:'].includes(parsed.protocol)
+      && !parsed.username && !parsed.password ? value : '';
+  } catch (_) { return ''; }
+}
+
+function sanitizeContentLinks(value) {
+  if (!value || typeof value !== 'object') return value;
+  let changed = false;
+  if (Array.isArray(value)) {
+    const next = value.map(item => { const safe = sanitizeContentLinks(item); if (safe !== item) changed = true; return safe; });
+    return changed ? next : value;
+  }
+  const next = {};
+  for (const [key, item] of Object.entries(value)) {
+    const safe = typeof item === 'string' && /(?:url|href)$/i.test(key)
+      ? safePublicHref(item) : sanitizeContentLinks(item);
+    if (safe !== item) changed = true;
+    next[key] = safe;
+  }
+  return changed ? next : value;
+}
+
 function isSafeRichTextUrl(value) {
   const url = String(value || '').trim();
   if (!url) return false;
@@ -76,6 +104,7 @@ export function sanitizeRichHtml(value, { legal = false } = {}) {
 
 export function sanitizePageContent(pageId, data) {
   if (!data || typeof data !== 'object') return {};
+  data = sanitizeContentLinks(data);
   if (pageId === 'privacidad' || pageId === 'terminos') {
     const clean = { ...data };
     for (const field of ['title', 'body']) {
@@ -94,6 +123,7 @@ export function sanitizePageContent(pageId, data) {
 }
 
 export function sanitizeEntityContent(type, data) {
+  data = sanitizeContentLinks(data);
   return type === 'posts' && data && typeof data.content === 'string'
     ? { ...data, content: sanitizeRichHtml(data.content) }
     : data;
