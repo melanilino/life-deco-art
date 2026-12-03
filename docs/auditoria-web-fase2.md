@@ -37,3 +37,13 @@ Se utiliza un formulario real, envío semántico y prevención de navegación. S
 ## WEB-04 — Estados de publicación
 
 Blog, recursos, cursos/talleres e Inicio admiten únicamente Activo, Publicado y registros heredados sin estado. Los estados archivados/borradores de entidades prevalecen sobre copias antiguas y los detalles no reviven un ID retirado mediante su placeholder. Los placeholders que no tienen un registro retirado se conservan. Cuatro pruebas aprobadas sobre lógica real de plantillas. Esto controla la presentación; no cierra la lectura directa de WEB-02 y no se afirma lo contrario. Publicación pendiente.
+
+## WEB-05 — Información comercial por oferta
+
+Una oferta real utiliza únicamente sus propios precios, materiales, condiciones, módulos, disponibilidad y testimonios. Las listas vacías y el precio cero se conservan. Los ejemplos preparados siguen en código y solo se usan cuando se selecciona expresamente un placeholder; una carga pendiente o fallida no muestra una oferta ajena. Ocho pruebas de oferta y publicación aprobadas. Sin cambios de estilos, colores, tipografía ni estructura de secciones. Publicación pendiente.
+
+## Accesos externos pendientes
+
+Firebase del CMS: las dos cuentas activas consultadas no tienen permiso para abrir lifedecoart-cms. La cuenta empresarial registrada aparece sin sesión activa. No se han modificado reglas ni datos reales. WEB-02 continúa pendiente.
+
+Apps Script: el proyecto accesible llamado Contacto Web LDA no tiene implementaciones activas ni archivadas. No se ha demostrado que corresponda al endpoint de la web. No se creó ni sustituyó ningún receptor. WEB-03 continúa pendiente.

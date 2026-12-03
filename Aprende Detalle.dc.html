@@ -267,7 +267,7 @@ class Component extends DCLogic {
               { id: 'cu2', name: 'Lettering digital', level: 'Nivel avanzado · Online', price: '$60 / persona', desc: 'Lleva tus trazos a tablet: pinceles, texturas y acabados listos para imprimir.' },
             ];
         const placeholder = placeholders.find((entry) => entry.id === id);
-        if (placeholder && !items.some(entry => String(entry.id) === String(id))) this.setState({ liveItem: placeholder, whatsappNumber: String(globalData.whatsappNumber || '18495390410').replace(/\D/g, '') || '18495390410' });
+        if (placeholder && !items.some(entry => String(entry.id) === String(id))) this.setState({ liveItem: { ...placeholder, _isPlaceholder: true }, whatsappNumber: String(globalData.whatsappNumber || '18495390410').replace(/\D/g, '') || '18495390410' });
         else window.location.replace(`/aprende?tab=${type === 'taller' ? 'Talleres' : 'Cursos'}`);
       }
     } catch (error) {
@@ -351,26 +351,32 @@ class Component extends DCLogic {
     const heroView = { scale: Number(adjustment && (adjustment.scale || adjustment.zoom / 100)) || 1, x: Number(adjustment && adjustment.x) || 0, y: Number(adjustment && adjustment.y) || 0 };
     const qs = new URLSearchParams(window.location.search);
     const type = window.location.pathname.includes('/taller') || qs.get('type') === 'taller' ? 'taller' : 'curso';
-    const fallback = type === 'taller' ? this.TALLER : this.CURSO;
+    const template = type === 'taller' ? this.TALLER : this.CURSO;
     const live = this.state.liveItem;
+    // Example offers remain available only as explicit placeholders. A real offer
+    // must supply its own commercial information, even when some fields are empty.
+    const structural = new Set(['kindLabel', 'kindLabelPlural', 'contentTitle', 'ctaLabel', 'cuposColor', 'pastGallery']);
+    const fallback = live?._isPlaceholder ? template : Object.fromEntries(
+      Object.entries(template).map(([key, value]) => [key, structural.has(key) ? value : (Array.isArray(value) ? [] : '')])
+    );
     const d = live ? {
       ...fallback,
       title: live.name || fallback.title,
       tagline: live.shortDescription || live.desc || live.description || fallback.tagline,
       summary: live.summary || live.shortDescription || live.desc || live.description || fallback.summary,
-      price: live.price || fallback.price,
+      price: live.price ?? fallback.price,
       cuposLabel: live.badge || live.reservationStatus || fallback.cuposLabel,
-      modules: Array.isArray(live.modules) && live.modules.length ? live.modules : fallback.modules,
+      modules: Array.isArray(live.modules) ? live.modules : (fallback.modules || []),
       materials: live.materials || fallback.materials,
       forWho: live.audience || fallback.forWho,
       paymentNote: live.paymentNote || fallback.paymentNote,
-      badges: Array.isArray(live.badges) && live.badges.length ? live.badges : fallback.badges,
+      badges: Array.isArray(live.badges) ? live.badges : (fallback.badges || []),
       ctaLabel: live.ctaLabel || fallback.ctaLabel,
-      reservationStatus: live.reservationStatus || 'Disponible',
+      reservationStatus: live.reservationStatus || '',
       nextTitle: live.relatedItem ? ((String(live.nextItemId).startsWith('taller:') ? 'Taller: ' : 'Curso: ') + (live.relatedItem.name || '')) : fallback.nextTitle,
       nextSubtitle: live.relatedItem ? 'Contenido recomendado para continuar' : fallback.nextSubtitle,
-      faqs: Array.isArray(live.faqs) && live.faqs.length ? live.faqs : fallback.faqs,
-      testimonials: Array.isArray(live.testimonials) && live.testimonials.length ? live.testimonials : fallback.testimonials,
+      faqs: Array.isArray(live.faqs) ? live.faqs : (fallback.faqs || []),
+      testimonials: Array.isArray(live.testimonials) ? live.testimonials : (fallback.testimonials || []),
       gallery: live.gallery || live.pastGallery || [],
       pastGallery: ((Array.isArray(live.gallery) && live.gallery.length) ? live.gallery : ((Array.isArray(live.pastGallery) && live.pastGallery.length) ? live.pastGallery : (Array.isArray(fallback.pastGallery) ? fallback.pastGallery : []))).map((entry, index) => { const item = typeof entry === 'string' ? { url: entry } : entry, adjustment = item.adjustment || {}; return { ...item, srcset: item.srcset || '', alt: item.alt || `${live.name || fallback.title}: imagen ${index + 1}`, id: 'ap-past-' + index, placeholder: item.placeholder || 'foto de taller anterior', viewScale: Number(adjustment.scale || adjustment.zoom / 100) || 1, viewX: Number(adjustment.x) || 0, viewY: Number(adjustment.y) || 0 }; }),
       mapImage: live.mapImageUrl || fallback.mapImage,
