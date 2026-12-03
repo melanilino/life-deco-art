@@ -15,3 +15,7 @@ Publicación y comprobación remota: pendientes al preparar este registro. El bl
 ## WEB-06 — Tipos de datos del sitemap
 
 Se validan las listas antes de recorrerlas y un catálogo mal formado devuelve 503 sin caché, en lugar de una excepción sin controlar. Tres pruebas Node aprobadas: formato incorrecto, ausencia/lista vacía e identificadores válidos codificados. Sin cambios visuales. Publicación pendiente.
+
+## WEB-07 — Catálogo completo del sitemap
+
+Se incorporan productos, cursos, talleres, recursos y posts guardados como entidades, con paginación, deduplicación y estados públicos explícitos. Un error de origen devuelve 503 sin caché en lugar de publicar una lista incompleta. Seis pruebas Node aprobadas, incluidas paginación, archivo que prevalece y fallos de origen. Publicación pendiente.
