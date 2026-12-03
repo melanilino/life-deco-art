@@ -4,7 +4,7 @@ Plan autorizado el 2 de diciembre de 2026. Pesos: WEB-01 20%, WEB-02 20%, WEB-03
 
 ## Estado vigente
 
-**100% de los diez hallazgos corregidos, publicados y verificados.** El porcentaje mide el plan de corrección, no una garantía absoluta de seguridad. El texto posterior es una bitácora: las menciones de pendiente corresponden al momento en que se preparó cada commit.
+**Los diez hallazgos iniciales están corregidos, publicados y verificados; la auditoría general no se considera cerrada por ese porcentaje.** El 3 de diciembre se amplió la verificación a suscripciones, entrega y baja reales, que no se habían comprobado de extremo a extremo. El seguimiento vigente está en `docs/auditoria-web-recorridos.md`. El texto posterior es una bitácora: las menciones de pendiente corresponden al momento en que se preparó cada commit.
 
 | Hallazgo | Peso | Cierre |
 |---|---:|---|
