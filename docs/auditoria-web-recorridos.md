@@ -52,9 +52,9 @@ Comprobación HTTP ampliada a las 10:08:59 locales: 40/40 URL del sitemap respon
 
 ## Pendientes visibles antes de declarar cierre general
 
-- Revisar manualmente DNS completo de correo, SPF/DKIM/DMARC y entrega a proveedores externos. La prueba empresarial demuestra envío y recepción en ese buzón, no reputación universal.
+- DNS público consultado: un SPF autoriza Google y MailerLite (`include:_spf.mlsend.com`) y termina en `?all`; DMARC está en `p=none` y remite informes a una dirección de Brevo. Permanecen registros de verificación de los proveedores anteriores. No se modificó DNS. Revisar autorización vigente, selector DKIM y destino de informes antes de retirar registros o endurecer políticas. La entrega empresarial no verifica la autenticación recibida por proveedores externos.
 - Revisar manualmente IAM, MFA, cuotas y operación sostenida; inventario de archivos de Storage y protección de abuso del receptor histórico de Apps Script.
-- Verificar individualmente descargas externas, reservas y destinos de las ofertas publicadas. No retirar ni sustituir placeholders preparados sin autorización.
+- En Aprende → Gratis se comprobó en el navegador que los seis enlaces Descargar tienen `href="#"`: no hay archivo de descarga asociado en esa vista. Ubicaciones relacionadas: `Aprende.dc.html` (enlaces de recursos) y `Recursos.dc.html:214` (respaldo de `fileUrl` a `#`). Son espacios que se conservan por instrucción de la propietaria; requieren los archivos o destinos reales antes de considerar operativas esas descargas. No se inventaron ni ocultaron recursos. También falta verificar reservas y destinos externos de ofertas.
 - Completar una pasada visual y de teclado por familias de páginas en móvil, tableta y escritorio, y lector de pantalla/dispositivos físicos si se requiere certificación de accesibilidad.
 
 Estos pendientes pertenecen a la cobertura WEB y no se excluyen para dar un porcentaje mayor. La configuración de Comunidad queda verificada en los casos descritos; el cierre general permanece condicionado a la evidencia pendiente.
