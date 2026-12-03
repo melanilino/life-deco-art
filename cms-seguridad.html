@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <title>Seguridad del acceso | Life Deco Art</title>
+  <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/design-system.css">
+  <style>
+    body{margin:0;background:#F5EFE5;color:#1C1A17;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.6}
+    main{box-sizing:border-box;max-width:480px;margin:8vh auto;padding:32px;background:white;border-radius:8px}
+    h1{font-size:26px;font-weight:300;line-height:1.3}label{display:block;margin:16px 0 6px}
+    input,button{box-sizing:border-box;width:100%;min-height:44px;font:inherit;padding:12px;border-radius:4px}
+    input{border:1px solid #8B795E;background:white;color:#1C1A17}button{margin-top:16px;background:#1C1A17;color:white;border:0;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #8B795E;outline-offset:3px}
+    [hidden]{display:none!important}#status{overflow-wrap:anywhere}#status[data-error="true"]{color:#C0392B}
+    @media(max-width:520px){main{margin:24px 16px;padding:24px}}
+  </style>
+</head>
+<body>
+<main>
+  <a href="/CMS.dc.html">Volver al CMS</a>
+  <h1>Seguridad del acceso</h1>
+  <p id="status" role="status" aria-live="polite">Comprobando tu sesión…</p>
+  <form id="prepare" hidden>
+    <p>Vincula una aplicación autenticadora para proteger tu acceso al CMS. La clave se mostrará solo durante esta configuración.</p>
+    <label for="password">Confirma tu contraseña del CMS</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Preparar autenticador</button>
+  </form>
+  <form id="enroll" hidden>
+    <p>En tu autenticador elige agregar una clave manual: cuenta «Life Deco Art CMS», basada en tiempo. Guarda esta clave en tu autenticador; no la compartas ni la envíes por correo.</p>
+    <label for="secret">Clave privada para tu autenticador</label>
+    <input id="secret" type="text" readonly autocomplete="off" spellcheck="false">
+    <label for="code">Código de seis dígitos</label>
+    <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+    <p>Antes de confirmar, conserva acceso a tu cuenta empresarial de Google. Si pierdes el autenticador, la recuperación exige verificar tu identidad y restablecer el factor desde la administración de Firebase. No hay códigos de recuperación propios en esta pantalla.</p>
+    <button type="submit">Activar autenticador</button>
+    <button type="button" id="cancel">Cancelar configuración</button>
+  </form>
+  <p id="done" hidden>Autenticador vinculado. Vuelve al CMS, cierra la sesión e ingresa de nuevo para comprobar contraseña y código.</p>
+</main>
+<script type="module" src="/cms-seguridad.mjs"></script>
+</body></html>

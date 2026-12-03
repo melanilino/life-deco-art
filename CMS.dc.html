@@ -138,15 +138,25 @@ x-dc{display:none!important}
   <div style="width:100%;max-width:380px;background:var(--cms-white);border-radius:8px;padding:48px 40px;box-shadow:0 4px 24px rgba(28,26,23,.06);">
     <div style="font-size:var(--cms-type-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--cms-brown);font-weight:var(--cms-weight-medium);margin-bottom:8px;text-align:center;">Life Deco Art</div>
     <div style="font-size:26px;font-weight:var(--cms-weight-light);color:var(--cms-ink);margin-bottom:28px;text-align:center;">CMS — <span style="font-family:'Camelia Beauty',cursive;font-size:42px;">contenido web</span></div>
-    <input type="email" placeholder="Correo" value="{{ email }}" onChange="{{ onEmailChange }}" style="width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--cms-border);border-radius:4px;font-size:var(--cms-type-ui);margin-bottom:12px;font-family:Montserrat;">
+    <form onSubmit="{{ onLoginSubmit }}" novalidate>
+    <sc-if value="{{ showPrimaryLogin }}" hint-placeholder-val="{{ true }}">
+    <input type="email" autocomplete="username" aria-label="Correo" placeholder="Correo" value="{{ email }}" onChange="{{ onEmailChange }}" style="width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--cms-border);border-radius:4px;font-size:var(--cms-type-ui);margin-bottom:12px;font-family:Montserrat;">
     <div style="position:relative;margin-bottom:16px;">
-      <input type="{{ passwordFieldType }}" placeholder="Contraseña" value="{{ password }}" onChange="{{ onPasswordChange }}" style="width:100%;box-sizing:border-box;padding:13px 44px 13px 14px;border:1px solid var(--cms-border);border-radius:4px;font-size:var(--cms-type-ui);font-family:Montserrat;">
+      <input type="{{ passwordFieldType }}" autocomplete="current-password" aria-label="Contraseña" placeholder="Contraseña" value="{{ password }}" onChange="{{ onPasswordChange }}" style="width:100%;box-sizing:border-box;padding:13px 44px 13px 14px;border:1px solid var(--cms-border);border-radius:4px;font-size:var(--cms-type-ui);font-family:Montserrat;">
       <span onClick="{{ toggleShowPassword }}" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size:var(--cms-type-ui); color: var(--cms-brown); font-weight:var(--cms-weight-light); user-select: none">{{ showPasswordLabel }}</span>
     </div>
+    </sc-if>
+    <sc-if value="{{ needsMfa }}" hint-placeholder-val="{{ false }}">
+      <label for="cms-mfa-code" style="display:block;font-size:var(--cms-type-ui);margin-bottom:12px;">Código de tu autenticador</label>
+      <input id="cms-mfa-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{ mfaCode }}" onChange="{{ onMfaCodeChange }}" aria-describedby="cms-mfa-help" style="width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--cms-border);border-radius:4px;font-size:var(--cms-type-ui);margin-bottom:12px;font-family:Montserrat;">
+      <p id="cms-mfa-help" style="font-size:var(--cms-type-ui);color:var(--cms-brown);">Escribe los seis dígitos de la aplicación que vinculaste al CMS.</p>
+    </sc-if>
     <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
       <div style="font-size:var(--cms-type-ui);color:var(--cms-error);margin-bottom:16px;">{{ error }}</div>
     </sc-if>
-    <button class="cms-button cms-button--dark" onClick="{{ onLogin }}" disabled="{{ loggingIn }}" style="width:100%;">{{ loginBtnText }}</button>
+    <button type="submit" class="cms-button cms-button--dark" disabled="{{ loggingIn }}" style="width:100%;">{{ loginBtnText }}</button>
+    <sc-if value="{{ needsMfa }}" hint-placeholder-val="{{ false }}"><button type="button" class="cms-text-action" onClick="{{ onCancelMfa }}" disabled="{{ loggingIn }}">Volver al acceso</button></sc-if>
+    </form>
     <sc-if value="{{ showRecoverAccess }}" hint-placeholder-val="{{ true }}">
       <button class="cms-text-action" onClick="{{ onRecoverAccess }}" disabled="{{ recoveringAccess }}">{{ recoverAccessBtnText }}</button>
     </sc-if>
@@ -177,6 +187,7 @@ x-dc{display:none!important}
     </sc-for>
     </div>
     <div class="cms-sidebar-footer">
+      <a href="/cms-seguridad.html" class="cms-sidebar-logout" style="text-decoration:none;">Seguridad del acceso</a>
       <button type="button" class="cms-sidebar-logout" onClick="{{ onLogout }}">Cerrar sesión</button>
     </div>
   </div>
@@ -766,6 +777,7 @@ class Component extends DCLogic {
   state = {
     cms: null, user: null, authChecked: false,
     email: '', password: '', error: '', loginError: '', loginNotice: '', loggingIn: false, recoveringAccess: false, showPassword: false,
+    needsMfa: false, mfaCode: '',
     page: 'inicio', content: {}, saving: false, saved: false,
     tiendaData: null, tiendaLoaded: false,
     aprendeData: null, aprendeLoaded: false, aprendeTab: 'esenciales', aprendeSectionOpen: false,
@@ -977,7 +989,8 @@ class Component extends DCLogic {
     this.setState({ cms });
     this.loadLegalUpdatedDates();
     cms.onAuthStateChanged(cms.auth, async (user) => {
-      this.setState({ user, authChecked: true });
+      this._mfaController?.cancel();
+      this.setState({ user, authChecked: true, needsMfa: false, mfaCode: '', password: '' });
       if (user) this.loadPage(this.state.page);
     });
   }
@@ -1019,6 +1032,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    this._mfaController?.cancel();
     document.removeEventListener('pointerdown', this._onTransientPointerDown);
     window.removeEventListener('keydown', this._onTransientKeyDown);
     this.releasePageScrollLock();
@@ -1178,11 +1192,30 @@ class Component extends DCLogic {
   }
 
   handleLogin = async () => {
+    if (this.state.loggingIn) return;
     this.setState({ loggingIn: true, loginError: '', loginNotice: '' });
     try {
-      await this.state.cms.signInWithEmailAndPassword(this.state.cms.auth, this.state.email, this.state.password);
+      if (this.state.needsMfa) {
+        await this._mfaController.verify(this.state.mfaCode);
+        this.setState({ needsMfa: false, mfaCode: '', password: '', loggingIn: false });
+      } else {
+        await this.state.cms.signInWithEmailAndPassword(this.state.cms.auth, this.state.email, this.state.password);
+        this.setState({ password: '', loggingIn: false });
+      }
     } catch (e) {
-      this.setState({ loginError: 'Correo o contraseña incorrectos.', loggingIn: false });
+      if (e?.code === 'auth/multi-factor-auth-required') {
+        try {
+          const mfa = await import('./cms-mfa.mjs');
+          this._mfaController = await mfa.createCmsMfa(this.state.cms.auth);
+          this._mfaController.start(e);
+          this.setState({ needsMfa: true, mfaCode: '', password: '', loggingIn: false });
+        } catch (factorError) {
+          this.setState({ loginError: 'No se pudo iniciar la verificación del autenticador. Vuelve a intentarlo.', password: '', loggingIn: false });
+        }
+      } else if (this.state.needsMfa) {
+        const mfa = await import('./cms-mfa.mjs');
+        this.setState({ loginError: mfa.cmsMfaError(e), mfaCode: '', loggingIn: false });
+      } else this.setState({ loginError: 'Correo o contraseña incorrectos.', password: '', loggingIn: false });
     }
   };
   handleRecoverAccess = async () => {
@@ -2193,10 +2226,14 @@ class Component extends DCLogic {
       showPasswordLabel: s.showPassword ? 'Ocultar' : 'Mostrar',
       toggleShowPassword: () => this.setState({ showPassword: !s.showPassword }),
       onLogin: this.handleLogin, loggingIn: s.loggingIn,
-      loginBtnText: s.loggingIn ? 'Ingresando...' : 'Ingresar',
+      onLoginSubmit: (e) => { e.preventDefault(); return this.handleLogin(); },
+      needsMfa: s.needsMfa, showPrimaryLogin: !s.needsMfa, mfaCode: s.mfaCode,
+      onMfaCodeChange: (e) => this.setState({ mfaCode: e.target.value }),
+      onCancelMfa: () => { if (s.loggingIn) return; this._mfaController?.cancel(); this.setState({ needsMfa:false, mfaCode:'', password:'', loginError:'' }); },
+      loginBtnText: s.loggingIn ? 'Ingresando...' : (s.needsMfa ? 'Verificar código' : 'Ingresar'),
       onRecoverAccess: this.handleRecoverAccess, recoveringAccess: s.recoveringAccess,
       recoverAccessBtnText: s.recoveringAccess ? 'Enviando enlace...' : 'Recuperar acceso',
-      showRecoverAccess: !s.loginNotice,
+      showRecoverAccess: !s.loginNotice && !s.needsMfa,
       hasLoginNotice: !!s.loginNotice, loginNotice: s.loginNotice,
       onLogout: this.handleLogout,
       pages,
