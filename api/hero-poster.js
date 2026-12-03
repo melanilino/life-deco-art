@@ -3,7 +3,7 @@ const PROJECT = 'lifedecoart-cms';
 module.exports = async function handler(req, res) {
   try {
     const endpoint = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/content/inicio`;
-    const response = await fetch(endpoint);
+    const response = await fetch(endpoint, { signal: AbortSignal.timeout(5000) });
     if (!response.ok) throw new Error(`Firestore respondió ${response.status}`);
     const document = await response.json();
     const posterUrl = document?.fields?.heroVideoPosterUrl?.stringValue;

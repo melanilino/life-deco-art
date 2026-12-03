@@ -15,7 +15,7 @@ function decode(value) {
 
 async function content(id) {
   try {
-    const response = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/content/${id}`);
+    const response = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/content/${id}`, { signal: AbortSignal.timeout(5000) });
     if (response.status === 404) return {};
     if (!response.ok) throw new Error('No se pudo leer el catálogo');
     const json = await response.json();
@@ -30,7 +30,7 @@ async function entities(type) {
   do {
     const query = new URLSearchParams({pageSize: '300'});
     if (token) query.set('pageToken', token);
-    const response = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/cmsEntities/${type}/items?${query}`);
+    const response = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/cmsEntities/${type}/items?${query}`, { signal: AbortSignal.timeout(5000) });
     if (!response.ok) throw new Error('No se pudo leer el catálogo');
     const body = await response.json();
     if (body.documents !== undefined && !Array.isArray(body.documents)) throw new TypeError('Respuesta de catálogo inválida');

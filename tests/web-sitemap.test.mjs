@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 const source = await readFile(new URL('../api/sitemap.js', import.meta.url), 'utf8');
 async function run(products, customFetch) {
-  const context = {module:{exports:{}}, URLSearchParams, fetch:customFetch || (async url => ({ok:true,json:async()=>({fields:url.endsWith('/tienda')?{products}: {}})}))};
+  const context = {module:{exports:{}}, URLSearchParams, AbortSignal, fetch:customFetch || (async url => ({ok:true,json:async()=>({fields:url.endsWith('/tienda')?{products}: {}})}))};
   vm.runInNewContext(source,context);
   const result={headers:{},setHeader(k,v){this.headers[k]=v;},status(v){this.code=v;return this;},send(v){this.body=v;}};
   await context.module.exports({},result); return result;

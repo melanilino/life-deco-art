@@ -19,3 +19,7 @@ Se validan las listas antes de recorrerlas y un catálogo mal formado devuelve 5
 ## WEB-07 — Catálogo completo del sitemap
 
 Se incorporan productos, cursos, talleres, recursos y posts guardados como entidades, con paginación, deduplicación y estados públicos explícitos. Un error de origen devuelve 503 sin caché en lugar de publicar una lista incompleta. Seis pruebas Node aprobadas, incluidas paginación, archivo que prevalece y fallos de origen. Publicación pendiente.
+
+## WEB-08 — Esperas de servicios externos
+
+Cada lectura de Firestore del hero y sitemap tiene un plazo de cinco segundos, también al consumir el cuerpo. Se mantiene la respuesta de respaldo existente del hero. Nueve pruebas Node relacionadas aprobadas, incluidas tres simulaciones de vencimiento. Publicación pendiente.
