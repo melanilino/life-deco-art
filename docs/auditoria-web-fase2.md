@@ -4,7 +4,20 @@ Plan autorizado el 2 de diciembre de 2026. Pesos: WEB-01 20%, WEB-02 20%, WEB-03
 
 ## Estado vigente
 
-**85% publicado y verificado.** WEB-01, WEB-02 y WEB-04 a WEB-10 están aplicados. WEB-03 está corregido y probado localmente, pendiente de publicación y de la única prueba de correo autorizada. El texto posterior es una bitácora: las menciones de pendiente corresponden al momento en que se preparó cada commit.
+**100% de los diez hallazgos corregidos, publicados y verificados.** El porcentaje mide el plan de corrección, no una garantía absoluta de seguridad. El texto posterior es una bitácora: las menciones de pendiente corresponden al momento en que se preparó cada commit.
+
+| Hallazgo | Peso | Cierre |
+|---|---:|---|
+| WEB-01 HTML del CMS | 20% | Sanitización de blog y HTML legal; pruebas reales de DOM |
+| WEB-02 Contenido editorial | 20% | Proyección pública, reglas finales y lecturas remotas verificadas |
+| WEB-03 Confirmación de Contacto | 15% | API verificable y una prueba real recibida en Inbox |
+| WEB-04 Estados archivados | 10% | Estados y marcadores de retirada coherentes |
+| WEB-05 Información de ofertas | 10% | Datos propios de cada oferta; placeholders conservados |
+| WEB-06 Tipos del sitemap | 5% | Errores controlados sin caché de respuestas inválidas |
+| WEB-07 Catálogo del sitemap | 8% | Entidades, paginación y coherencia de fichas |
+| WEB-08 Esperas de origen | 4% | Plazos y respuestas de error controladas |
+| WEB-09 Enmarcado | 4% | Cabecera aplicada y comprobada en producción |
+| WEB-10 Teclado de Contacto | 4% | Formulario semántico, Enter y validación comprobados |
 
 WEB-02 se publicó en `7c5621b2a7fd97aacf50369452f46bcd53848589`, con Vercel READY. Se respaldaron los originales y las reglas; se crearon cinco copias públicas, se comprobó su contenido y se cerró el acceso anónimo editorial. Las comprobaciones HTTP confirman 403 editorial y 200 público, sin interrumpir el sitemap. Detalles en `docs/web-publicacion-segura.md`.
 
@@ -63,3 +76,19 @@ La comprobación del sitemap detectó que la ficha elegía el catálogo heredado
 La implementación empresarial activa de Apps Script coincide con la URL existente de la web. El código envía a la dirección empresarial y solo devuelve `result: success` después de `MailApp.sendEmail`. No se cambió esa implementación ni su destinatario.
 
 Se sustituye la petición opaca del navegador por `/api/contact`, que valida los datos, limita tamaño y tiempo de espera y acepta únicamente la confirmación JSON del receptor. Un error HTTP, HTML, timeout o respuesta sin confirmación devuelve error al formulario. Ocho pruebas específicas aprobadas. La propietaria autorizó un único mensaje técnico a la dirección empresarial, con tipo Otro y sin constituir un pedido. Su ejecución real y el despliegue de este bloque estaban pendientes al preparar este registro.
+
+### Cierre de Contacto y publicación
+
+Código publicado en `ada476a1decb47446d2c8b7d80ecb368d6932045`, Vercel READY, dominio `https://lifedecoart.com`. Todas las comprobaciones de GitHub aprobaron antes de integrar en main.
+
+La única prueba autorizada se ejecutó desde el formulario público. Se observó la confirmación en pantalla después de la aceptación de `/api/contact`. La búsqueda previa en Gmail no encontraba el texto de prueba; después del envío encontró exactamente un mensaje con ese texto y las etiquetas INBOX y UNREAD. No se reenviaron pruebas ni se cambió el estado de lectura del mensaje.
+
+Validación final: 371 pruebas Node aprobadas, 16 comprobaciones DOM en Chrome, 6 pruebas del CMS con Firebase demo y comprobaciones reales de lectura pública/privada. El CMS autenticado de la propietaria cargó Inicio sin errores de permisos, sin modificar ni publicar contenido para probarlo. Las fuentes, colores y hojas de estilo se conservaron.
+
+## Límites y revisiones manuales fuera del porcentaje
+
+Se mantienen como requiere revisión manual los puntos del diagnóstico que no forman parte de estos diez cambios: inventario completo de DNS/SPF/DKIM/DMARC, permisos IAM y MFA de cuentas, cuotas y operación sostenida de proveedores, inventario de archivos de Storage y auditoría exhaustiva con lector de pantalla/dispositivos físicos. Una entrega a la propia cuenta no prueba la entregabilidad a todos los proveedores externos. No se declara que esas configuraciones estén correctas sin verificarlas.
+
+El acceso directo a la implementación histórica de Apps Script sigue existiendo; esta tanda no introduce CAPTCHA ni una protección global de abuso para ese servicio. La nueva API valida solicitudes y confirma resultados, y no se presenta su validación de origen como autenticación contra clientes ajenos al navegador.
+
+Los cambios locales previos de `cms.js` (idioma), `panel.html` y `panel/login.css` se conservaron sin publicar. No se cambió el Hub ni se instalaron dependencias.
