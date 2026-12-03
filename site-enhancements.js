@@ -5,6 +5,7 @@
   const MAIN_ID = "contenido-principal";
   let cmsPageContent = null;
   let cmsGlobalContent = null;
+  let sanitizeCmsHtml = null;
   let revealObserver = null;
 
   function revealElement(el) {
@@ -312,7 +313,9 @@
       if (value !== undefined && value !== null && String(value).trim() && element.textContent !== String(value)) element.textContent = value;
     });
     document.querySelectorAll('[data-cms-html]').forEach((element) => {
-      const value = page[element.dataset.cmsHtml];
+      const raw = page[element.dataset.cmsHtml];
+      if (!sanitizeCmsHtml || raw === undefined || raw === null) return;
+      const value = sanitizeCmsHtml(raw, { legal: true });
       if (value !== undefined && value !== null && String(value).trim() && element.innerHTML !== String(value)) element.innerHTML = value;
     });
     document.querySelectorAll('[data-cms-href]').forEach((element) => {
@@ -349,6 +352,7 @@
     const pageId = currentCmsPageId();
     try {
       const cms = await import('/cms.js');
+      sanitizeCmsHtml = cms.sanitizeRichHtml;
       const [page, global] = await Promise.all([
         pageId ? cms.getPageContent(pageId) : Promise.resolve({}),
         cms.getPageContent('global'),

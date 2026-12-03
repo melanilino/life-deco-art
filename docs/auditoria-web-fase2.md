@@ -1,0 +1,13 @@
+# WEB — Seguimiento de la fase 2
+
+Plan autorizado el 2 de diciembre de 2026. Pesos: WEB-01 20%, WEB-02 20%, WEB-03 15%, WEB-04 10%, WEB-05 10%, WEB-06 5%, WEB-07 8%, WEB-08 4%, WEB-09 4%, WEB-10 4%.
+
+## WEB-01 — Protección de HTML
+
+Corrección implementada: sanitizador compartido en `web-rich-text.js`; lectura del blog heredado, entidades posts y campos legales; defensa adicional antes de insertar HTML del blog y del DOM. Se conservan los formatos permitidos del blog y las clases y estilos tipográficos utilizados por los títulos y secciones legales. No se cambian reglas Firebase ni datos almacenados.
+
+Verificaciones: 16 comprobaciones reales de DOM en Chrome (`node tests/web-rich-text-run.mjs`), 336 pruebas Node aprobadas y 5 pruebas de compatibilidad CMS con Firebase demo local aprobadas. Incluyen contenido ejecutable, URLs peligrosas, formato normal, marca legal y lectura por ambas fuentes del blog. No se usaron sesiones personales ni se enviaron correos.
+
+La línea preexistente `auth.languageCode = 'es'` de `cms.js` y las ediciones de `panel.html` y `panel/login.css` quedan fuera del commit de esta corrección.
+
+Publicación y comprobación remota: pendientes al preparar este registro. El bloque no cuenta como publicado hasta verificarlas. Los otros nueve bloques siguen pendientes.

@@ -206,6 +206,7 @@ class Component extends DCLogic {
     this.syncPostBody();
     try {
       const cms = await import('./cms.js');
+      this.sanitizePostHtml = cms.sanitizeRichHtml;
       const [data, entities] = await Promise.all([
         cms.getPageContent('aprende'),
         cms.getEntities('posts').catch(() => []),
@@ -248,7 +249,8 @@ class Component extends DCLogic {
       .filter(post => (post.status || 'Activo') !== 'Borrador');
     const id = new URLSearchParams(window.location.search).get('id') || (posts[0] && posts[0].id);
     const found = posts.find(post => String(post.id) === String(id));
-    const content = found && found.content ? String(found.content) : '';
+    const raw = found && found.content ? String(found.content) : '';
+    const content = this.sanitizePostHtml ? this.sanitizePostHtml(raw) : raw;
     if (container.innerHTML !== content) container.innerHTML = content;
   }
 
@@ -304,7 +306,7 @@ class Component extends DCLogic {
       hasAuthorPhoto: !!found.authorPhoto,
       authorName: found.authorName || 'Melani Lino',
       authorRole: found.authorRole || 'Fundadora, Life Deco Art',
-      bodyHtml: { __html: found.content || '' },
+      bodyHtml: { __html: this.sanitizePostHtml ? this.sanitizePostHtml(found.content) : (found.content || '') },
       imageSrcset: (found.imageMeta && found.imageMeta.imageUrl && found.imageMeta.imageUrl.srcset) || '',
       imageAlt: (found.imageAlts && found.imageAlts.imageUrl) || found.title || 'Artículo del blog',
       imageView: imageView(found),

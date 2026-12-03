@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Security regression tests</title>
+<pre id="result">RUNNING</pre>
+<script type="module">
+import { sanitizeRichHtml, sanitizePageContent, sanitizeEntityContent } from '../web-rich-text.js';
+const checks = [];
+function check(name, condition) { if (!condition) throw new Error(name); checks.push(name); }
+try {
+  const attack = '<p onclick="alert(1)">Texto<strong>seguro</strong></p><script>alert(1)<\/script><img src=x onerror="alert(1)"><svg onload="alert(1)"><text>svg</text></svg><iframe srcdoc="x"></iframe>';
+  const clean = sanitizeRichHtml(attack);
+  check('drops executable nodes and attributes, preserves text', clean === '<p>Texto<strong>seguro</strong></p>');
+  for (const href of ['javascript:alert(1)', 'java&#x09;script:alert(1)', 'data:text/html,test', 'vbscript:msgbox(1)']) {
+    check('rejects unsafe URL ' + href, !sanitizeRichHtml(`<a href="${href}">enlace</a>`).includes('href='));
+  }
+  const normal = '<h2>Título</h2><p>Texto <em>con énfasis</em></p><ul><li>Uno</li></ul><blockquote>Cita</blockquote>';
+  check('preserves blog formatting', sanitizeRichHtml(normal) === normal);
+  check('preserves safe links and isolates new window', sanitizeRichHtml('<a href="https://example.invalid/" target="_blank" onclick="x()">Abrir</a>') === '<a href="https://example.invalid/" target="_blank" rel="noopener noreferrer">Abrir</a>');
+  check('does not truncate after closing wrapper', sanitizeRichHtml('</div><p>Uno</p><p>Dos</p>') === '<p>Uno</p><p>Dos</p>');
+  const title = 'Términos y <span class="lda-script-hero" style="font-weight:400;font-family:Cambria;font-size:1.5em;color:#8B795E;position:relative;top:1px" onclick="x()">condiciones</span>';
+  const legal = sanitizePageContent('terminos', {title, body:'<div class="legal-section"><h2 style="font-size:18px;margin:0 0 10px">Pedidos</h2><p>Texto</p></div>'});
+  check('preserves legal title brand class and typography', legal.title.includes('lda-script-hero') && legal.title.includes('font-size: 1.5em') && !legal.title.includes('onclick'));
+  check('preserves legal sections and spacing', legal.body.includes('legal-section') && legal.body.includes('margin: 0px 0px 10px'));
+  check('removes dangerous style and unexpected classes', !sanitizeRichHtml('<span class="evil" style="background:url(https://example.invalid/);position:fixed;top:var(--bad)">X</span>', {legal:true}).match(/evil|background|fixed|var\(/));
+  check('covers privacy HTML', !sanitizePageContent('privacidad', {body:attack}).body.includes('onerror'));
+  check('covers legacy blog', sanitizePageContent('aprende', {blog:[{content:attack}]}).blog[0].content === clean);
+  check('covers entity blog', sanitizeEntityContent('posts', {content:attack}).content === clean);
+  const product = {name:'Producto', description:'Texto'};
+  check('leaves non-HTML data unchanged', sanitizeEntityContent('products', product) === product);
+  check('sanitization is idempotent', sanitizeRichHtml(clean) === clean && sanitizeRichHtml(legal.title,{legal:true}) === legal.title);
+  document.querySelector('#result').textContent = 'PASS: ' + checks.length + '\n' + checks.join('\n');
+} catch (error) { document.querySelector('#result').textContent = 'FAIL: ' + error.message; }
+</script>
