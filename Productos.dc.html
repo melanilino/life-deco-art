@@ -239,12 +239,17 @@ class Component extends DCLogic {
       const cms = await import('/cms.js');
       const [data, entities, globalData] = await Promise.all([
         cms.getPageContent('tienda'),
-        cms.getEntities('products').catch(() => []),
+        cms.getEntities('products', { includeDrafts: true }).catch(() => []),
         cms.getPageContent('global').catch(() => ({})),
       ]);
       const pageProducts = (data && data.products) || [];
       const pageProductMap = Object.fromEntries(pageProducts.map((item) => [item.id, item]));
-      const source = pageProducts.length ? pageProducts : entities;
+      const entityMap = new Map(entities.map(product => [String(product.id), {
+        ...product, ...(pageProductMap[product.id] || {}),
+        status: product.status || (pageProductMap[product.id] || {}).status,
+      }]));
+      const source = [...pageProducts.map(product => entityMap.get(String(product.id)) || product),
+        ...entities.filter(product => !pageProductMap[product.id])];
       const products = source.filter(p => !p.status || p.status === 'Activo' || p.status === 'Publicado').map((product) => ({
         ...product,
         desc: product.shortDescription || product.desc || product.description || '',

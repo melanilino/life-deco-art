@@ -45,8 +45,8 @@ async function entities(type) {
   return result;
 }
 
-function published(items, overrides, prefix) {
-  const merged = new Map(list(items).map((item, index) => [String(item?.id || `${prefix}${index + 1}`), item]));
+function published(items, overrides) {
+  const merged = new Map(list(items).filter(item => item?.id).map(item => [String(item.id), item]));
   for (const item of overrides) {
     if (!item?.id) continue;
     const previous = merged.get(String(item.id)) || {};

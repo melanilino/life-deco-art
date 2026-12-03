@@ -381,7 +381,7 @@ class Component extends DCLogic {
       const [data, entityCategories, entityProducts, globalData] = await Promise.all([
         cms.getPageContent('tienda'),
         cms.getEntities('categories').catch(() => []),
-        cms.getEntities('products').catch(() => []),
+        cms.getEntities('products', { includeDrafts: true }).catch(() => []),
         cms.getPageContent('global').catch(() => ({})),
       ]);
       const entityCategoryData = entityCategories.map((cat) => ({
@@ -394,10 +394,13 @@ class Component extends DCLogic {
       const entityProductData = entityProducts.map((product) => ({
         ...product,
         ...(pageProductMap[product.id] || {}),
+        status: product.status || (pageProductMap[product.id] || {}).status,
         imageAdjustments: (pageProductMap[product.id] && pageProductMap[product.id].imageAdjustments) || product.imageAdjustments || {},
         desc: (pageProductMap[product.id] && pageProductMap[product.id].desc) || product.shortDescription || product.desc || product.description || '',
       }));
-      const normalizedProducts = pageProducts.length ? pageProducts : entityProductData;
+      const entityProductMap = new Map(entityProductData.map(product => [String(product.id), product]));
+      const normalizedProducts = [...pageProducts.map(product => entityProductMap.get(String(product.id)) || product),
+        ...entityProductData.filter(product => !pageProductMap[product.id])];
       const merged = {
         categories: normalizedCategories.length ? normalizedCategories : this.DEFAULT_CATEGORIES,
         products: normalizedProducts.length ? normalizedProducts : this.DEFAULT_PRODUCTS,

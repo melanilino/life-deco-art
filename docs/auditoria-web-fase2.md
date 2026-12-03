@@ -47,3 +47,7 @@ Una oferta real utiliza únicamente sus propios precios, materiales, condiciones
 Firebase del CMS: las dos cuentas activas consultadas no tienen permiso para abrir lifedecoart-cms. La cuenta empresarial registrada aparece sin sesión activa. No se han modificado reglas ni datos reales. WEB-02 continúa pendiente.
 
 Apps Script: el proyecto accesible llamado Contacto Web LDA no tiene implementaciones activas ni archivadas. No se ha demostrado que corresponda al endpoint de la web. No se creó ni sustituyó ningún receptor. WEB-03 continúa pendiente.
+
+### Seguimiento de WEB-04 y WEB-07 — Tienda y ficha coherentes
+
+La comprobación del sitemap detectó que la ficha elegía el catálogo heredado completo y podía ignorar un producto existente solo como entidad. Tienda y ficha ahora conservan el orden y ajustes visuales heredados, incorporan productos de entidad y respetan su retirada. El sitemap no inventa IDs de registros incompletos. Nueve pruebas de catálogo/sitemap aprobadas. Publicación pendiente.
