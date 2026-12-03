@@ -167,7 +167,7 @@ body{margin:0;background:#fff}
         </div>
       </sc-if>
       <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
-        <div role="form" aria-label="Formulario de contacto" aria-busy="{{ submitting }}" style="display:flex;flex-direction:column;gap:{{ formGap }};">
+        <form onSubmit="{{ onSubmit }}" novalidate aria-label="Formulario de contacto" aria-busy="{{ submitting }}" style="display:flex;flex-direction:column;gap:{{ formGap }};">
           <div style="display:grid;grid-template-columns:{{ nameEmailCols }};gap:16px;min-width:0;">
             <div style="display:flex;flex-direction:column;gap:6px;">
               <label for="contact-name" style="font-size:11px;font-weight:500;color:#000000;">{{ nameLabel }}</label>
@@ -188,9 +188,9 @@ body{margin:0;background:#fff}
             <label for="contact-message" style="font-size:11px;font-weight:500;color:#000000;">{{ messageLabel }}</label>
             <textarea id="contact-message" name="message" rows="5" aria-required="true" value="{{ form.message }}" onChange="{{ onMessageChange }}" placeholder="Describe lo que tienes en mente..." style="padding: 11px 14px; border-radius: 4px; font-size: 14px; resize: vertical; font-family: 'Montserrat',sans-serif; font-weight: 300"></textarea>
           </div>
-          <button type="button" onClick="{{ onSubmit }}" disabled="{{ submitting }}" style="min-height:44px;box-sizing:border-box;cursor: pointer; margin-top: 8px; background: #000000; color: #FFFFFF; padding: 13px 26px; border-radius: 4px; font-size: 13px; font-weight: 500; border: none; font-family: Montserrat; transition: transform .25s ease, background .25s ease;" style-hover="transform:translateY(-3px);background:#2a2a2a;">{{ submitLabel }}</button>
+          <button type="submit" disabled="{{ submitting }}" style="min-height:44px;box-sizing:border-box;cursor: pointer; margin-top: 8px; background: #000000; color: #FFFFFF; padding: 13px 26px; border-radius: 4px; font-size: 13px; font-weight: 500; border: none; font-family: Montserrat; transition: transform .25s ease, background .25s ease;" style-hover="transform:translateY(-3px);background:#2a2a2a;">{{ submitLabel }}</button>
           <sc-if value="{{ submitError }}" hint-placeholder-val="{{ false }}"><p id="contact-form-error" role="alert" style="font-size:12px;color:#B3261E;font-weight:400;line-height:1.5;margin:0;">{{ submitError }}</p></sc-if>
-        </div>
+        </form>
       </sc-if>
     </div>
 
@@ -274,7 +274,8 @@ class Component extends DCLogic {
       onEmailChange: (e) => this.setState(s => ({ form: { ...s.form, email: e.target.value } })),
       onTypeChange: (e) => this.setState(s => ({ form: { ...s.form, type: e.target.value } })),
       onMessageChange: (e) => this.setState(s => ({ form: { ...s.form, message: e.target.value } })),
-      onSubmit: async () => {
+      onSubmit: async (event) => {
+        event?.preventDefault();
         if (this.state.submitting) return;
         if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
           this.setState({ submitError: 'Completa tu nombre, correo y mensaje.' });

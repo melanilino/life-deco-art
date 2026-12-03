@@ -29,3 +29,7 @@ Cada lectura de Firestore del hero y sitemap tiene un plazo de cinco segundos, t
 Las rutas públicas declaran frame-ancestors self: mantienen vistas del mismo sitio e impiden enmarcado por terceros. No se restringen scripts, estilos ni fuentes y se preserva la protección más estricta del panel. Cuatro pruebas de cabeceras aprobadas. Verificación HTTP pendiente tras despliegue.
 
 WEB-01: publicado y verificado en Vercel READY, commit b0004a41f50d90cee4270acc7fe60a8efc7758b1, dominio https://lifedecoart.com. Avance publicado 20%.
+
+## WEB-10 — Contacto con teclado
+
+Se utiliza un formulario real, envío semántico y prevención de navegación. Se conserva el estilo y las validaciones existentes; no se ha cambiado el destino ni el criterio de éxito de Apps Script (WEB-03 sigue pendiente). Tres pruebas aprobadas: estructura de envío, datos vacíos, correo inválido y bloqueo de doble envío. Publicación pendiente.
