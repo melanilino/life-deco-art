@@ -106,15 +106,15 @@ try{
         <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8B795E;font-weight:600;margin-bottom:12px;">Personaliza tu pieza</div>
         <div style="display:flex;flex-direction:column;gap:14px;">
           <div>
-            <div style="font-size:13px;color:#2B2420;font-weight:400;margin-bottom:8px;">Frase o texto</div>
-            <div style="border:1px solid #E5DDD0;border-radius:6px;padding:10px 14px;font-size:13px;color:#8B795E;">"Te elijo hoy y siempre" — o la frase que prefieras</div>
+            <label for="product-phrase" style="display:block;font-size:13px;color:#2B2420;font-weight:400;margin-bottom:8px;">Frase o texto</label>
+            <input id="product-phrase" type="text" name="phrase" maxlength="500" value="{{ phrase }}" onChange="{{ onPhraseChange }}" placeholder='"Te elijo hoy y siempre" — o la frase que prefieras' style="box-sizing:border-box;width:100%;min-width:0;border:1px solid #E5DDD0;border-radius:6px;padding:10px 14px;font-family:inherit;font-size:13px;font-weight:inherit;line-height:inherit;color:#8B795E;background:#FFFFFF;">
           </div>
           <div style="display:{{ colorDisplay }};">
             <div style="font-size:13px;color:#2B2420;font-weight:400;margin-bottom:8px;">Color de base</div>
             <sc-if value="{{ hasColors }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;gap:10px;">
               <sc-for list="{{ colors }}" as="c" hint-placeholder-count="3">
-                <div onClick="{{ c.onClick }}" title="{{ c.name }}" style="width:28px;height:28px;border-radius:999px;background:{{ c.hex }};cursor:pointer;box-shadow:{{ c.ring }};"></div>
+                <button type="button" onClick="{{ c.onClick }}" title="{{ c.name }}" aria-label="Color de base: {{ c.name }}" aria-pressed="{{ c.selected }}" style="width:28px;height:28px;padding:0;border:0;border-radius:999px;background:{{ c.hex }};cursor:pointer;box-shadow:{{ c.ring }};"></button>
               </sc-for>
             </div>
             </sc-if>
@@ -124,7 +124,7 @@ try{
             <sc-if value="{{ hasSizes }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <sc-for list="{{ sizes }}" as="s" hint-placeholder-count="3">
-                <div onClick="{{ s.onClick }}" style="padding:8px 16px;border-radius:6px;border:1px solid {{ s.border }};font-size:13px;color:{{ s.color }};font-weight:{{ s.weight }};cursor:pointer;">{{ s.label }}</div>
+                <button type="button" onClick="{{ s.onClick }}" aria-pressed="{{ s.selected }}" style="padding:8px 16px;border-radius:6px;border:1px solid {{ s.border }};font-family:inherit;line-height:inherit;font-size:13px;color:{{ s.color }};font-weight:{{ s.weight }};background:transparent;cursor:pointer;">{{ s.label }}</button>
               </sc-for>
             </div>
             </sc-if>
@@ -221,6 +221,7 @@ class Component extends DCLogic {
       whatsappNumber: '18495390410',
       color: 'Negro',
       size: 'Mediana (25cm)',
+      phrase: '',
       faqOpen: null,
       gallerySelection: null,
     };
@@ -320,17 +321,21 @@ class Component extends DCLogic {
     const relatedPool = (this.state.allProducts || []).filter(x => String(x.id) !== String(product.id));
     const relatedLive = [...relatedPool.filter(x => x.subcategory && x.subcategory === product.subcategory), ...relatedPool.filter(x => x.subcategory !== product.subcategory && x.category === product.category), ...relatedPool.filter(x => x.category !== product.category)].slice(0,4).map((item) => ({ ...item, imageSrcset: (item.imageMeta && item.imageMeta.imageUrl && item.imageMeta.imageUrl.srcset) || '', imageAlt: (item.imageAlts && item.imageAlts.imageUrl) || item.name || 'Producto artesanal', detailHref: `/tienda/producto?id=${encodeURIComponent(item.id)}`, imageView: imageView(item) }));
     const colorsSource = Array.isArray(product.colors) ? product.colors : this.COLORS;
+    const selectedColor = colorsSource.some(c => c.name === this.state.color) ? this.state.color : (colorsSource[0] && colorsSource[0].name) || '';
     const colors = colorsSource.map(c => ({
       ...c,
-      ring: this.state.color === c.name ? '0 0 0 2px #fff, 0 0 0 4px #F65091' : (c.hex === '#FFFFFF' ? '0 0 0 1px #E5DDD0' : 'none'),
+      selected: selectedColor === c.name,
+      ring: selectedColor === c.name ? '0 0 0 2px #fff, 0 0 0 4px #F65091' : (c.hex === '#FFFFFF' ? '0 0 0 1px #E5DDD0' : 'none'),
       onClick: () => this.setState({ color: c.name }),
     }));
     const sizesSource = Array.isArray(product.sizes) ? product.sizes.filter(Boolean) : this.SIZES;
+    const selectedSize = sizesSource.includes(this.state.size) ? this.state.size : sizesSource[0] || '';
     const sizes = sizesSource.map(s => ({
       label: s,
-      border: this.state.size === s ? '#F65091' : '#E5DDD0',
-      color: this.state.size === s ? '#F65091' : '#2B2420',
-      weight: this.state.size === s ? 500 : 400,
+      selected: selectedSize === s,
+      border: selectedSize === s ? '#F65091' : '#E5DDD0',
+      color: selectedSize === s ? '#F65091' : '#2B2420',
+      weight: selectedSize === s ? 500 : 400,
       onClick: () => this.setState({ size: s }),
     }));
     const faqs = this.FAQS.map((f, i) => ({
@@ -376,7 +381,14 @@ class Component extends DCLogic {
       mainImage: selectedGallery ? selectedGallery.url : (product.imageUrl || ''), mainSrcset: selectedGallery ? (selectedGallery.srcset || '') : ((product.imageMeta && product.imageMeta.imageUrl && product.imageMeta.imageUrl.srcset) || ''), mainAlt: selectedGallery ? (selectedGallery.alt || product.name || 'Producto') : ((product.imageAlts && product.imageAlts.imageUrl) || product.name || 'Producto'), mainImageView: selectedGallery ? galleryView(selectedGallery) : imageView(product), thumbs, hasThumbs: thumbs.length > 0, colors, sizes, hasColors: colors.length > 0, hasSizes: sizes.length > 0, colorDisplay: colors.length ? 'block' : 'none', sizeDisplay: sizes.length ? 'block' : 'none',
       includes: Array.isArray(product.includes) ? product.includes.filter(Boolean) : ['Bandeja de madera lacada', 'Lettering pintado a mano', 'Boceto digital previo'],
       excludes: Array.isArray(product.excludes) ? product.excludes.filter(Boolean) : ['Empaque de regalo (disponible por separado)', 'Envío incluido en el precio'],
-      whatsappUrl: `https://wa.me/${this.state.whatsappNumber || '18495390410'}?text=` + encodeURIComponent(`Hola! Me interesa ${product.name} (${product.price}).`),
+      phrase: this.state.phrase,
+      onPhraseChange: (event) => this.setState({ phrase: String(event.target.value || '').slice(0, 500) }),
+      whatsappUrl: `https://wa.me/${this.state.whatsappNumber || '18495390410'}?text=` + encodeURIComponent([
+        `Hola! Me interesa ${product.name} (${product.price}).`,
+        this.state.phrase.trim() && `Frase o texto: ${this.state.phrase.trim()}`,
+        selectedColor && `Color de base: ${selectedColor}`,
+        selectedSize && `Tamaño: ${selectedSize}`,
+      ].filter(Boolean).join('\n')),
       shippingText: product.shipping || 'Envío a todo el país',
       related: relatedLive.length ? relatedLive : this.RELATED.map((item) => ({ ...item, imageSrcset: '', imageAlt: item.name || 'Producto relacionado', detailHref: `/tienda/producto?id=${encodeURIComponent(item.id)}`, imageView: imageView(item) })),
       faqs,
