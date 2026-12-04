@@ -15,6 +15,7 @@ import { sanitizeRichHtml, sanitizePageContent, sanitizeEntityContent } from "./
 export { sanitizeRichHtml };
 import { publicationStore } from './cms-publication.mjs';
 import { draftMedia } from './cms-draft-media.mjs';
+import { clearEditorialCache, publicPageCacheKey } from './cms-session-cache.mjs';
 const publications = publicationStore(db, {doc,runTransaction,serverTimestamp});
 const draftFiles = draftMedia({
   async upload(file) {
@@ -46,7 +47,9 @@ const draftFiles = draftMedia({
     return getDownloadURL(target);
   },
 });
-const pageCacheKey = pageId => `lda:${auth.currentUser ? `private:${auth.currentUser.uid}` : 'public'}:page:${pageId}`;
+export function clearCmsSessionData() {
+  try { clearEditorialCache(globalThis.sessionStorage); } catch {}
+}
 
 const IMAGE_MAX_EDGE = 1800;
 const IMAGE_QUALITY = 0.88;
@@ -343,8 +346,8 @@ export async function ensurePublicMediaCache(url) {
 
 export function getCachedPageContent(pageId) {
   try {
-    if (typeof sessionStorage === 'undefined') return null;
-    const cached = JSON.parse(sessionStorage.getItem(pageCacheKey(pageId)) || 'null');
+    if (auth.currentUser || typeof sessionStorage === 'undefined') return null;
+    const cached = JSON.parse(sessionStorage.getItem(publicPageCacheKey(pageId)) || 'null');
     return cached && typeof cached === 'object' ? sanitizePageContent(pageId, cached) : null;
   } catch (_) {
     return null;
@@ -352,25 +355,34 @@ export function getCachedPageContent(pageId) {
 }
 
 export async function getPageContent(pageId) {
-  const dref = doc(db, auth.currentUser ? 'content' : 'publicContent', pageId);
+  const user = auth.currentUser;
+  const dref = doc(db, user ? 'content' : 'publicContent', pageId);
   const snap = await getDoc(dref);
+  if (auth.currentUser !== user) throw new Error('La sesión del CMS cambió.');
   const data = sanitizePageContent(pageId, snap.exists() ? snap.data() : {});
+  if (user) {
+    const preview = await draftFiles.preview(data);
+    if (auth.currentUser !== user) throw new Error('La sesión del CMS cambió.');
+    return preview;
+  }
   try {
     if (typeof sessionStorage !== 'undefined') {
-      sessionStorage.setItem(pageCacheKey(pageId), JSON.stringify(data));
+      sessionStorage.setItem(publicPageCacheKey(pageId), JSON.stringify(data));
     }
   } catch (_) {}
-  return auth.currentUser ? draftFiles.preview(data) : data;
+  return data;
 }
 
 export async function savePageContent(pageId, data) {
   const safeData = sanitizePageContent(pageId, await draftFiles.prepare(data));
-  const complete = await publications.page(pageId, safeData);
-  try {
-    if (typeof sessionStorage !== 'undefined') {
-      sessionStorage.setItem(pageCacheKey(pageId), JSON.stringify(complete));
-    }
-  } catch (_) {}
+  await publications.page(pageId, safeData);
+}
+
+export async function saveShopContent(tienda, encargos) {
+  const entries = [['tienda', tienda], ['encargos', encargos]];
+  const prepared = await Promise.all(entries.map(async ([id, data]) =>
+    [id, sanitizePageContent(id, await draftFiles.prepare(data))]));
+  await publications.pages(prepared);
 }
 
 const ENTITY_TYPES = new Set([

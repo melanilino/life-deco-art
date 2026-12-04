@@ -18,6 +18,7 @@ import {planMarketingRecovery} from '../../marketing/recovery.cjs';
 import {collections as marketingCollections} from '../../marketing/backup.cjs';
 import {automations} from '../../marketing/automations.cjs';
 import {publicationStore} from '../../cms-publication.mjs';
+import {draftMedia} from '../../cms-draft-media.mjs';
 
 const target=process.env.LDA_RULES_TARGET;
 if(!['hub','cms'].includes(target))throw Error('Ejecuta con run.mjs, solo en emuladores locales.');
@@ -163,6 +164,36 @@ if(target==='cms'){
    await assertFails(getBytes(ref(ctx.storage(),draft)));
    await assertSucceeds(getBytes(ref(ctx.storage(),published)));
   }
+ });
+ test('CMS: publicar una copia conserva el borrador privado y los enlaces compartidos',async()=>{
+  const id='a3875580-e0d9-41cd-9139-123456789abc';
+  const uid='cms-owner-fixture';
+  const draft=`cms-drafts/${uid}/${id}`;
+  const published=`content-files/cms-published/${id}`;
+  const bytes=new Uint8Array([6,2,4]);
+  await env.withSecurityRulesDisabled(ctx=>uploadBytes(ref(ctx.storage(),draft),bytes,{contentType:'image/webp'}));
+  const ownerStorage=own().storage();
+  const reader=anon().storage();
+  const media=draftMedia({promote:async (path, key)=>{
+   assert.equal(key,id);
+   const file=await getBytes(ref(ownerStorage,path));
+   await uploadBytes(ref(ownerStorage,published),file,{contentType:'image/webp'});
+   return storageSDK.getDownloadURL(ref(ownerStorage,published));
+  }});
+  const db=own().firestore();
+  const store=publicationStore(db,{doc,runTransaction,serverTimestamp:firestoreSDK.serverTimestamp});
+  const item={id:'cms-promotion-fixture',status:'Borrador',imageUrl:`/__cms-draft__/${uid}/${id}`};
+  await store.page('cms-promotion-fixture',{items:[await media.prepare(item)]});
+  await assertFails(getBytes(ref(reader,draft)));
+  await assert.rejects(getBytes(ref(reader,published)),{code:'storage/object-not-found'});
+  const visible=await media.prepare({...item,status:'Activo'});
+  await store.page('cms-promotion-fixture',{items:[visible],sharedImageUrl:visible.imageUrl});
+  assert.deepEqual(new Uint8Array(await getBytes(ref(reader,visible.imageUrl))),bytes);
+  await assertFails(getBytes(ref(reader,draft)));
+  await store.page('cms-promotion-fixture',{items:[]});
+  const result=await getDoc(doc(anon().firestore(),'publicContent/cms-promotion-fixture'));
+  assert.equal(result.data().sharedImageUrl,visible.imageUrl);
+  assert.deepEqual(new Uint8Array(await getBytes(ref(reader,visible.imageUrl))),bytes);
  });
  test('CMS: una cuenta revocada pierde escritura en Firestore y Storage',async()=>{
   await env.withSecurityRulesDisabled(ctx=>setDoc(doc(ctx.firestore(),access,owner),{enabled:false}));

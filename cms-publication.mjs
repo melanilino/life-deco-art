@@ -39,6 +39,19 @@ export function publicationStore(db, sdk) {
   }
   return {
     page: (id,data) => save(['content'], ['publicContent'], id, data),
+    pages(entries) {
+      return runTransaction(db, async transaction => {
+        const sources = entries.map(([id]) => doc(db, 'content', id));
+        const snapshots = await Promise.all(sources.map(source => transaction.get(source)));
+        const completed = entries.map(([, data], index) =>
+          mergeContent(snapshots[index].exists() ? snapshots[index].data() : {}, data));
+        const projections = completed.map(publicProjection);
+        entries.forEach(([id], index) => {
+          transaction.set(sources[index], completed[index]);
+          transaction.set(doc(db, 'publicContent', id), projections[index]);
+        });
+      });
+    },
     entity: (type,id,data) => save(['cmsEntities',type,'items'], ['publicEntities',type,'items'], id,
       {...data,id:String(id),updatedAt:serverTimestamp()}),
     async entities(type,items) {

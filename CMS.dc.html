@@ -985,9 +985,15 @@ class Component extends DCLogic {
     document.addEventListener('pointerdown', this._onTransientPointerDown);
     window.addEventListener('keydown', this._onTransientKeyDown);
     const cms = await import('./cms.js');
+    cms.clearCmsSessionData();
     this.setState({ cms });
     this.loadLegalUpdatedDates();
     cms.onAuthStateChanged(cms.auth, async (user) => {
+      if (this.state.user && this.state.user.uid !== user?.uid) {
+        cms.clearCmsSessionData();
+        window.location.reload();
+        return;
+      }
       this._mfaController?.cancel();
       this.setState({ user, authChecked: true, needsMfa: false, mfaCode: '', password: '' });
       if (user) this.loadPage(this.state.page);
@@ -1285,12 +1291,7 @@ class Component extends DCLogic {
   async removeConfigFavicon() {
     const url = this.state.configData && this.state.configData.faviconUrl;
     if (!url || !await this.askConfirmation('¿Confirmas que deseas eliminar el favicon personalizado? Se volverá a usar el favicon predeterminado.', 'Eliminar favicon')) return;
-    const next = { ...this.state.configData, faviconUrl: '' };
-    try {
-      await this.state.cms.savePageContent('global', next);
-      await this.state.cms.deleteMediaUrl(url);
-      this.setState({ configData: next, saved: true });
-    } catch (e) { this.setState({ error: 'No se pudo eliminar el favicon.' }); }
+    this.updateConfigField('faviconUrl', '');
   }
 
   updateField = (key, value) => { this.setState({ content: { ...this.state.content, [key]: value }, saved: false }); };
@@ -1477,52 +1478,36 @@ class Component extends DCLogic {
     const cur=this.getListArray(listKey), item=cur.find(x=>x.id===id), url=item&&item[key];
     if(!url||!await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen?', 'Eliminar imagen')) return;
     const arr=cur.map(x=>{if(x.id!==id)return x;const imageAdjustments={...(x.imageAdjustments||{})};delete imageAdjustments[key];return{...x,[key]:'',imageAdjustments};});
-    try{
-      if(listKey==='products'){
-        const next={...this.state.tiendaData,products:arr};
-        await this.state.cms.savePageContent('tienda',next); await this.state.cms.deleteMediaUrl(url);
-        this.setState({tiendaData:next,saved:true});
-      }else{
-        const next={...this.state.aprendeData,[listKey]:arr};
-        await this.state.cms.savePageContent('aprende',next); await this.state.cms.deleteMediaUrl(url);
-        this.setState({aprendeData:next,saved:true});
-      }
-    }catch(e){this.setState({error:'No se pudo eliminar la imagen.'});}
+    this.setListArray(listKey, arr);
   }
   async removeInicioPhoto(key){
     const url=this.state.content&&this.state.content[key]; if(!url||!await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen?', 'Eliminar imagen')) return;
     const adjustments={...((this.state.content&&this.state.content.imageAdjustments)||{})}; delete adjustments[key];
     const next={...this.state.content,[key]:'',imageAdjustments:adjustments};
-    try{await this.state.cms.savePageContent('inicio',next); await this.state.cms.deleteMediaUrl(url); this.setState({content:next,saved:true});}
-    catch(e){this.setState({error:'No se pudo eliminar la imagen.'});}
+    this.setState({content:next,saved:false});
   }
   async removeHeroVideo(){
     const url=this.state.content&&this.state.content.heroVideoUrl; if(!url||!await this.askConfirmation('¿Confirmas que deseas eliminar este video?', 'Eliminar video')) return;
-    const posterUrl=this.state.content&&this.state.content.heroVideoPosterUrl;
     const next={...this.state.content,heroVideoUrl:'',heroVideoPosterUrl:'',heroVideoPosterMeta:null};
-    try{await this.state.cms.savePageContent('inicio',next); await this.state.cms.deleteMediaUrl(url); if(posterUrl) await this.state.cms.deleteMediaUrl(posterUrl); this.setState({content:next,saved:true});}
-    catch(e){this.setState({error:'No se pudo eliminar el video.'});}
+    this.setState({content:next,saved:false});
   }
   async removeTiendaBanner(){
     const url=this.state.tiendaData&&this.state.tiendaData.bannerImageUrl; if(!url||!await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen?', 'Eliminar imagen')) return;
     const next={...this.state.tiendaData,bannerImageUrl:'',bannerImageAdjustment:null};
-    try{await this.state.cms.savePageContent('tienda',next); await this.state.cms.deleteMediaUrl(url); this.setState({tiendaData:next,saved:true});}
-    catch(e){this.setState({error:'No se pudo eliminar la imagen.'});}
+    this.setState({tiendaData:next,saved:false});
   }
   async removeAprendeBanner(){
     const tab=this.state.aprendeTab,url=this.state.aprendeData&&this.state.aprendeData.banners&&this.state.aprendeData.banners[tab];
     if(!url||!await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen?', 'Eliminar imagen')) return;
     const bannerImageAdjustments={...((this.state.aprendeData&&this.state.aprendeData.bannerImageAdjustments)||{})};delete bannerImageAdjustments[tab];
     const next={...this.state.aprendeData,banners:{...(this.state.aprendeData.banners||{}),[tab]:''},bannerImageAdjustments};
-    try{await this.state.cms.savePageContent('aprende',next); await this.state.cms.deleteMediaUrl(url); this.setState({aprendeData:next,saved:true});}
-    catch(e){this.setState({error:'No se pudo eliminar la imagen.'});}
+    this.setState({aprendeData:next,saved:false});
   }
   async removeSobremiImage(key){
     const url=this.state.sobremiData&&this.state.sobremiData[key]; if(!url||!await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen?', 'Eliminar imagen')) return;
     const imageAdjustments={...((this.state.sobremiData&&this.state.sobremiData.imageAdjustments)||{})};delete imageAdjustments[key];
     const next={...this.state.sobremiData,[key]:'',imageAdjustments};
-    try{await this.state.cms.savePageContent('sobremi',next); await this.state.cms.deleteMediaUrl(url); this.setState({sobremiData:next,saved:true});}
-    catch(e){this.setState({error:'No se pudo eliminar la imagen.'});}
+    this.setState({sobremiData:next,saved:false});
   }
 
   compactImageMeta(result) {
@@ -1831,8 +1816,7 @@ class Component extends DCLogic {
     if (!entry || !await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen de la galería?', 'Eliminar imagen')) return;
     const products = this.state.tiendaData.products.map((p) => p.id === productId ? { ...p, gallery: gallery.filter((g) => g.id !== galleryId) } : p);
     const next = { ...this.state.tiendaData, products };
-    try { await this.state.cms.savePageContent('tienda', next); await this.state.cms.deleteMediaUrl(entry.url); this.setState({ tiendaData: next, saved: true }); }
-    catch (_) { this.setState({ error: 'No se pudo eliminar la imagen.' }); }
+    this.setState({ tiendaData: next, saved: false });
   }
   openProductGalleryFrameEditor(productId, galleryId, slotId) {
     this.openFrameEditor('gallery:' + productId + ':' + galleryId, slotId, (adjustment) => {
@@ -1882,9 +1866,8 @@ class Component extends DCLogic {
   }
   async removeItemCollectionImage(listKey, itemId, fieldKey, entryId) {
     if (!await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen?', 'Eliminar imagen')) return;
-    const item = this.getListArray(listKey).find((entry) => entry.id === itemId), entries = [...((item && item[fieldKey]) || [])], target = entries.find((entry, index) => String(entry.id || (fieldKey + index)) === String(entryId));
+    const item = this.getListArray(listKey).find((entry) => entry.id === itemId), entries = [...((item && item[fieldKey]) || [])];
     this.updateItem(listKey, itemId, fieldKey, entries.filter((entry, index) => String(entry.id || (fieldKey + index)) !== String(entryId)));
-    if (target && target.url) this.state.cms.deleteMediaUrl(target.url).catch(() => {});
   }
 
   handleSave = async () => {
@@ -1902,7 +1885,7 @@ class Component extends DCLogic {
         if (!budgetOptions.some((value) => value.toLowerCase() === 'otro')) budgetOptions.push('Otro');
         if (!pieceTypes.length || !budgetOptions.length || !steps.length) throw new Error('Encargo personalizado necesita opciones y pasos.');
         const nextEncargos = { ...s.encargosData, pieceTypes, budgetOptions, steps };
-        await Promise.all([s.cms.savePageContent('tienda', s.tiendaData), s.cms.savePageContent('encargos', nextEncargos)]);
+        await s.cms.saveShopContent(s.tiendaData, nextEncargos);
         this.setState({ encargosData: nextEncargos });
       }
       if (s.page === 'aprende') await s.cms.savePageContent('aprende', s.aprendeData);

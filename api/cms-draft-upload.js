@@ -3,7 +3,7 @@ const { randomUUID } = require('node:crypto');
 const PROJECT = 'lifedecoart-cms';
 const ORIGIN = 'https://lifedecoart.com';
 const MAX_BYTES = 15 * 1024 * 1024;
-const MEDIA_TYPE = /^(?:image\/(?:avif|gif|jpeg|png|webp)|video\/(?:mp4|webm)|application\/pdf)$/;
+const MEDIA_TYPE = /^(?:image\/(?:avif|gif|jpeg|png|webp|svg\+xml|x-icon|vnd\.microsoft\.icon)|video\/(?:mp4|webm)|application\/pdf)$/;
 const AUTH_API = 'https://identitytoolkit.googleapis.com/v1';
 const json = { 'Content-Type': 'application/json' };
 const safeFetch = (url, options) => fetch(url, {
