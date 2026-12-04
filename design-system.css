@@ -571,7 +571,9 @@ html.sc-dc-streaming .sc-interp.sc-missing {
 body.lda-public-editorial {
   --lda-editorial-title: clamp(34px, 5vw, 65px);
   --lda-editorial-compact-title: clamp(34px, 4.5vw, 56px);
-  --lda-editorial-script-tracking: .01em;
+  --lda-editorial-script-tracking: clamp(.45px, .00979em, 1.05px);
+  --lda-editorial-faq-title: clamp(32px, 3.2vw, 42px);
+  --lda-editorial-cta-title: clamp(32px, 3.6vw, 48px);
   --lda-public-logo-size: 35px;
 }
 /* Both static and template-rendered navbars use Inicio's exact logo metrics. */
@@ -588,7 +590,6 @@ html body.lda-public-editorial .lda-script-logo {
 }
 html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root h1,
 html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root .lda-closing-cta-title,
-html body.lda-public-editorial #dc-root h2:has(> .lda-script-section):not(.lda-closing-cta-title),
 html body.lda-public-editorial #dc-root .lda-editorial-heading {
   font-size: var(--lda-editorial-title) !important;
   font-weight: 200 !important;
@@ -602,6 +603,22 @@ html body.lda-public-editorial #dc-root .lda-editorial-heading {
 html body.lda-public-editorial.lda-public-editorial-compact #dc-root h1 {
   font-size: var(--lda-editorial-compact-title) !important;
 }
+/* Secondary headings live in narrower compositions than the hero or section titles. */
+html body.lda-public-editorial #dc-root .lda-faq-eyebrow + h2 {
+  font-size: var(--lda-editorial-faq-title) !important;
+  font-weight: 200 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.015em;
+  text-wrap: wrap;
+  --lda-camelia-inline-scale: 1.65em;
+  --lda-camelia-inline-shift: .07em;
+}
+html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root .lda-closing-cta-title {
+  font-size: var(--lda-editorial-cta-title) !important;
+  line-height: 1.25 !important;
+  margin: 0 0 18px !important;
+  --lda-camelia-inline-scale: 1.65em;
+}
 html body.lda-public-editorial #dc-root :is(.lda-camelia-hero,.lda-camelia-accent,.lda-camelia-long,.lda-script-hero,.lda-script-section,.lda-editorial-script) {
   letter-spacing: var(--lda-editorial-script-tracking) !important;
   font-kerning: normal;
@@ -612,17 +629,30 @@ html body.lda-public-editorial #dc-root #lda-completo-titulo .lda-camelia-long {
 @media (min-width: 860px) {
   html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root .lda-closing-cta-region {
     height: auto !important;
-    padding: clamp(80px,9vw,130px) 48px !important;
+    min-height:508px !important;
+    padding:72px 48px 80px !important;
   }
   html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root .lda-closing-cta-panel {
     height: auto !important;
-    max-width: 1144px !important;
+    min-height:356px !important;
+    max-width: 900px !important;
+    padding:32px 24px !important;
+  }
+  html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root :is(.lda-closing-cta-panel--store,.lda-closing-cta-panel--learn) {
+    max-width:1144px !important;
+    padding:44px 32px !important;
   }
 }
 @media (max-width: 859px) {
   body.lda-public-editorial {
     --lda-editorial-title: clamp(30px,8.5vw,40px);
     --lda-editorial-compact-title: var(--lda-editorial-title);
+    --lda-editorial-faq-title: clamp(26px, 7vw, 32px);
+    --lda-editorial-cta-title: clamp(28px, 7.5vw, 34px);
     --lda-public-logo-size: 30px;
+  }
+  html body.lda-public-editorial #dc-root .lda-closing-cta-region,
+  html body.lda-public-editorial #dc-root .lda-closing-cta-panel {
+    height:auto !important;
   }
 }
