@@ -6,10 +6,15 @@ service firebase.storage {
         && firestore.exists(/databases/(default)/documents/cmsAccess/$(request.auth.uid))
         && firestore.get(/databases/(default)/documents/cmsAccess/$(request.auth.uid)).data.enabled == true;
     }
-    match /{allPaths=**} {
-      allow read: if true;
-      allow delete: if cmsOwner();
-      allow create, update: if cmsOwner()
+    // Drafts are written by the CMS server through Cloud Storage IAM.
+    // Firebase clients can read bytes only with editorial access.
+    match /cms-drafts/{objectPath=**} {
+      allow get: if cmsOwner();
+    }
+    match /{namespace}/{objectPath=**} {
+      allow read: if namespace != 'cms-drafts';
+      allow delete: if namespace != 'cms-drafts' && cmsOwner();
+      allow create, update: if namespace != 'cms-drafts' && cmsOwner()
         && request.resource != null
         && request.resource.size < 15 * 1024 * 1024
         && request.resource.contentType.matches('image/.*|video/.*|application/pdf');

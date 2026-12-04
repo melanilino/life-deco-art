@@ -1,5 +1,8 @@
 // A separate public projection keeps unpublished text out of anonymous reads.
 export function publicProjection(value) {
+  if (typeof value === 'string' && (value.includes('/__cms-draft__/') || value.includes('blob:'))) {
+    throw new Error('A private media reference cannot be published');
+  }
   if (Array.isArray(value)) return value.map(publicProjection);
   if (!value || typeof value !== 'object' || Object.getPrototypeOf(value) !== Object.prototype) return value;
   if (value.status && !['Activo', 'Publicado'].includes(value.status)) {

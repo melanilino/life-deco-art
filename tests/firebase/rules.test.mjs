@@ -148,6 +148,22 @@ if(target==='cms'){
   await assertSucceeds(getBytes(ref(anon().storage(),path)));
   await assertSucceeds(deleteObject(ref(own().storage(),path)));
  });
+ test('CMS: solo la propietaria lee borradores y los archivos existentes conservan lectura pública',async()=>{
+  const draft='cms-drafts/fixture/image.webp';
+  const published='content-files/fixtures/image.webp';
+  const bytes=new Uint8Array([1,2,3]);
+  await env.withSecurityRulesDisabled(async ctx=>{
+   await uploadBytes(ref(ctx.storage(),draft),bytes,{contentType:'image/webp'});
+   await uploadBytes(ref(ctx.storage(),published),bytes,{contentType:'image/webp'});
+  });
+  await assertSucceeds(getBytes(ref(own().storage(),draft)));
+  await assertFails(uploadBytes(ref(own().storage(),draft),bytes,{contentType:'image/webp'}));
+  await assertFails(deleteObject(ref(own().storage(),draft)));
+  for(const ctx of [anon(),alien()]){
+   await assertFails(getBytes(ref(ctx.storage(),draft)));
+   await assertSucceeds(getBytes(ref(ctx.storage(),published)));
+  }
+ });
  test('CMS: una cuenta revocada pierde escritura en Firestore y Storage',async()=>{
   await env.withSecurityRulesDisabled(ctx=>setDoc(doc(ctx.firestore(),access,owner),{enabled:false}));
   await assertFails(setDoc(doc(own().firestore(),'content/home'),{fixture:true}));

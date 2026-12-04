@@ -1,19 +1,51 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc, collection, getDocs, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject, getMetadata, updateMetadata } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject, getBlob, updateMetadata } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
 export const auth = getAuth(app);
+auth.languageCode = 'es';
 export const storage = getStorage(app);
 export { signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut };
 
 import { sanitizeRichHtml, sanitizePageContent, sanitizeEntityContent } from "./web-rich-text.js";
 export { sanitizeRichHtml };
 import { publicationStore } from './cms-publication.mjs';
+import { draftMedia } from './cms-draft-media.mjs';
 const publications = publicationStore(db, {doc,runTransaction,serverTimestamp});
+const draftFiles = draftMedia({
+  async upload(file) {
+    const token = await auth.currentUser?.getIdToken();
+    if (!token) throw new Error('Inicia sesión antes de subir archivos.');
+    const response = await fetch('/api/cms-draft-upload', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ type: file.type, size: file.size }),
+    });
+    if (!response.ok) throw new Error('No se pudo iniciar la subida privada.');
+    const { path, session } = await response.json();
+    if (new URL(session).origin !== 'https://storage.googleapis.com') throw new Error('Destino de subida inesperado.');
+    const uploaded = await fetch(session, {
+      method: 'PUT', redirect: 'error',
+      headers: { 'Content-Type': file.type, 'Content-Range': `bytes 0-${file.size - 1}/${file.size}` },
+      body: file,
+    });
+    if (!uploaded.ok) throw new Error('No se pudo guardar el archivo privado.');
+    return path;
+  },
+  async preview(path) {
+    return URL.createObjectURL(await getBlob(ref(storage, path), 15 * 1024 * 1024));
+  },
+  async promote(path, id) {
+    const file = await getBlob(ref(storage, path), 15 * 1024 * 1024);
+    const target = ref(storage, `content-files/cms-published/${id}`);
+    await uploadBytes(target, file, { contentType: file.type, cacheControl: 'public,max-age=31536000,immutable' });
+    return getDownloadURL(target);
+  },
+});
 const pageCacheKey = pageId => `lda:${auth.currentUser ? `private:${auth.currentUser.uid}` : 'public'}:page:${pageId}`;
 
 const IMAGE_MAX_EDGE = 1800;
@@ -198,11 +230,8 @@ async function createVideoPosterFile(file, options = {}) {
   }
 }
 
-async function uploadPrepared(pathPrefix, file, metadata = {}) {
-  const path = `${pathPrefix}/${Date.now()}_${file.name}`;
-  const r = ref(storage, path);
-  await uploadBytes(r, file, { contentType: file.type || undefined, ...metadata });
-  return await getDownloadURL(r);
+async function uploadPrepared(_pathPrefix, file) {
+  return draftFiles.upload(file);
 }
 
 async function imageFileInfo(file) {
@@ -331,11 +360,11 @@ export async function getPageContent(pageId) {
       sessionStorage.setItem(pageCacheKey(pageId), JSON.stringify(data));
     }
   } catch (_) {}
-  return data;
+  return auth.currentUser ? draftFiles.preview(data) : data;
 }
 
 export async function savePageContent(pageId, data) {
-  const safeData = sanitizePageContent(pageId, data);
+  const safeData = sanitizePageContent(pageId, await draftFiles.prepare(data));
   const complete = await publications.page(pageId, safeData);
   try {
     if (typeof sessionStorage !== 'undefined') {
