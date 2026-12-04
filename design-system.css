@@ -566,3 +566,49 @@ html.sc-dc-streaming .sc-interp.sc-missing {
     color:#FFFFFF !important;
   }
 }
+
+/* Public website editorial typography; the Hub and CMS keep their own scale. */
+body.lda-public-editorial {
+  --lda-editorial-title: clamp(34px, 5vw, 65px);
+  --lda-editorial-compact-title: clamp(34px, 4.5vw, 56px);
+  --lda-editorial-script-tracking: .01em;
+}
+html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root h1,
+html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root .lda-closing-cta-title,
+html body.lda-public-editorial #dc-root h2:has(> .lda-script-section):not(.lda-closing-cta-title),
+html body.lda-public-editorial #dc-root .lda-editorial-heading {
+  font-size: var(--lda-editorial-title) !important;
+  font-weight: 200 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.025em;
+  --lda-camelia-inline-scale: 1.65em;
+  --lda-camelia-inline-shift: .07em;
+  text-wrap: balance;
+  white-space: normal !important;
+}
+html body.lda-public-editorial.lda-public-editorial-compact #dc-root h1 {
+  font-size: var(--lda-editorial-compact-title) !important;
+}
+html body.lda-public-editorial #dc-root :is(.lda-camelia-hero,.lda-camelia-accent,.lda-camelia-long,.lda-script-hero,.lda-script-section,.lda-editorial-script) {
+  letter-spacing: var(--lda-editorial-script-tracking) !important;
+  font-kerning: normal;
+}
+html body.lda-public-editorial #dc-root #lda-completo-titulo .lda-camelia-long {
+  letter-spacing: var(--lda-editorial-script-tracking) !important;
+}
+@media (min-width: 860px) {
+  html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root .lda-closing-cta-region {
+    height: auto !important;
+    padding: clamp(80px,9vw,130px) 48px !important;
+  }
+  html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root .lda-closing-cta-panel {
+    height: auto !important;
+    max-width: 1144px !important;
+  }
+}
+@media (max-width: 859px) {
+  body.lda-public-editorial {
+    --lda-editorial-title: clamp(30px,8.5vw,40px);
+    --lda-editorial-compact-title: var(--lda-editorial-title);
+  }
+}
