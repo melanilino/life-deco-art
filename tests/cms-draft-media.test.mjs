@@ -19,8 +19,9 @@ test('draft previews survive saving, are absent from public content, and promote
       downloads++;
       return 'blob:http://localhost/preview';
     },
-    promote: async source => {
+    promote: async (source, _, original) => {
       assert.equal(source, path);
+      assert.equal(await original.text(), 'fixture');
       promotions++;
       return published;
     },

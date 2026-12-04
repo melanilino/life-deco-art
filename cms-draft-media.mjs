@@ -27,6 +27,7 @@ async function replaceMatches(value, pattern, replacement) {
 export function draftMedia({ upload, preview, promote }) {
   const previewForMarker = new Map();
   const markerForPreview = new Map();
+  const uploadedFiles = new Map();
   const promoted = new Map();
 
   function rememberPreview(marker, load) {
@@ -48,6 +49,7 @@ export function draftMedia({ upload, preview, promote }) {
       const path = await upload(file);
       const marker = path.replace(/^cms-drafts\//, markerPrefix);
       if (marker.match(markerPattern)?.[0] !== marker) throw new Error('Invalid draft media path');
+      uploadedFiles.set(marker, file);
       return rememberPreview(marker, () => URL.createObjectURL(file));
     },
     preview(value) {
@@ -63,7 +65,11 @@ export function draftMedia({ upload, preview, promote }) {
         if (!visible) return canonical;
         return replaceMatches(canonical, markerPattern, ([marker, uid, id]) => {
           if (!promoted.has(marker)) {
-            promoted.set(marker, Promise.resolve().then(() => promote(`cms-drafts/${uid}/${id}`, id))
+            promoted.set(marker, Promise.resolve().then(async () => {
+              const url = await promote(`cms-drafts/${uid}/${id}`, id, uploadedFiles.get(marker));
+              uploadedFiles.delete(marker);
+              return url;
+            })
               .catch(error => { promoted.delete(marker); throw error; }));
           }
           return promoted.get(marker);

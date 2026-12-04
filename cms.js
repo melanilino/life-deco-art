@@ -40,8 +40,8 @@ const draftFiles = draftMedia({
   async preview(path) {
     return URL.createObjectURL(await getBlob(ref(storage, path), 15 * 1024 * 1024));
   },
-  async promote(path, id) {
-    const file = await getBlob(ref(storage, path), 15 * 1024 * 1024);
+  async promote(path, id, uploadedFile) {
+    const file = uploadedFile ?? await getBlob(ref(storage, path), 15 * 1024 * 1024);
     const target = ref(storage, `content-files/cms-published/${id}`);
     await uploadBytes(target, file, { contentType: file.type, cacheControl: 'public,max-age=31536000,immutable' });
     return getDownloadURL(target);
