@@ -572,6 +572,19 @@ body.lda-public-editorial {
   --lda-editorial-title: clamp(34px, 5vw, 65px);
   --lda-editorial-compact-title: clamp(34px, 4.5vw, 56px);
   --lda-editorial-script-tracking: .01em;
+  --lda-public-logo-size: 35px;
+}
+/* Both static and template-rendered navbars use Inicio's exact logo metrics. */
+html body.lda-public-editorial #lda-static-nav .lda-brand,
+html body.lda-public-editorial .lda-script-logo {
+  font-family: 'Camelia Beauty', cursive !important;
+  font-size: var(--lda-public-logo-size) !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: .13px !important;
+  top: 0 !important;
+  left: 0 !important;
+  white-space: nowrap;
 }
 html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root h1,
 html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root .lda-closing-cta-title,
@@ -610,5 +623,6 @@ html body.lda-public-editorial #dc-root #lda-completo-titulo .lda-camelia-long {
   body.lda-public-editorial {
     --lda-editorial-title: clamp(30px,8.5vw,40px);
     --lda-editorial-compact-title: var(--lda-editorial-title);
+    --lda-public-logo-size: 30px;
   }
 }
