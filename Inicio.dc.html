@@ -16,7 +16,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-normal-400-5.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-normal-500-5.woff2" crossorigin>
 <!-- /LDA local font preloads -->
-<link rel="stylesheet" href="/design-system.css?v=20261204-editorial65c">
+<link rel="stylesheet" href="/design-system.css?v=20261204-editorial56d">
 <style id="lda-home-camelia-font">
 @font-face{font-family:'Camelia Beauty';src:url('/fonts/camelia-beauty-latin.otf') format('opentype');font-style:normal;font-weight:400;font-display:block}
 footer b[style*="Camelia Beauty"]{font-family:'Camelia Beauty',cursive!important;font-size:40px!important;line-height:.9!important;position:relative!important;left:4px!important;top:-10px!important}
@@ -68,15 +68,9 @@ x-dc{display:none!important}
   html body #dc-root .lda-editorial-spotlight-description{font-size:16px!important;line-height:1.65!important}
   html body #dc-root .lda-closing-cta-region{height:auto!important;padding:clamp(80px,8vw,112px) 48px!important;max-width:1280px!important}
   html body #dc-root .lda-closing-cta-panel{height:auto!important;max-width:1160px!important}
-  html body #dc-root .lda-closing-cta-title{font-size:var(--lda-editorial-cta-title)!important;white-space:normal!important;line-height:1.25!important;margin:18px 0 24px!important;letter-spacing:-.025em;text-wrap:balance;font-weight:var(--editorial-title-weight)!important}
-  html body #dc-root .lda-closing-cta-title .lda-cta-script-word{--lda-camelia-inline-scale:1.65em;color:#000!important;margin-left:0!important}
+  html body #dc-root .lda-closing-cta-title{font-size:var(--lda-editorial-cta-title)!important;white-space:normal!important;line-height:1.25!important;margin:18px 0 10px!important;letter-spacing:-.025em;text-wrap:balance;font-weight:var(--editorial-title-weight)!important}
+  html body #dc-root .lda-closing-cta-title .lda-cta-script-word{color:#000!important}
   html body #dc-root .lda-closing-cta-text{font-size:18px!important;line-height:1.65!important;margin:0 0 36px!important}
-  html body #dc-root .lda-closing-cta-actions{gap:12px!important;flex-direction:row!important}
-  html body #dc-root .lda-closing-cta-primary,html body #dc-root .lda-closing-cta-secondary{min-height:50px!important;padding:0 30px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:4px!important;font-size:13px!important;letter-spacing:.08em!important;font-weight:500!important;text-transform:uppercase!important}
-  html body #dc-root .lda-closing-cta-primary{background:#000!important;color:#fff!important;border:1px solid #000!important}
-  html body #dc-root .lda-closing-cta-secondary{background:#fff!important;color:#000!important;border:1px solid #000!important}
-  html body #dc-root .lda-closing-cta-secondary:hover{background:#000!important;color:#fff!important}
-  html body #dc-root .lda-closing-cta-secondary .lda-underline-label::after{display:none!important}
   @media(max-width:859px){
     html body #dc-root{--editorial-title-size:clamp(30px,8.5vw,40px);--editorial-compact-title-size:var(--editorial-title-size)}
     html body #dc-root [data-home-hero] h1,#dc-boot-fallback .dc-fb-title{font-size:clamp(32px,9vw,46px)!important;line-height:1.18!important}
@@ -87,8 +81,6 @@ x-dc{display:none!important}
     html body #dc-root #lda-completo-titulo .lda-camelia-long{--lda-camelia-inline-scale:1.55em}
     html body #dc-root .lda-closing-cta-region{padding:70px 24px!important}
     html body #dc-root .lda-closing-cta-text{font-size:16px!important}
-    html body #dc-root .lda-closing-cta-actions{flex-direction:column!important;gap:12px!important}
-    html body #dc-root .lda-closing-cta-actions>a{width:min(100%,260px)!important}
   }
   @media(min-width:860px) and (max-height:680px){html body #dc-root [data-home-hero] h1{font-size:clamp(46px,6vw,84px)!important}.lda-process-heading{top:12%!important}}
 </style>
@@ -580,7 +572,7 @@ body.lda-home-nav-overlay:not(.lda-home-at-top) #lda-static-nav{background-color
       <p class="lda-closing-cta-text" style="font-size:{{ closingTextSize }};color:var(--lda-text-secondary,#756348);font-weight:300;margin:0 0 {{ closingTextActionGap }};line-height:1.7;">Hagamos una pieza 100% a medida, creada desde cero para ti.</p>
       <div class="lda-closing-cta-actions" style="display:flex;gap:{{ closingBtnGap }};justify-content:center;flex-wrap:wrap;flex-direction:{{ closingBtnDir }};align-items:center;">
         <a class="lda-closing-cta-primary" href="/encargo-personalizado" style="text-decoration:none;background:#000000;color:#FFFFFF;padding:{{ closingBtnPad }};border-radius:4px;font-size:{{ closingBtnSize }};font-weight:500;letter-spacing:0.02em;display:flex;align-items:center;gap:10px;transition:transform .25s ease,background .25s ease;" style-hover="transform:translateY(-3px);background:#2a2a2a;">Crear encargo</a>
-        <a class="lda-closing-cta-secondary" href="/contacto" style="text-decoration:none;color:#000000;font-size:{{ closingBtnSize }};font-weight:500;letter-spacing:0.02em;padding:6px 0;">Escribir por correo</a>
+        <a class="lda-closing-cta-secondary" href="/contacto" style="text-decoration:none;color:#000000;font-size:{{ closingBtnSize }};font-weight:500;letter-spacing:0.02em;padding:6px 0;min-height:44px;display:inline-flex;align-items:center;"><span class="lda-underline-label">Correo</span></a>
       </div>
     </div>
   </div>
