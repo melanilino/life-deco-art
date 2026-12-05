@@ -569,11 +569,11 @@ html.sc-dc-streaming .sc-interp.sc-missing {
 
 /* Public website editorial typography; the Hub and CMS keep their own scale. */
 body.lda-public-editorial {
-  --lda-editorial-title: clamp(34px, 5vw, 65px);
+  --lda-editorial-title: clamp(34px, 5vw, 56px);
   --lda-editorial-compact-title: clamp(34px, 4.5vw, 56px);
-  --lda-editorial-script-tracking: clamp(.45px, .00979em, 1.05px);
+  --lda-editorial-script-tracking: clamp(.5px, .01407em, 1.3px);
   --lda-editorial-faq-title: clamp(32px, 3.2vw, 42px);
-  --lda-editorial-cta-title: clamp(32px, 3.6vw, 48px);
+  --lda-editorial-cta-title: clamp(32px, 4.5vw, 56px);
   --lda-public-logo-size: 35px;
 }
 /* Both static and template-rendered navbars use Inicio's exact logo metrics. */

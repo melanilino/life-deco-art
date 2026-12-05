@@ -16,7 +16,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-normal-400-5.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-normal-500-5.woff2" crossorigin>
 <!-- /LDA local font preloads -->
-<link rel="stylesheet" href="/design-system.css?v=20261204-editorial65b">
+<link rel="stylesheet" href="/design-system.css?v=20261204-editorial65c">
 <style id="lda-home-camelia-font">
 @font-face{font-family:'Camelia Beauty';src:url('/fonts/camelia-beauty-latin.otf') format('opentype');font-style:normal;font-weight:400;font-display:block}
 footer b[style*="Camelia Beauty"]{font-family:'Camelia Beauty',cursive!important;font-size:40px!important;line-height:.9!important;position:relative!important;left:4px!important;top:-10px!important}
@@ -47,7 +47,7 @@ x-dc{display:none!important}
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <title>Life Deco Art | Inicio</title>
 <style id="lda-editorial-home">
-  html body #dc-root {--editorial-title-size:clamp(34px,5vw,65px);--editorial-compact-title-size:clamp(34px,4.5vw,56px);--editorial-title-weight:200;--lda-camelia-inline-scale:1.65em;--lda-camelia-inline-leading:.68;--lda-camelia-inline-shift:.07em}
+  html body #dc-root {--editorial-title-size:clamp(34px,5vw,56px);--editorial-compact-title-size:clamp(34px,4.5vw,56px);--editorial-title-weight:200;--lda-camelia-inline-scale:1.65em;--lda-camelia-inline-leading:.68;--lda-camelia-inline-shift:.07em}
   html body #dc-root [data-home-hero] h1,#dc-boot-fallback .dc-fb-title{font-size:clamp(46px,7vw,104px)!important;max-width:min(100%,1360px)!important;line-height:1.12!important;letter-spacing:-.025em;text-wrap:balance;font-weight:200!important}
   html body #dc-root [data-home-hero] .lda-camelia-hero,#dc-boot-fallback .dc-fb-script{--lda-camelia-inline-scale:1.58em;--lda-camelia-inline-shift:.07em}
   html body #dc-root [data-home-hero] p{max-width:760px!important;font-size:20px!important}
@@ -60,7 +60,7 @@ x-dc{display:none!important}
   html body #dc-root #lda-completo-titulo .lda-camelia-long{--lda-camelia-inline-scale:1.65em}
   html body #dc-root .lda-editorial-quote{font-size:clamp(26px,3.4vw,46px)!important;max-width:980px!important;white-space:normal!important;text-wrap:balance;line-height:1.3!important;letter-spacing:-.02em;font-weight:200!important}
   html body #dc-root .lda-editorial-quote-author{font-size:12px!important;letter-spacing:.16em;text-transform:uppercase}
-  html body #dc-root .lda-home-testimonial{padding-top:clamp(124px,10vw,150px)!important;padding-bottom:62px!important}
+  html body #dc-root .lda-home-testimonial{padding-top:clamp(136px,11vw,162px)!important;padding-bottom:74px!important}
   html body #dc-root .lda-editorial-store-link{font-size:12px!important;letter-spacing:.2em!important;text-transform:uppercase;color:#000!important;font-weight:500!important;border-bottom:1px solid currentColor!important;padding-bottom:4px!important}
   html body #dc-root .lda-editorial-store-link .lda-underline-label::after{display:none!important}
   html body #dc-root .lda-editorial-learning-question{font-size:var(--editorial-title-size)!important;font-weight:var(--editorial-title-weight)!important;line-height:1.18!important;max-width:1150px!important;letter-spacing:-.025em;text-wrap:balance}
@@ -82,7 +82,7 @@ x-dc{display:none!important}
     html body #dc-root [data-home-hero] h1,#dc-boot-fallback .dc-fb-title{font-size:clamp(32px,9vw,46px)!important;line-height:1.18!important}
     html body #dc-root [data-home-hero] p{font-size:16px!important}
     html body #dc-root .lda-intro-title+p,html body #dc-root .lda-intro-title+p span{font-size:16px!important}
-    html body #dc-root .lda-home-testimonial{padding-top:88px!important;padding-bottom:40px!important}
+    html body #dc-root .lda-home-testimonial{padding-top:96px!important;padding-bottom:48px!important}
     html body #dc-root .lda-process-heading h2{font-size:clamp(26px,7.5vw,34px)!important}
     html body #dc-root #lda-completo-titulo .lda-camelia-long{--lda-camelia-inline-scale:1.55em}
     html body #dc-root .lda-closing-cta-region{padding:70px 24px!important}
@@ -576,7 +576,7 @@ body.lda-home-nav-overlay:not(.lda-home-at-top) #lda-static-nav{background-color
   <div class="lda-closing-cta-region" data-reveal="" style="max-width:1240px;margin:0 auto;height:{{ ctaRegionHeight }};padding:{{ ctaTopPad }} {{ sidePad }} {{ ctaBottomPad }};box-sizing:border-box;display:flex;align-items:flex-start;opacity:0;transform:translateY(13px);transition:opacity 1.1s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1);">
     <div class="lda-closing-cta-panel" style="max-width:760px;margin:0 auto;width:100%;height:{{ ctaBoxHeight }};box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;text-align:center;">
       <div class="lda-section-eyebrow" style="margin:0;">Encargo a medida</div>
-      <h2 class="lda-closing-cta-title" style="font-size: {{ h2Size }}; line-height: 1.3; color: #000000; font-weight: 300; margin: 0 0 {{ closingTitleGap }}; white-space: {{ closingH2Wrap }};">¿No diste con lo que <span class="lda-camelia-accent lda-cta-script-word" style="font-weight: 400; font-family: 'Camelia Beauty', cursive;">querías</span>?</h2>
+      <h2 class="lda-closing-cta-title" style="font-size: {{ h2Size }}; line-height: 1.3; color: #000000; font-weight: 300; margin: 0 0 {{ closingTitleGap }}; white-space: {{ closingH2Wrap }};">¿Tienes otra idea en <span class="lda-camelia-accent lda-cta-script-word" style="font-weight: 400; font-family: 'Camelia Beauty', cursive;">mente</span>?</h2>
       <p class="lda-closing-cta-text" style="font-size:{{ closingTextSize }};color:var(--lda-text-secondary,#756348);font-weight:300;margin:0 0 {{ closingTextActionGap }};line-height:1.7;">Hagamos una pieza 100% a medida, creada desde cero para ti.</p>
       <div class="lda-closing-cta-actions" style="display:flex;gap:{{ closingBtnGap }};justify-content:center;flex-wrap:wrap;flex-direction:{{ closingBtnDir }};align-items:center;">
         <a class="lda-closing-cta-primary" href="/encargo-personalizado" style="text-decoration:none;background:#000000;color:#FFFFFF;padding:{{ closingBtnPad }};border-radius:4px;font-size:{{ closingBtnSize }};font-weight:500;letter-spacing:0.02em;display:flex;align-items:center;gap:10px;transition:transform .25s ease,background .25s ease;" style-hover="transform:translateY(-3px);background:#2a2a2a;">Crear encargo</a>
@@ -1003,7 +1003,7 @@ class Component extends DCLogic {
     ['logo','Logo · Life Deco Art','Life Deco Art'],['idea','Hero · idea','idea'],
     ['detalles','Conóceme · detalles','detalles'],['ayudarte','Servicios · ayudarte','ayudarte'],
     ['garantias','Cómo trabajamos · garantías reales','garantías reales'],['recientes','Del estudio · recientes','recientes'],
-    ['aprendes','Aprende · aprendes','aprendes'],['querias','CTA final · querías','querías'],
+    ['aprendes','Aprende · aprendes','aprendes'],['querias','CTA final · mente','mente'],
     ['proposito','Footer · propósito','propósito']
   ];
   const elements = new Map();
