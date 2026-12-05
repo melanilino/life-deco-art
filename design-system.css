@@ -648,6 +648,25 @@ html body.lda-home-nav-overlay.lda-home-at-top #lda-static-nav .lda-desktop .lda
   background:#fff;
   border-color:#fff !important;
 }
+@media (min-width:860px) {
+  html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-nav > div) :is(.lda-link,a:not(.lda-nav-order),.lda-nav-order) {
+    font-size:14px !important;
+    letter-spacing:.04em !important;
+    font-weight:400 !important;
+    text-transform:none !important;
+    line-height:1.25 !important;
+  }
+  html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-nav > div) a {
+    display:inline-flex !important;
+    align-items:center !important;
+    min-height:46px !important;
+    padding-block:0 !important;
+  }
+  html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-nav > div) .lda-nav-order {
+    padding:0 22px !important;
+    border-radius:2px !important;
+  }
+}
 @media (min-width:860px) and (max-width:1040px) {
   html body.lda-public-editorial :is(#lda-static-nav,#lda-nav) { padding-inline:24px !important; }
   html body.lda-public-editorial #lda-static-nav .lda-desktop,

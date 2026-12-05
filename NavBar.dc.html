@@ -8,7 +8,7 @@
       <sc-for list="{{ links }}" as="link" hint-placeholder-count="5">
         <a href="{{ link.href }}" style="text-decoration:none;font-size:14px;font-weight:400;letter-spacing:.01em;color:{{ link.color }};padding-bottom:6px;transition:color .25s ease;" class="{{ link.underlineClass }}"><span class="lda-underline-label">{{ link.label }}</span></a>
       </sc-for>
-      <a class="lda-nav-order" href="/encargo-personalizado" aria-current="{{ encargoCurrent }}">Encargo</a>
+      <a class="lda-nav-order" href="/encargo-personalizado" aria-current="{{ encargoCurrent }}">Personalizado</a>
     </div>
   </sc-if>
   <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
@@ -24,7 +24,7 @@
     <sc-for list="{{ links }}" as="link" hint-placeholder-count="5">
       <a href="{{ link.href }}" style="font-family:'Montserrat',sans-serif;text-decoration:none;padding:18px 4px;border-bottom:1px solid #F0EAE0;font-size:20px;font-weight:300;color:{{ link.color }};-webkit-tap-highlight-color:transparent;transition:opacity .12s ease;" style-active="opacity:.55;">{{ link.label }}</a>
     </sc-for>
-    <a class="lda-nav-order" href="/encargo-personalizado" aria-current="{{ encargoCurrent }}">Encargo</a>
+    <a class="lda-nav-order" href="/encargo-personalizado" aria-current="{{ encargoCurrent }}">Personalizado</a>
   </div>
 </sc-if>
 </x-dc>
