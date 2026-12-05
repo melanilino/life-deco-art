@@ -575,6 +575,7 @@ body.lda-public-editorial {
   --lda-editorial-script-word-gap: .065em;
   --lda-editorial-faq-title: clamp(32px, 3.2vw, 42px);
   --lda-editorial-cta-title: clamp(32px, 4.5vw, 56px);
+  --lda-cta-group-gap: 34px;
   --lda-public-logo-size: 35px;
 }
 /* Both static and template-rendered navbars use Inicio's exact logo metrics. */
@@ -614,7 +615,7 @@ html body.lda-public-editorial #dc-root .lda-faq-eyebrow + h2 {
   --lda-camelia-inline-scale: 1.65em;
   --lda-camelia-inline-shift: .07em;
 }
-html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root .lda-closing-cta-title {
+html body.lda-public-editorial #dc-root .lda-closing-cta-title {
   font-size: var(--lda-editorial-cta-title) !important;
   line-height: 1.25 !important;
   margin: 0 0 10px !important;
@@ -636,6 +637,21 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-title .lda-cta-script-w
   --lda-camelia-inline-scale: 1.78em;
 }
 html body.lda-public-editorial #dc-root .lda-closing-cta-text {
+  margin:0 0 var(--lda-cta-group-gap) !important;
+}
+html body.lda-public-editorial #dc-root .lda-closing-cta-eyebrow {
+  font-size:12px !important;
+  line-height:1.2 !important;
+  font-weight:500 !important;
+  letter-spacing:.2em !important;
+  text-transform:uppercase !important;
+  color:#8B795E !important;
+  margin:0 0 var(--lda-cta-group-gap) !important;
+}
+html body.lda-public-editorial #dc-root :is(.lda-closing-cta-panel--store,.lda-closing-cta-panel--learn) .lda-closing-cta-eyebrow {
+  color:#fff !important;
+}
+html body.lda-public-editorial #dc-root .lda-closing-cta-actions {
   margin-top:0 !important;
 }
 /* Same primary and secondary action treatment as Sobre Mi on every page. */
@@ -657,18 +673,19 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-secondary {
   text-transform:none !important;
 }
 @media (min-width: 860px) {
-  html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root .lda-closing-cta-region {
+  html body.lda-public-editorial #dc-root .lda-closing-cta-region {
     height: auto !important;
-    min-height:508px !important;
-    padding:72px 48px 80px !important;
+    min-height:540px !important;
+    padding:80px 48px !important;
+    align-items:center !important;
   }
-  html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root .lda-closing-cta-panel {
+  html body.lda-public-editorial #dc-root .lda-closing-cta-panel {
     height: auto !important;
-    min-height:356px !important;
+    min-height:380px !important;
     max-width: 900px !important;
     padding:32px 24px !important;
   }
-  html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root :is(.lda-closing-cta-panel--store,.lda-closing-cta-panel--learn) {
+  html body.lda-public-editorial #dc-root :is(.lda-closing-cta-panel--store,.lda-closing-cta-panel--learn) {
     max-width:1144px !important;
     padding:44px 32px !important;
   }
@@ -679,11 +696,22 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-secondary {
     --lda-editorial-compact-title: var(--lda-editorial-title);
     --lda-editorial-faq-title: clamp(26px, 7vw, 32px);
     --lda-editorial-cta-title: clamp(28px, 7.5vw, 34px);
+    --lda-cta-group-gap: 24px;
     --lda-public-logo-size: 30px;
   }
   html body.lda-public-editorial #dc-root .lda-closing-cta-region,
   html body.lda-public-editorial #dc-root .lda-closing-cta-panel {
     height:auto !important;
+  }
+  html body.lda-public-editorial #dc-root .lda-closing-cta-region {
+    padding:72px 24px !important;
+  }
+  html body.lda-public-editorial #dc-root :is(.lda-closing-cta-panel--store,.lda-closing-cta-panel--learn) {
+    padding:36px 24px !important;
+  }
+  html body.lda-public-editorial #dc-root .lda-closing-cta-eyebrow {
+    font-size:10px !important;
+    letter-spacing:.18em !important;
   }
   html body.lda-public-editorial #dc-root :is(.lda-closing-cta-primary,.lda-closing-cta-secondary) {
     font-size:13.5px !important;
