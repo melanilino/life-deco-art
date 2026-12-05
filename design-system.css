@@ -567,6 +567,40 @@ html.sc-dc-streaming .sc-interp.sc-missing {
   }
 }
 
+/* Catalog pagination: preserve the visible banner gap when the list is exhausted.
+   The control's internal whitespace is included in the optical spacing. */
+html body.lda-public-editorial #dc-root .lda-catalog-list {
+  --lda-catalog-end-gap:76px;
+  --lda-catalog-control-inset:16px;
+  --lda-catalog-list-gap:0px;
+  padding-bottom:var(--lda-catalog-end-gap) !important;
+}
+html body.lda-public-editorial #dc-root .lda-catalog-list.lda-catalog-learn {
+  --lda-catalog-list-gap:28px;
+}
+html body.lda-public-editorial #dc-root .lda-catalog-list:has(.lda-load-more) {
+  padding-bottom:calc(var(--lda-catalog-end-gap) - var(--lda-catalog-control-inset)) !important;
+}
+html body.lda-public-editorial #dc-root .lda-catalog-list .lda-load-more-wrap:has(.lda-load-more) {
+  height:44px !important;
+  min-height:44px !important;
+  margin:calc(var(--lda-catalog-end-gap) - var(--lda-catalog-control-inset) - var(--lda-catalog-list-gap)) 0 0 !important;
+  padding:0 !important;
+  transform:none !important;
+}
+html body.lda-public-editorial #dc-root .lda-catalog-list .lda-load-more-wrap:not(:has(.lda-load-more)) {
+  display:none !important;
+}
+html body.lda-public-editorial #dc-root .lda-catalog-list .lda-load-more {
+  height:44px !important;
+  min-height:44px !important;
+}
+@media (max-width:859px) {
+  html body.lda-public-editorial #dc-root .lda-catalog-list {
+    --lda-catalog-end-gap:60px;
+  }
+}
+
 /* Public website editorial typography; the Hub and CMS keep their own scale. */
 body.lda-public-editorial {
   --lda-editorial-title: clamp(34px, 5vw, 56px);

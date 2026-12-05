@@ -21,7 +21,7 @@ try{
 <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-normal-400-5.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-normal-500-5.woff2" crossorigin>
 <!-- /LDA local font preloads -->
-<link rel="stylesheet" href="/design-system.css?v=20261204-editorial56f">
+<link rel="stylesheet" href="/design-system.css?v=20261205-catalog-gap">
 <style id="dc-critical-boot">
 x-dc{display:none!important}
 #dc-boot-fallback{position:fixed;inset:0;z-index:2147482999;background:#fff;font-family:Montserrat,Arial,sans-serif;color:#000}
@@ -193,7 +193,7 @@ body{margin:0;background:#fff}
     <div role="status" aria-live="polite" style="max-width:1240px;margin:0 auto;padding:80px 48px;text-align:center;color:var(--lda-text-secondary,#756348);font-size:14px;font-weight:300;">Cargando…</div>
   </sc-if>
   <sc-if value="{{ isLoaded }}" hint-placeholder-val="{{ true }}">
-  <div style="max-width:1240px;margin:0 auto;padding:{{ shopPad }};display:grid;grid-template-columns:{{ shopCols }};gap:{{ shopGap }};min-width:0;">
+  <div class="lda-catalog-list lda-catalog-store" style="max-width:1240px;margin:0 auto;padding:{{ shopPad }};display:grid;grid-template-columns:{{ shopCols }};gap:{{ shopGap }};min-width:0;">
 
     <div>
       <h2 class="lda-section-eyebrow" style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8B795E;font-weight:600;height:20px;display:flex;align-items:center;margin-bottom:24px;">Categorías</h2>
@@ -220,7 +220,7 @@ body{margin:0;background:#fff}
       </div>
     </div>
 
-    <div style="padding-bottom:{{ shopEndPad }};">
+    <div class="lda-catalog-products">
       <div style="display:flex;justify-content:flex-end;align-items:center;height:20px;margin-bottom:24px;">
         <div style="position:relative;display:inline-flex;font-size:13px;">
           <button type="button" class="lda-ui-button" onClick="{{ toggleSort }}" aria-expanded="{{ sortOpen }}" aria-controls="lda-sort-options" style="min-height:44px;display:inline-flex;align-items:center;gap:6px;">
@@ -571,7 +571,6 @@ class Component extends DCLogic {
       heroPad: m ? '40px 24px 24px' : '72px 48px 24px',
       h1Size: m ? '26px' : '44px',
       shopPad: m ? '24px 24px 0' : '72px 48px 36px',
-      shopEndPad: m && !showLoadMore ? '60px' : '0',
       shopCols: m ? '1fr' : '200px 1fr',
       shopGap: m ? '32px' : '72px',
       productCols: m ? 'repeat(2,1fr)' : 'repeat(3,minmax(0,1fr))',

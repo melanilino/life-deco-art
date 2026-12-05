@@ -21,7 +21,7 @@ try{
 <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-normal-400-5.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-normal-500-5.woff2" crossorigin>
 <!-- /LDA local font preloads -->
-<link rel="stylesheet" href="/design-system.css?v=20261204-editorial56f">
+<link rel="stylesheet" href="/design-system.css?v=20261205-catalog-gap">
 <style id="dc-critical-boot">
 x-dc{display:none!important}
 #dc-boot-fallback{position:fixed;inset:0;z-index:2147482999;background:#fff;font-family:Montserrat,Arial,sans-serif;color:#000}
@@ -190,7 +190,7 @@ body{margin:0;background:#fff}
     </sc-if>
   </div>
 
-  <div class="lda-card-grid" style="max-width: 1240px; margin: 0 auto; padding: {{ mainPad }}; display: flex; flex-direction: column; gap: 28px; background-color: #FFFFFF">
+  <div class="lda-card-grid {{ catalogSpacingClass }}" style="max-width: 1240px; margin: 0 auto; padding: {{ mainPad }}; display: flex; flex-direction: column; gap: 28px; background-color: #FFFFFF">
 
     <sc-for list="{{ courses }}" as="c" hint-placeholder-count="3">
       <div class="lda-motion-card" data-reveal="" style="display:grid;grid-template-columns:{{ courseCols }};gap:0;background:#FFFFFF;border:1px solid #F0EBE0;border-radius:8px;overflow:hidden;min-width:0;opacity:0;transform:translateY(12px);">
@@ -810,6 +810,7 @@ class Component extends DCLogic {
       recBarGap: m ? '10px' : '16px',
       recSortMinW: m ? '116px' : '180px',
       mainPad: m ? '24px 24px 0' : '96px 48px 36px',
+      catalogSpacingClass: isComunidad ? '' : 'lda-catalog-list lda-catalog-learn',
       bannerBottomGap: '0px',
       loadMoreHeight: m && !showLoadMore ? '60px' : '88px',
       loadMoreTerminalClass: m && !showLoadMore ? 'lda-aprende-load-more-terminal' : '',
