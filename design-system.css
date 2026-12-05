@@ -576,6 +576,8 @@ body.lda-public-editorial {
   --lda-editorial-faq-title: clamp(32px, 3.2vw, 42px);
   --lda-editorial-cta-title: clamp(32px, 4.5vw, 56px);
   --lda-cta-group-gap: 34px;
+  /* Compensate the different visible ink heights of the title and description. */
+  --lda-cta-action-gap: 54px;
   --lda-public-logo-size: 35px;
 }
 /* Both static and template-rendered navbars use Inicio's exact logo metrics. */
@@ -637,7 +639,7 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-title .lda-cta-script-w
   --lda-camelia-inline-scale: 1.78em;
 }
 html body.lda-public-editorial #dc-root .lda-closing-cta-text {
-  margin:0 0 var(--lda-cta-group-gap) !important;
+  margin:0 0 var(--lda-cta-action-gap) !important;
 }
 html body.lda-public-editorial #dc-root .lda-closing-cta-eyebrow {
   font-size:12px !important;
@@ -697,6 +699,7 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-secondary {
     --lda-editorial-faq-title: clamp(26px, 7vw, 32px);
     --lda-editorial-cta-title: clamp(28px, 7.5vw, 34px);
     --lda-cta-group-gap: 24px;
+    --lda-cta-action-gap: 34px;
     --lda-public-logo-size: 30px;
   }
   html body.lda-public-editorial #dc-root .lda-closing-cta-region,
