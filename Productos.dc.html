@@ -46,7 +46,7 @@ try{
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap" rel="stylesheet">
-<script src="/image-slot.js?v=20261206cmsmedia2"></script>
+<script src="/image-slot.js?v=20261206cmsmedia3"></script>
 <style>
   html, body { margin: 0; max-width: 100%; overflow-x: clip; }
   body { background: #FFFFFF; }
@@ -82,13 +82,13 @@ try{
 
     <div>
       <div style="aspect-ratio:{{ mainAspect }};max-height:{{ mainMaxHeight }};border-radius:10px;background:#F3EEE4;overflow:hidden;margin-bottom:{{ mainImageGap }};">
-        <image-slot id="pd-main" shape="rect" fit="cover" priority="high" srcset="{{ mainSrcset }}" sizes="(max-width:859px) 100vw, 50vw" alt="{{ mainAlt }}" view-scale="{{ mainImageView.scale }}" view-x="{{ mainImageView.x }}" view-y="{{ mainImageView.y }}" style="width:100%;height:100%;" src="{{ mainImage }}" placeholder="foto principal del producto"></image-slot>
+        <image-slot cms-managed="true" id="pd-main" shape="rect" fit="cover" priority="high" srcset="{{ mainSrcset }}" sizes="(max-width:859px) 100vw, 50vw" alt="{{ mainAlt }}" view-scale="{{ mainImageView.scale }}" view-x="{{ mainImageView.x }}" view-y="{{ mainImageView.y }}" style="width:100%;height:100%;" src="{{ mainImage }}" placeholder="foto principal del producto"></image-slot>
       </div>
       <sc-if value="{{ hasThumbs }}" hint-placeholder-val="{{ false }}">
         <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:{{ thumbGap }};">
           <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="4">
             <div onClick="{{ t.onClick }}" style="aspect-ratio:1;border-radius:8px;background:#F3EEE4;overflow:hidden;cursor:pointer;box-shadow:{{ t.ring }};">
-              <image-slot id="{{ t.id }}" shape="rect" fit="cover" srcset="{{ t.srcset }}" sizes="88px" alt="{{ t.alt }}" view-scale="{{ t.view.scale }}" view-x="{{ t.view.x }}" view-y="{{ t.view.y }}" style="width:100%;height:100%;" src="{{ t.src }}" placeholder="{{ t.placeholder }}"></image-slot>
+              <image-slot cms-managed="true" id="{{ t.id }}" shape="rect" fit="cover" srcset="{{ t.srcset }}" sizes="88px" alt="{{ t.alt }}" view-scale="{{ t.view.scale }}" view-x="{{ t.view.x }}" view-y="{{ t.view.y }}" style="width:100%;height:100%;" src="{{ t.src }}" placeholder="{{ t.placeholder }}"></image-slot>
             </div>
           </sc-for>
         </div>
@@ -180,7 +180,7 @@ try{
       <sc-for list="{{ related }}" as="p" hint-placeholder-count="4">
         <div class="lda-motion-card" style="min-width:0;">
           <a href="{{ p.detailHref }}" style="display:block;aspect-ratio:4/5;border-radius:6px;background:#F3EEE4;margin-bottom:14px;overflow:hidden;text-decoration:none;">
-            <image-slot id="pd-related-{{ p.id }}" shape="rect" fit="cover" srcset="{{ p.imageSrcset }}" sizes="(max-width:859px) 50vw, 300px" alt="{{ p.imageAlt }}" view-scale="{{ p.imageView.scale }}" view-x="{{ p.imageView.x }}" view-y="{{ p.imageView.y }}" style="width:100%;height:100%;" src="{{ p.imageUrl }}" placeholder="foto del producto"></image-slot>
+            <image-slot cms-managed="true" id="pd-related-{{ p.id }}" shape="rect" fit="cover" srcset="{{ p.imageSrcset }}" sizes="(max-width:859px) 50vw, 300px" alt="{{ p.imageAlt }}" view-scale="{{ p.imageView.scale }}" view-x="{{ p.imageView.x }}" view-y="{{ p.imageView.y }}" style="width:100%;height:100%;" src="{{ p.imageUrl }}" placeholder="foto del producto"></image-slot>
           </a>
           <a href="{{ p.detailHref }}" style="display:block;font-size:14px;font-weight:400;color:#000000;text-decoration:none;">{{ p.name }}</a>
           <div style="font-size:13px;font-weight:500;color:#F65091;margin-top:4px;">{{ p.price }}</div>
