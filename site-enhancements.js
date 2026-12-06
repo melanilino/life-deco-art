@@ -133,6 +133,12 @@
   }
 
   function enhanceContent() {
+    // Algunos navegadores conservan una versión anterior del componente compartido.
+    if (document.body.classList.contains("lda-public-editorial")) {
+      document.querySelectorAll("#lda-nav a.lda-nav-order, #lda-mobile-navigation a.lda-nav-order, #lda-static-nav a.lda-nav-order").forEach(link => {
+        if (link.textContent.trim() === "Personalizado") link.textContent = "Crear encargo";
+      });
+    }
     const main = document.querySelector("main, [role=\"main\"], #dc-root > .sc-host > section, section")
       || document.querySelector("h1")?.parentElement;
     if (main && !main.id) {

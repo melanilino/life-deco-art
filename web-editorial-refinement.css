@@ -1,7 +1,8 @@
 /* Refinamientos editoriales de la web pública. */
+body.lda-public-editorial {--lda-rect-button-radius:2px;}
 html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-static-nav .lda-mobile-panel,#lda-nav > div,#lda-mobile-navigation) a.lda-nav-order {
   text-transform:uppercase!important;letter-spacing:.12em!important;font-weight:500!important;
-  font-size:12px!important;border-radius:2px!important;min-height:48px!important;padding:0 28px!important;
+  font-size:12px!important;border-radius:var(--lda-rect-button-radius)!important;min-height:48px!important;padding:0 28px!important;
 }
 @media (min-width:860px) and (max-width:1040px) {
   html body.lda-public-editorial :is(#lda-static-nav,#lda-nav) {gap:12px!important;padding-inline:20px!important;}
@@ -86,12 +87,18 @@ html body.lda-public-editorial #dc-root .lda-about-philosophy [data-cms-html="va
 
 /* Formularios: textos e indicaciones más legibles, controles más cómodos. */
 html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de contacto"],.lda-order-form) label {
-  font-size:15px!important;font-weight:500!important;line-height:1.4!important;color:#000!important;
+  font-size:15px!important;font-weight:400!important;line-height:1.4!important;color:#000!important;
 }
-html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de contacto"],.lda-order-form) :is(input,select,textarea) {
+html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de contacto"],.lda-order-form) :is(input,select,textarea,.lda-order-budget) {
   font-size:16px!important;font-weight:400!important;line-height:1.5!important;color:#000!important;
-  padding-block:12px!important;box-sizing:border-box!important;min-height:50px!important;border-color:#B9AA94!important;
+  padding-block:12px!important;box-sizing:border-box!important;min-height:50px!important;border-color:#E4DDCC!important;
 }
+html body.lda-public-editorial #dc-root .lda-order-form :is(input,select,.lda-order-budget) {height:50px!important;}
+html body.lda-public-editorial #dc-root .lda-order-form select {
+  appearance:none;-webkit-appearance:none;padding-inline:14px 36px!important;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1L7 7L13 1' stroke='%23000' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center!important;
+}
+html body.lda-public-editorial #dc-root .lda-order-budget svg {width:14px;height:8px;stroke:#000;stroke-width:1.5;flex-shrink:0;}
 
 html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de contacto"],.lda-order-form) :is(input,textarea)::placeholder {color:#756348!important;opacity:1;}
 html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de contacto"],.lda-order-form) :is(input,select,textarea):focus-visible {
@@ -101,4 +108,4 @@ html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de conta
 html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de contacto"],.lda-order-form) [role="alert"] {font-size:14px!important;}
 
 /* Radio común de acciones rectangulares, sin tocar imágenes, círculos o tarjetas. */
-html body.lda-public-editorial #dc-root :is(.lda-closing-cta-primary,.lda-footer-submit,.lda-footer-social a,button[type="submit"],a.lda-order-send,a[style*="text-decoration"][style*="padding:"][style*="border-radius:4px"],a[style*="text-decoration"][style*="padding:"][style*="border-radius:6px"],a[style*="text-decoration"][style*="padding:"][style*="border-radius: 6px"],button[style*="border-radius:4px"],button[style*="border-radius:6px"]) {border-radius:2px!important;}
+html body.lda-public-editorial #dc-root :is(.lda-closing-cta-primary,.lda-footer-submit,.lda-footer-social a,button[type="submit"],a.lda-order-send,a.lda-rect-action,button.lda-rect-action,a[style*="text-decoration"][style*="padding:"][style*="border-radius:4px"],a[style*="text-decoration"][style*="padding:"][style*="border-radius: 4px"],a[style*="text-decoration"][style*="padding:"][style*="border-radius:6px"],a[style*="text-decoration"][style*="padding:"][style*="border-radius: 6px"],button[style*="border-radius:4px"],button[style*="border-radius: 4px"],button[style*="border-radius:6px"],button[style*="border-radius: 6px"],a[href="#"][style*="border-radius:4px"]) {border-radius:var(--lda-rect-button-radius)!important;}
