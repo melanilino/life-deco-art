@@ -33,7 +33,7 @@ try{
 
 
 
-<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261206-form-buttons">
+<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261206-desktop-type">
 </head>
 <body class="lda-public-editorial">
 <x-dc>
@@ -58,61 +58,61 @@ a { color: #F65091; }
 <section style="font-family:'Montserrat',sans-serif;background:#FFFFFF;">
 
   <div style="max-width:760px;margin:0 auto;padding:{{ heroPad }};text-align:center;">
-    <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#F65091;font-weight:500;margin-bottom:16px;">Encargo Personalizado</div>
-    <h1 style="font-size:{{ h1Size }};line-height:1.2;color:#000000;font-weight:300;margin:0;">Cuéntame lo que <span class="lda-script-hero" style="font-family:'Camelia Beauty',cursive;font-weight:400;font-size:1.6em;">imaginas</span></h1>
-    <p style="font-size:15px;color:#8B795E;font-weight:300;max-width:480px;margin:16px auto 0;">{{ introText }}</p>
+    <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#F65091;font-weight:500;margin-bottom:16px;" data-lda-type="t07">Encargo Personalizado</div>
+    <h1 style="font-size:{{ h1Size }};line-height:1.2;color:#000000;font-weight:300;margin:0;" data-lda-type="t01">Cuéntame lo que <span class="lda-script-hero" style="font-family:'Camelia Beauty',cursive;font-weight:400;font-size:1.6em;">imaginas</span></h1>
+    <p style="font-size:15px;color:#8B795E;font-weight:300;max-width:480px;margin:16px auto 0;" data-lda-type="t05">{{ introText }}</p>
   </div>
 
   <div class="lda-order-form" style="max-width:640px;margin:0 auto;padding:{{ formPad }};">
     <div style="display:flex;flex-direction:column;gap:22px;">
 
       <div>
-        <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;">Tipo de pieza</label>
-        <select value="{{ tipo }}" onChange="{{ onTipo }}" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;background:#FFFFFF;outline:none;">
+        <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;" data-lda-type="t05">Tipo de pieza</label>
+        <select value="{{ tipo }}" onChange="{{ onTipo }}" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;background:#FFFFFF;outline:none;" data-lda-type="t05">
           <sc-for list="{{ tipos }}" as="t" hint-placeholder-count="6">
             <option value="{{ t }}">{{ t }}</option>
           </sc-for>
         </select>
         <sc-if value="{{ tipoEsOtro }}" hint-placeholder-val="{{ false }}">
-          <input class="lda-enc-input" type="text" value="{{ tipoOtro }}" onChange="{{ onTipoOtro }}" placeholder="Escribe el tipo de pieza" style="width:100%;margin-top:8px;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;">
+          <input class="lda-enc-input" type="text" value="{{ tipoOtro }}" onChange="{{ onTipoOtro }}" placeholder="Escribe el tipo de pieza" style="width:100%;margin-top:8px;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;" data-lda-type="t05">
         </sc-if>
       </div>
 
       <div style="display:grid;grid-template-columns:{{ twoCol }};gap:16px;">
         <div>
-          <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;">Ocasión o propósito</label>
-          <input class="lda-enc-input" type="text" value="{{ ocasion }}" onChange="{{ onOcasion }}" placeholder="Ej. cumpleaños, boda, regalo" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;">
+          <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;" data-lda-type="t05">Ocasión o propósito</label>
+          <input class="lda-enc-input" type="text" value="{{ ocasion }}" onChange="{{ onOcasion }}" placeholder="Ej. cumpleaños, boda, regalo" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;" data-lda-type="t05">
         </div>
         <div>
-          <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;">Fecha en que la necesitas</label>
-          <input class="lda-enc-input" type="date" value="{{ fecha }}" onChange="{{ onFecha }}" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;">
+          <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;" data-lda-type="t05">Fecha en que la necesitas</label>
+          <input class="lda-enc-input" type="date" value="{{ fecha }}" onChange="{{ onFecha }}" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;" data-lda-type="t05">
         </div>
       </div>
 
       <div style="display:grid;grid-template-columns:{{ twoCol }};gap:16px;">
         <div>
-          <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;">Cantidad</label>
-          <input class="lda-enc-input" type="number" min="1" value="{{ cantidad }}" onChange="{{ onCantidad }}" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;">
+          <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;" data-lda-type="t05">Cantidad</label>
+          <input class="lda-enc-input" type="number" min="1" value="{{ cantidad }}" onChange="{{ onCantidad }}" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;" data-lda-type="t05">
         </div>
         <div>
-          <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;">Tamaño aproximado</label>
-          <input class="lda-enc-input" type="text" value="{{ tamano }}" onChange="{{ onTamano }}" placeholder="Ej. 25x30cm" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;">
+          <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;" data-lda-type="t05">Tamaño aproximado</label>
+          <input class="lda-enc-input" type="text" value="{{ tamano }}" onChange="{{ onTamano }}" placeholder="Ej. 25x30cm" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;" data-lda-type="t05">
         </div>
       </div>
 
       <div>
-        <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;">Nombre, frase o texto a incluir</label>
-        <textarea class="lda-enc-input" value="{{ texto }}" onChange="{{ onTexto }}" rows="2" placeholder="Escribe el texto exacto que quieres en la pieza" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;resize:vertical;"></textarea>
+        <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;" data-lda-type="t05">Nombre, frase o texto a incluir</label>
+        <textarea class="lda-enc-input" value="{{ texto }}" onChange="{{ onTexto }}" rows="2" placeholder="Escribe el texto exacto que quieres en la pieza" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;resize:vertical;" data-lda-type="t05"></textarea>
       </div>
 
       <div>
-        <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;">Colores o estilo deseado</label>
-        <input class="lda-enc-input" type="text" value="{{ colores }}" onChange="{{ onColores }}" placeholder="Ej. tonos pastel, negro y dorado" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;">
+        <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;" data-lda-type="t05">Colores o estilo deseado</label>
+        <input class="lda-enc-input" type="text" value="{{ colores }}" onChange="{{ onColores }}" placeholder="Ej. tonos pastel, negro y dorado" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;" data-lda-type="t05">
       </div>
 
       <div style="display:grid;grid-template-columns:{{ twoCol }};gap:16px;">
         <div>
-          <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;">Presupuesto estimado <span style="color:#8B795E;font-weight:300;">(opcional)</span></label>
+          <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;" data-lda-type="t05">Presupuesto estimado <span style="color:#8B795E;font-weight:300;">(opcional)</span></label>
           <div style="position:relative;">
             <div class="lda-order-budget" onClick="{{ onTogglePresupuesto }}" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:{{ presupuestoDisplayColor }};background:#FFFFFF;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;">
               <span>{{ presupuestoDisplay }}</span>
@@ -121,49 +121,49 @@ a { color: #F65091; }
             <sc-if value="{{ presupuestoOpen }}" hint-placeholder-val="{{ false }}">
               <div style="position:absolute;top:calc(100% + 6px);left:0;right:0;background:#FFFFFF;border:1px solid #E5DDD0;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,0.08);z-index:10;overflow:hidden;">
                 <sc-for list="{{ presupuestoOpciones }}" as="op" hint-placeholder-count="5">
-                  <div onClick="{{ op.onClick }}" style="padding:11px 14px;font-size:13px;color:{{ op.color }};font-weight:{{ op.weight }};background:{{ op.bg }};cursor:pointer;">{{ op.label }}</div>
+                  <div onClick="{{ op.onClick }}" style="padding:11px 14px;font-size:13px;color:{{ op.color }};font-weight:{{ op.weight }};background:{{ op.bg }};cursor:pointer;" data-lda-type="t06">{{ op.label }}</div>
                 </sc-for>
               </div>
             </sc-if>
           </div>
           <sc-if value="{{ presupuestoEsOtro }}" hint-placeholder-val="{{ false }}">
-            <input class="lda-enc-input" type="text" value="{{ presupuestoOtro }}" onChange="{{ onPresupuestoOtro }}" placeholder="Escribe tu presupuesto" style="width:100%;margin-top:8px;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;">
+            <input class="lda-enc-input" type="text" value="{{ presupuestoOtro }}" onChange="{{ onPresupuestoOtro }}" placeholder="Escribe tu presupuesto" style="width:100%;margin-top:8px;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;" data-lda-type="t05">
           </sc-if>
         </div>
         <div>
-          <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;">Ciudad de entrega</label>
-          <input class="lda-enc-input" type="text" value="{{ ciudad }}" onChange="{{ onCiudad }}" placeholder="Ej. Santo Domingo" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;">
+          <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;" data-lda-type="t05">Ciudad de entrega</label>
+          <input class="lda-enc-input" type="text" value="{{ ciudad }}" onChange="{{ onCiudad }}" placeholder="Ej. Santo Domingo" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;" data-lda-type="t05">
         </div>
       </div>
 
       <div>
-        <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;">Enlace de referencia <span style="color:#8B795E;font-weight:300;">(opcional)</span></label>
-        <input class="lda-enc-input" type="url" value="{{ referencia }}" onChange="{{ onReferencia }}" placeholder="Pega un enlace de Pinterest, Instagram u otra referencia" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;">
+        <label style="font-size:13px;color:#2B2420;font-weight:400;display:block;margin-bottom:8px;" data-lda-type="t05">Enlace de referencia <span style="color:#8B795E;font-weight:300;">(opcional)</span></label>
+        <input class="lda-enc-input" type="url" value="{{ referencia }}" onChange="{{ onReferencia }}" placeholder="Pega un enlace de Pinterest, Instagram u otra referencia" style="width:100%;padding:12px 14px;border-radius:6px;border:1px solid #E5DDD0;font-family:'Montserrat',sans-serif;font-size:14px;color:#2B2420;outline:none;box-sizing:border-box;" data-lda-type="t05">
       </div>
 
     </div>
   </div>
 
   <div style="max-width:640px;margin:0 auto;padding:{{ processPad }};">
-    <div style="font-size:14px;color:#2B2420;font-weight:400;margin-bottom:8px;">Así funciona después de enviar tu solicitud:</div>
+    <div style="font-size:14px;color:#2B2420;font-weight:400;margin-bottom:8px;" data-lda-type="t05">Así funciona después de enviar tu solicitud:</div>
     <div style="display:flex;flex-direction:column;gap:4px;">
       <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
         <div style="display:flex;gap:14px;align-items:flex-start;">
-          <div style="width:26px;height:26px;border-radius:999px;background:#F65091;color:#FFFFFF;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;">{{ s.n }}</div>
-          <div style="font-size:13px;color:#8B795E;font-weight:300;line-height:1.6;padding-top:4px;">{{ s.text }}</div>
+          <div style="width:26px;height:26px;border-radius:999px;background:#F65091;color:#FFFFFF;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;" data-lda-type="t06">{{ s.n }}</div>
+          <div style="font-size:13px;color:#8B795E;font-weight:300;line-height:1.6;padding-top:4px;" data-lda-type="t06">{{ s.text }}</div>
         </div>
       </sc-for>
     </div>
   </div>
 
   <div style="max-width:640px;margin:0 auto;padding:{{ previewPad }};">
-    <div style="font-size:14px;color:#2B2420;font-weight:400;margin-bottom:10px;">Así llegará tu mensaje:</div>
-    <div style="background:#F3EEE4;border-radius:10px;padding:18px 20px;font-size:13px;color:#2B2420;font-weight:300;line-height:1.7;white-space:pre-wrap;">{{ preview }}</div>
+    <div style="font-size:14px;color:#2B2420;font-weight:400;margin-bottom:10px;" data-lda-type="t05">Así llegará tu mensaje:</div>
+    <div style="background:#F3EEE4;border-radius:10px;padding:18px 20px;font-size:13px;color:#2B2420;font-weight:300;line-height:1.7;white-space:pre-wrap;" data-lda-type="t06">{{ preview }}</div>
   </div>
 
   <div style="max-width:640px;margin:0 auto;padding:{{ ctaPad }};text-align:center;">
-    <a class="lda-order-send" href="{{ whatsappUrl }}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#F65091;color:#FFFFFF;padding:16px 36px;border-radius:6px;font-size:15px;font-weight:500;transition:transform .25s ease;" style-hover="transform:translateY(-3px);">Enviar</a>
-    <p style="font-size:12px;color:#8B795E;font-weight:300;margin-top:14px;">Se abrirá WhatsApp con tu información precargada,<br class="lda-mobile-break"> lista para enviar.</p>
+    <a class="lda-order-send" href="{{ whatsappUrl }}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#F65091;color:#FFFFFF;padding:16px 36px;border-radius:6px;font-size:15px;font-weight:500;transition:transform .25s ease;" style-hover="transform:translateY(-3px);" data-lda-type="t07">Enviar</a>
+    <p style="font-size:12px;color:#8B795E;font-weight:300;margin-top:14px;" data-lda-type="t05">Se abrirá WhatsApp con tu información precargada,<br class="lda-mobile-break"> lista para enviar.</p>
   </div>
 
 </section>
