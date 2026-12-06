@@ -1482,7 +1482,7 @@ class Component extends DCLogic {
   }
   async removeInicioPhoto(key){
     const url=this.state.content&&this.state.content[key]; if(!url||!await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen?', 'Eliminar imagen')) return;
-    const adjustments={...((this.state.content&&this.state.content.imageAdjustments)||{})}; delete adjustments[key];
+    const adjustments={...((this.state.content&&this.state.content.imageAdjustments)||{})}; adjustments[key] = null;
     const next={...this.state.content,[key]:'',imageMeta:{...(this.state.content.imageMeta||{}),[key]:null},imageAdjustments:{...adjustments,[key]:null}};
     this.setState({content:next,saved:false});
   }
@@ -1499,7 +1499,7 @@ class Component extends DCLogic {
   async removeAprendeBanner(){
     const tab=this.state.aprendeTab,url=this.state.aprendeData&&this.state.aprendeData.banners&&this.state.aprendeData.banners[tab];
     if(!url||!await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen?', 'Eliminar imagen')) return;
-    const bannerImageAdjustments={...((this.state.aprendeData&&this.state.aprendeData.bannerImageAdjustments)||{})};delete bannerImageAdjustments[tab];
+    const bannerImageAdjustments={...((this.state.aprendeData&&this.state.aprendeData.bannerImageAdjustments)||{})};bannerImageAdjustments[tab] = null;
     const next={...this.state.aprendeData,banners:{...(this.state.aprendeData.banners||{}),[tab]:''},bannerImageMeta:{...(this.state.aprendeData.bannerImageMeta||{}),[tab]:null},bannerImageAdjustments:{...bannerImageAdjustments,[tab]:null}};
     this.setState({aprendeData:next,saved:false});
   }
@@ -1572,7 +1572,7 @@ class Component extends DCLogic {
     const tab = this.state.aprendeTab;
     this.setState({ uploading: 'aprendeBanner' + tab });
     try { const result = await this.uploadOptimizedImage('content-files/aprende', file);
-      const bannerImageAdjustments={...((this.state.aprendeData&&this.state.aprendeData.bannerImageAdjustments)||{})};delete bannerImageAdjustments[tab];
+      const bannerImageAdjustments={...((this.state.aprendeData&&this.state.aprendeData.bannerImageAdjustments)||{})};bannerImageAdjustments[tab] = null;
       this.setState({ aprendeData: { ...this.state.aprendeData, banners: { ...(this.state.aprendeData.banners || {}), [tab]: result.url }, bannerImageMeta: { ...(this.state.aprendeData.bannerImageMeta || {}), [tab]: this.compactImageMeta(result) }, bannerImageAdjustments }, uploading: null, saved: false });
     } catch (error) { this.setState({ uploading: null, error: error.message || 'No se pudo optimizar la imagen.' }); }
   }
@@ -1589,7 +1589,7 @@ class Component extends DCLogic {
     if (!file) return;
     this.setState({ uploading: 'sobremiFeatured' });
     try { const result = await this.uploadOptimizedImage('content-files/sobremi', file);
-      const imageAdjustments={...((this.state.sobremiData&&this.state.sobremiData.imageAdjustments)||{})};delete imageAdjustments.featuredImageUrl;
+      const imageAdjustments={...((this.state.sobremiData&&this.state.sobremiData.imageAdjustments)||{})};imageAdjustments.featuredImageUrl = null;
       this.setState({ sobremiData: { ...this.state.sobremiData, featuredImageUrl: result.url, imageMeta: { ...(this.state.sobremiData.imageMeta || {}), featuredImageUrl: this.compactImageMeta(result) }, imageAdjustments }, uploading: null, saved: false });
     } catch (error) { this.setState({ uploading: null, error: error.message || 'No se pudo optimizar la imagen.' }); }
   }
@@ -1597,7 +1597,7 @@ class Component extends DCLogic {
     if (!file) return;
     this.setState({ uploading: 'sobremiHero' });
     try { const result = await this.uploadOptimizedImage('content-files/sobremi', file);
-      const imageAdjustments={...((this.state.sobremiData&&this.state.sobremiData.imageAdjustments)||{})};delete imageAdjustments.heroImageUrl;
+      const imageAdjustments={...((this.state.sobremiData&&this.state.sobremiData.imageAdjustments)||{})};imageAdjustments.heroImageUrl = null;
       this.setState({ sobremiData: { ...this.state.sobremiData, heroImageUrl: result.url, imageMeta: { ...(this.state.sobremiData.imageMeta || {}), heroImageUrl: this.compactImageMeta(result) }, imageAdjustments }, uploading: null, saved: false });
     } catch (error) { this.setState({ uploading: null, error: error.message || 'No se pudo optimizar la imagen.' }); }
   }
@@ -1630,7 +1630,7 @@ class Component extends DCLogic {
       const result = await this.uploadOptimizedImage('content-files/inicio', file);
       const adjustments = { ...((this.state.content && this.state.content.imageAdjustments) || {}) };
       const imageMeta = { ...((this.state.content && this.state.content.imageMeta) || {}), [key]: this.compactImageMeta(result) };
-      delete adjustments[key];
+      adjustments[key] = null;
       this.setState({ content: { ...this.state.content, [key]: result.url, imageMeta, imageAdjustments: adjustments }, uploading: null, saved: false });
     } catch (_) { this.setState({ uploading: null, error: 'No se pudo subir la imagen.' }); }
   }
