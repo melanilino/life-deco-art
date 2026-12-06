@@ -1,0 +1,104 @@
+/* Refinamientos editoriales de la web pública. */
+html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-static-nav .lda-mobile-panel,#lda-nav > div,#lda-mobile-navigation) a.lda-nav-order {
+  text-transform:uppercase!important;letter-spacing:.12em!important;font-weight:500!important;
+  font-size:12px!important;border-radius:2px!important;min-height:48px!important;padding:0 28px!important;
+}
+@media (min-width:860px) and (max-width:1040px) {
+  html body.lda-public-editorial :is(#lda-static-nav,#lda-nav) {gap:12px!important;padding-inline:20px!important;}
+  html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-nav > div) {gap:14px!important;}
+  html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-nav > div) a.lda-nav-order {padding-inline:16px!important;}
+}
+
+/* Portada: una escala contenida, con la misma composición. */
+html body.lda-public-editorial #dc-root [data-home-hero] h1,#dc-boot-fallback .dc-fb-title {
+  font-size:clamp(44px,5.25vw,80px)!important;letter-spacing:-.025em!important;line-height:1.18!important;
+  max-width:1160px!important;margin-bottom:22px!important;
+}
+html body.lda-public-editorial #dc-root [data-home-hero] .lda-camelia-hero {
+  --lda-camelia-inline-scale:1.58em;
+}
+html body.lda-public-editorial #dc-root [data-home-hero] p,#dc-boot-fallback .dc-fb-sub {
+  margin-bottom:36px!important;
+}
+@media(max-width:859px) {
+  html body.lda-public-editorial #dc-root [data-home-hero] h1,#dc-boot-fallback .dc-fb-title {
+    font-size:clamp(28px,7.9vw,40px)!important;line-height:1.2!important;margin-bottom:14px!important;
+  }
+}
+
+/* Solo se oculta el trazo, no el control ni el recorte real. */
+html body.lda-public-editorial #dc-root .lda-process-divider {background:transparent!important;}
+
+/* Footer: más aire, sin modificar la distribución ni la marca. */
+html body.lda-public-editorial #dc-root footer {
+  padding:96px 48px 48px!important;
+}
+html body.lda-public-editorial #dc-root footer > div:first-child {
+  max-width:1240px!important;gap:clamp(24px,3vw,48px)!important;
+}
+html body.lda-public-editorial #dc-root footer > div:first-child > div:not(:first-child) > div:first-child {
+  font-size:13px!important;letter-spacing:.18em!important;margin-bottom:24px!important;
+}
+html body.lda-public-editorial #dc-root footer a:not(.lda-footer-social a),html body.lda-public-editorial #dc-root footer p {
+  font-size:15px!important;line-height:1.55!important;font-weight:400!important;
+}
+html body.lda-public-editorial #dc-root footer .lda-footer-social {margin-bottom:24px!important;}
+html body.lda-public-editorial #dc-root footer .lda-footer-social a {
+  width:40px!important;height:40px!important;font-size:11px!important;border-radius:2px!important;
+}
+html body.lda-public-editorial #dc-root footer .lda-footer-email {
+  font-size:15px!important;min-height:50px!important;box-sizing:border-box!important;border-color:#383838!important;
+  border-radius:2px!important;background:#000!important;
+}
+html body.lda-public-editorial #dc-root footer .lda-footer-email::placeholder {color:#aaa;}
+html body.lda-public-editorial #dc-root footer .lda-footer-submit {
+  min-height:50px!important;border-radius:2px!important;font-size:12px!important;letter-spacing:.10em!important;text-transform:uppercase!important;
+}
+html body.lda-public-editorial #dc-root footer > div:last-child {
+  max-width:1240px!important;margin-top:72px!important;padding-top:28px!important;
+}
+html body.lda-public-editorial #dc-root footer > div:last-child > div:first-child,
+html body.lda-public-editorial #dc-root footer > div:last-child a {font-size:13px!important;}
+@media(max-width:859px) {
+  html body.lda-public-editorial #dc-root footer {padding:58px 24px 36px!important;}
+  html body.lda-public-editorial #dc-root footer > div:first-child {gap:36px!important;}
+  html body.lda-public-editorial #dc-root footer > div:last-child {margin-top:48px!important;}
+}
+@media(min-width:860px) and (max-width:1090px) {
+  html body.lda-public-editorial #dc-root footer > div:first-child {grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:44px!important;}
+}
+
+/* Igualar el ancho útil a las secciones vecinas (1240 - 2 × 48). */
+html body.lda-public-editorial #dc-root .lda-about-process > div {max-width:1144px!important;}
+/* Filosofía: ancho de lectura y altura aumentados, frases originales intactas. */
+html body.lda-public-editorial #dc-root .lda-about-philosophy {
+  padding:clamp(110px,10vw,144px) 48px!important;
+}
+html body.lda-public-editorial #dc-root .lda-about-philosophy > div {max-width:990px!important;}
+html body.lda-public-editorial #dc-root .lda-about-philosophy [data-cms-text="valuesTitle"] {margin-bottom:26px!important;}
+html body.lda-public-editorial #dc-root .lda-about-philosophy [data-cms-html="valuesText"] {
+  font-size:clamp(26px,2.3vw,34px)!important;line-height:1.6!important;font-weight:300!important;
+}
+@media(max-width:859px) {
+  html body.lda-public-editorial #dc-root .lda-about-philosophy {padding:80px 24px!important;}
+  html body.lda-public-editorial #dc-root .lda-about-philosophy [data-cms-html="valuesText"] {font-size:clamp(19px,4.6vw,24px)!important;line-height:1.75!important;}
+}
+
+/* Formularios: textos e indicaciones más legibles, controles más cómodos. */
+html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de contacto"],.lda-order-form) label {
+  font-size:15px!important;font-weight:500!important;line-height:1.4!important;color:#000!important;
+}
+html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de contacto"],.lda-order-form) :is(input,select,textarea) {
+  font-size:16px!important;font-weight:400!important;line-height:1.5!important;color:#000!important;
+  padding-block:12px!important;box-sizing:border-box!important;min-height:50px!important;border-color:#B9AA94!important;
+}
+
+html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de contacto"],.lda-order-form) :is(input,textarea)::placeholder {color:#756348!important;opacity:1;}
+html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de contacto"],.lda-order-form) :is(input,select,textarea):focus-visible {
+  outline:2px solid #8B795E!important;outline-offset:2px!important;
+}
+html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de contacto"],.lda-order-form) button {font-size:15px!important;min-height:50px!important;}
+html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de contacto"],.lda-order-form) [role="alert"] {font-size:14px!important;}
+
+/* Radio común de acciones rectangulares, sin tocar imágenes, círculos o tarjetas. */
+html body.lda-public-editorial #dc-root :is(.lda-closing-cta-primary,.lda-footer-submit,.lda-footer-social a,button[type="submit"],a.lda-order-send,a[style*="text-decoration"][style*="padding:"][style*="border-radius:4px"],a[style*="text-decoration"][style*="padding:"][style*="border-radius:6px"],a[style*="text-decoration"][style*="padding:"][style*="border-radius: 6px"],button[style*="border-radius:4px"],button[style*="border-radius:6px"]) {border-radius:2px!important;}
