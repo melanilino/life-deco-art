@@ -196,7 +196,7 @@ x-dc{display:none!important}
       <sc-if value="{{ hasSaveAction }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;align-items:center;gap:12px;">
           <button type="button" class="cms-button cms-button--primary" onClick="{{ onSave }}" disabled="{{ saving }}" aria-busy="{{ saving }}">{{ saveBtnText }}</button>
-          <sc-if value="{{ showSaved }}" hint-placeholder-val="{{ false }}"><span style="font-size:var(--cms-type-ui);color:var(--cms-success);">Guardado ✓</span></sc-if>
+          <sc-if value="{{ showSaved }}" hint-placeholder-val="{{ false }}"><span style="font-size:var(--cms-type-ui);color:var(--cms-success);">Publicado y verificado ✓ · {{ publicationShortRevision }}</span></sc-if>
         </div>
       </sc-if>
     </div>
@@ -777,7 +777,7 @@ class Component extends DCLogic {
     cms: null, user: null, authChecked: false,
     email: '', password: '', error: '', loginError: '', loginNotice: '', loggingIn: false, recoveringAccess: false, showPassword: false,
     needsMfa: false, mfaCode: '',
-    page: 'inicio', content: {}, saving: false, saved: false,
+    page: 'inicio', content: {}, saving: false, saved: false, publicationRevision: '',
     tiendaData: null, tiendaLoaded: false,
     aprendeData: null, aprendeLoaded: false, aprendeTab: 'esenciales', aprendeSectionOpen: false,
     sobremiData: null, sobremiLoaded: false,
@@ -984,7 +984,7 @@ class Component extends DCLogic {
     };
     document.addEventListener('pointerdown', this._onTransientPointerDown);
     window.addEventListener('keydown', this._onTransientKeyDown);
-    const cms = await import('./cms.js');
+    const cms = await import('./cms.js?v=20261206verified4');
     cms.clearCmsSessionData();
     this.setState({ cms });
     this.loadLegalUpdatedDates();
@@ -1872,11 +1872,12 @@ class Component extends DCLogic {
 
   handleSave = async () => {
     if (this.state.uploading || this.state.saving) { this.setState({error:'Espera a que termine la carga de archivos antes de publicar.'}); return; }
-    this.setState({ saving: true, saved: false, error: '' });
+    this.setState({ saving: true, saved: false, publicationRevision: '', error: '' });
     const s = this.state;
+    let revision;
     try {
-      if (s.page === 'inicio') await s.cms.savePageContent('inicio', s.content);
-      if (s.page === 'config') await s.cms.savePageContent('global', s.configData || {});
+      if (s.page === 'inicio') revision = await s.cms.savePageContent('inicio', s.content);
+      if (s.page === 'config') revision = await s.cms.savePageContent('global', s.configData || {});
       if (s.page === 'tienda') {
         const cleanLines = (values) => (Array.isArray(values) ? values : []).map((value) => String(value || '').trim()).filter(Boolean);
         let pieceTypes = cleanLines(s.encargosData && s.encargosData.pieceTypes);
@@ -1886,18 +1887,19 @@ class Component extends DCLogic {
         if (!budgetOptions.some((value) => value.toLowerCase() === 'otro')) budgetOptions.push('Otro');
         if (!pieceTypes.length || !budgetOptions.length || !steps.length) throw new Error('Encargo personalizado necesita opciones y pasos.');
         const nextEncargos = { ...s.encargosData, pieceTypes, budgetOptions, steps };
-        await s.cms.saveShopContent(s.tiendaData, nextEncargos);
+        revision = await s.cms.saveShopContent(s.tiendaData, nextEncargos);
         this.setState({ encargosData: nextEncargos });
       }
-      if (s.page === 'aprende') await s.cms.savePageContent('aprende', s.aprendeData);
-      if (s.page === 'sobremi') await s.cms.savePageContent('sobremi', s.sobremiData);
+      if (s.page === 'aprende') revision = await s.cms.savePageContent('aprende', s.aprendeData);
+      if (s.page === 'sobremi') revision = await s.cms.savePageContent('sobremi', s.sobremiData);
       if (s.page === 'contacto') {
         const projectTypes = ((s.contactData && s.contactData.projectTypes) || []).map((value) => value.trim()).filter(Boolean);
         if (!projectTypes.length) throw new Error('Contacto necesita al menos un tipo de proyecto.');
-        await s.cms.savePageContent('contacto', { ...s.contactData, projectTypes });
+        revision = await s.cms.savePageContent('contacto', { ...s.contactData, projectTypes });
         this.setState({ contactData: { ...s.contactData, projectTypes } });
       }
-      this.setState({ saved: true });
+      if (typeof revision !== 'string' || !revision) throw new Error('El servidor no confirmó una revisión nueva.');
+      this.setState({ saved: true, publicationRevision: revision });
     } catch (e) {
       console.error('No se pudo guardar el contenido.', e);
       this.setState({ error: e.code === 'cms/publication-mismatch' ? 'Se guardó el cambio, pero no se pudo confirmar la versión publicada. Revisa la conexión e inténtalo nuevamente.' : 'No se pudo confirmar la publicación. Revisa tu conexión y los permisos de Firebase.' });
@@ -2403,7 +2405,7 @@ class Component extends DCLogic {
         const defaults = { cursos: { name: 'Nuevo curso', status: 'Borrador', level: 'Básico', modality: 'Online', price: '', duration: '', availability: '', paymentNote: '', desc: '', summary: '', audience: '', badges: [], imageUrl: '', modules: [], materials: '', faqs: [], testimonials: [], ctaLabel: 'Reservar plaza', reservationStatus: 'Disponible', nextItemId: '' }, talleres: { name: 'Nuevo taller', status: 'Borrador', date: '', time: '', level: 'Básico', modality: 'Presencial', location: '', duration: '', price: '', badge: '', imageUrl: '' }, gratis: { title: 'Nuevo descargable', status: 'Borrador', format: 'PDF', pageCount: '', printableLabel: '', description: '', gallery: [], contains: [], audience: '', usage: '', fileUrl: '', downloadLabel: 'Descargar gratis', nextItemId: '' }, blog: { category: '', title: 'Nuevo artículo', status: 'Borrador', publishedAt: '', readingTime: '', excerpt: '', imageUrl: '', content: '', authorName: '', authorRole: '', authorPhoto: '' }, esenciales: { name: 'Nuevo producto', status: 'Borrador', desc: '', href: '', imageUrl: '' }, comunidad: { name: 'Comunidad', status: 'Borrador', desc: '', href: '#', imageUrl: '', challengeEyebrow: 'Reto de este mes', challengeTitle: '', challengeDescription: '', eventEyebrow: 'Próximo encuentro en vivo', eventTitle: '', eventDescription: '', signupEyebrow: 'Suscríbete gratis', signupButtonLabel: 'Quiero unirme a la comunidad', signupPrivacy: 'Puedes darte de baja cuando quieras.', successMessage: 'Solicitud enviada. Revisa tu correo para recibir la bienvenida.', testimonial: '', testimonialAuthor: '' } }[s.aprendeTab];
         this.addItem(s.aprendeTab, defaults);
       },
-      onSave: this.handleSave, saving: s.saving,
+      onSave: this.handleSave, saving: s.saving || !!s.uploading || !!s.configLoading || !!s.contactLoading || !!s.tiendaLoading || !!s.encargosLoading || !!s.aprendeLoading || (s.page === 'sobremi' && !s.sobremiLoaded),
       confirmOpen: s.confirmOpen,
       confirmTitle: s.confirmTitle,
       confirmMessage: s.confirmMessage,
@@ -2411,7 +2413,8 @@ class Component extends DCLogic {
       onConfirmCancel: () => this.closeConfirmation(false),
       onConfirmStop: (e) => e.stopPropagation(),
       saveBtnText: s.saving ? 'Guardando...' : 'Publicar',
-      showSaved: s.saved,
+      showSaved: s.saved && !!s.publicationRevision,
+      publicationShortRevision: (s.publicationRevision || '').slice(0, 8),
       hasSaveAction: s.page === 'config' || s.page === 'tienda' || s.page === 'aprende' || s.page === 'inicio' || s.page === 'sobremi' || s.page === 'contacto'
     };
   }
