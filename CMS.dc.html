@@ -1115,8 +1115,8 @@ class Component extends DCLogic {
       if (data.heroVideoUrl && !data.heroVideoPosterUrl) {
         this.state.cms.createVideoPosterFromUrl('content-files/inicio', data.heroVideoUrl).then(async (poster) => {
           const next = { ...data, heroVideoPosterUrl: poster.posterUrl, heroVideoPosterMeta: poster.posterMeta };
-          await this.state.cms.savePageContent('inicio', next);
-          this.setState({ content: { ...this.state.content, heroVideoPosterUrl: poster.posterUrl, heroVideoPosterMeta: poster.posterMeta } });
+          // La portada se guarda solamente al publicar los cambios del usuario.
+          if (this.state.content.heroVideoUrl === data.heroVideoUrl && !this.state.content.heroVideoPosterUrl) this.setState({ content: { ...this.state.content, heroVideoPosterUrl: poster.posterUrl, heroVideoPosterMeta: poster.posterMeta }, saved: false });
         }).catch(() => {});
       }
       const products = (tienda.products && tienda.products.length) ? tienda.products : this.DEFAULT_TIENDA.products;
@@ -1126,6 +1126,7 @@ class Component extends DCLogic {
       let data = {}, encargos = {};
       try { [data, encargos] = await Promise.all([this.state.cms.getPageContent('tienda'), this.state.cms.getPageContent('encargos')]); } catch (e) { this.setState({ error: 'No se pudo conectar a la base de datos — revisa las reglas de Firestore.' }); }
       const merged = {
+        ...data,
         categories: (data.categories && data.categories.length) ? data.categories : this.DEFAULT_TIENDA.categories,
         products: ((data.products && data.products.length) ? data.products : this.DEFAULT_TIENDA.products).map((product) => ({
           ...product,
@@ -1156,7 +1157,7 @@ class Component extends DCLogic {
       this.setState({ aprendeLoading: true });
       let data = {};
       try { data = await this.state.cms.getPageContent('aprende'); } catch (e) { this.setState({ error: 'No se pudo conectar a la base de datos — revisa las reglas de Firestore.' }); }
-      const merged = {};
+      const merged = { ...data };
       Object.keys(this.DEFAULT_APRENDE).forEach((k) => { merged[k] = (data[k] && data[k].length) ? data[k] : this.DEFAULT_APRENDE[k]; });
       const gratisDefaultsById = Object.fromEntries(this.DEFAULT_APRENDE.gratis.map((item) => [item.id, item]));
       merged.gratis = (merged.gratis || []).map((item) => {
@@ -1185,7 +1186,7 @@ class Component extends DCLogic {
     } else if (pageId === 'sobremi' && !this.state.sobremiLoaded) {
       let data = {};
       try { data = await this.state.cms.getPageContent('sobremi'); } catch (e) { this.setState({ error: 'No se pudo conectar a la base de datos — revisa las reglas de Firestore.' }); }
-      this.setState({ sobremiData: { featuredImageUrl: data.featuredImageUrl || '', heroImageUrl: data.heroImageUrl || '', imageAdjustments: data.imageAdjustments || {} }, sobremiLoaded: true });
+      this.setState({ sobremiData: { ...data, featuredImageUrl: data.featuredImageUrl || '', heroImageUrl: data.heroImageUrl || '', imageAdjustments: data.imageAdjustments || {} }, sobremiLoaded: true });
     } else if (pageId === 'contacto' && !this.state.contactLoaded) {
       this.setState({ contactLoading: true });
       let data = {};
@@ -1477,13 +1478,13 @@ class Component extends DCLogic {
   async removeItemImage(listKey,id,key) {
     const cur=this.getListArray(listKey), item=cur.find(x=>x.id===id), url=item&&item[key];
     if(!url||!await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen?', 'Eliminar imagen')) return;
-    const arr=cur.map(x=>{if(x.id!==id)return x;const imageAdjustments={...(x.imageAdjustments||{})};delete imageAdjustments[key];return{...x,[key]:'',imageAdjustments};});
+    const arr=cur.map(x=>{if(x.id!==id)return x;const imageAdjustments={...(x.imageAdjustments||{})};delete imageAdjustments[key];return{...x,[key]:'',imageMeta:{...(x.imageMeta||{}),[key]:null},imageAdjustments:{...imageAdjustments,[key]:null}};});
     this.setListArray(listKey, arr);
   }
   async removeInicioPhoto(key){
     const url=this.state.content&&this.state.content[key]; if(!url||!await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen?', 'Eliminar imagen')) return;
     const adjustments={...((this.state.content&&this.state.content.imageAdjustments)||{})}; delete adjustments[key];
-    const next={...this.state.content,[key]:'',imageAdjustments:adjustments};
+    const next={...this.state.content,[key]:'',imageMeta:{...(this.state.content.imageMeta||{}),[key]:null},imageAdjustments:{...adjustments,[key]:null}};
     this.setState({content:next,saved:false});
   }
   async removeHeroVideo(){
@@ -1493,20 +1494,20 @@ class Component extends DCLogic {
   }
   async removeTiendaBanner(){
     const url=this.state.tiendaData&&this.state.tiendaData.bannerImageUrl; if(!url||!await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen?', 'Eliminar imagen')) return;
-    const next={...this.state.tiendaData,bannerImageUrl:'',bannerImageAdjustment:null};
+    const next={...this.state.tiendaData,bannerImageUrl:'',bannerImageMeta:null,bannerImageAdjustment:null};
     this.setState({tiendaData:next,saved:false});
   }
   async removeAprendeBanner(){
     const tab=this.state.aprendeTab,url=this.state.aprendeData&&this.state.aprendeData.banners&&this.state.aprendeData.banners[tab];
     if(!url||!await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen?', 'Eliminar imagen')) return;
     const bannerImageAdjustments={...((this.state.aprendeData&&this.state.aprendeData.bannerImageAdjustments)||{})};delete bannerImageAdjustments[tab];
-    const next={...this.state.aprendeData,banners:{...(this.state.aprendeData.banners||{}),[tab]:''},bannerImageAdjustments};
+    const next={...this.state.aprendeData,banners:{...(this.state.aprendeData.banners||{}),[tab]:''},bannerImageMeta:{...(this.state.aprendeData.bannerImageMeta||{}),[tab]:null},bannerImageAdjustments:{...bannerImageAdjustments,[tab]:null}};
     this.setState({aprendeData:next,saved:false});
   }
   async removeSobremiImage(key){
     const url=this.state.sobremiData&&this.state.sobremiData[key]; if(!url||!await this.askConfirmation('¿Confirmas que deseas eliminar esta imagen?', 'Eliminar imagen')) return;
     const imageAdjustments={...((this.state.sobremiData&&this.state.sobremiData.imageAdjustments)||{})};delete imageAdjustments[key];
-    const next={...this.state.sobremiData,[key]:'',imageAdjustments};
+    const next={...this.state.sobremiData,[key]:'',imageMeta:{...(this.state.sobremiData.imageMeta||{}),[key]:null},imageAdjustments:{...imageAdjustments,[key]:null}};
     this.setState({sobremiData:next,saved:false});
   }
 
@@ -1871,6 +1872,7 @@ class Component extends DCLogic {
   }
 
   handleSave = async () => {
+    if (this.state.uploading || this.state.saving) { this.setState({error:'Espera a que termine la carga de archivos antes de publicar.'}); return; }
     this.setState({ saving: true, saved: false, error: '' });
     const s = this.state;
     try {
