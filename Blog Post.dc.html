@@ -47,7 +47,7 @@ x-dc{display:none!important}
 
 
 
-<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261206-desktop-type">
+<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261206-form-buttons">
 </head>
 <body class="lda-public-editorial">
 <div id="dc-boot-fallback" aria-hidden="true"><div class="dc-fb-nav"><span class="dc-fb-brand">Life Deco Art</span></div></div>
@@ -104,19 +104,19 @@ a { color: #F65091; }
 <div class="bp-nav-spacer"></div>
 
 <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
-  <div style="max-width:720px;margin:0 auto;padding:100px 24px;text-align:center;color:#8B795E;font-size:14px;font-weight:300;" data-lda-type="t05">Cargando…</div>
+  <div style="max-width:720px;margin:0 auto;padding:100px 24px;text-align:center;color:#8B795E;font-size:14px;font-weight:300;">Cargando…</div>
 </sc-if>
 
 <sc-if value="{{ notFound }}" hint-placeholder-val="{{ false }}">
   <div style="max-width:720px;margin:0 auto;padding:100px 24px;text-align:center;">
-    <div style="font-size:20px;color:#000;font-weight:400;margin-bottom:12px;" data-lda-type="t04">Artículo no encontrado</div>
-    <a href="/aprende?tab=Blog" style="font-size:14px;color:#8B795E;" data-lda-type="t05">← Volver al blog</a>
+    <div style="font-size:20px;color:#000;font-weight:400;margin-bottom:12px;">Artículo no encontrado</div>
+    <a href="/aprende?tab=Blog" style="font-size:14px;color:#8B795E;">← Volver al blog</a>
   </div>
 </sc-if>
 
 <sc-if value="{{ post }}" hint-placeholder-val="{{ false }}">
 <div style="max-width:720px;margin:0 auto;" class="bp-wrap">
-  <a href="/aprende?tab=Blog" style="font-size:13px;color:#8B795E;text-decoration:none;display:inline-block;margin-bottom:32px;" data-lda-type="t06">← Volver al blog</a>
+  <a href="/aprende?tab=Blog" style="font-size:13px;color:#8B795E;text-decoration:none;display:inline-block;margin-bottom:32px;">← Volver al blog</a>
   <div class="bp-kicker" style="letter-spacing:0.2em;text-transform:uppercase;color:#0CC0DF;font-weight:500;margin-bottom:14px;">{{ post.category }}</div>
   <h1 class="bp-title" style="color:#000;font-weight:300;margin:0 0 14px;">{{ post.titleStart }}<span class="lda-script-hero" style="font-family:'Camelia Beauty',cursive;font-weight:400;">{{ post.titleAccent }}</span></h1>
   <div class="bp-meta" style="color:#8B795E;margin-bottom:32px;">{{ post.meta }}</div>
@@ -126,12 +126,12 @@ a { color: #F65091; }
   <div class="post-body" dangerouslySetInnerHTML="{{ post.bodyHtml }}"></div>
 
   <div style="margin-top:48px;">
-    <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#8B795E;font-weight:500;margin-bottom:12px;" data-lda-type="t07">Compartir</div>
+    <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#8B795E;font-weight:500;margin-bottom:12px;">Compartir</div>
     <div style="display:flex;gap:10px;">
-      <a onClick="{{ onShareFacebook }}" href="#" style="width:36px;height:36px;border-radius:4px;background:#F3EEE4;display:flex;align-items:center;justify-content:center;color:#5C5142;text-decoration:none;font-size:13px;" data-lda-type="t06">FB</a>
-      <a onClick="{{ onShareX }}" href="#" style="width:36px;height:36px;border-radius:4px;background:#F3EEE4;display:flex;align-items:center;justify-content:center;color:#5C5142;text-decoration:none;font-size:13px;" data-lda-type="t06">X</a>
-      <a onClick="{{ onSharePinterest }}" href="#" style="width:36px;height:36px;border-radius:4px;background:#F3EEE4;display:flex;align-items:center;justify-content:center;color:#5C5142;text-decoration:none;font-size:13px;" data-lda-type="t06">P</a>
-      <a onClick="{{ onShareWhatsapp }}" href="#" style="width:36px;height:36px;border-radius:4px;background:#F3EEE4;display:flex;align-items:center;justify-content:center;color:#5C5142;text-decoration:none;font-size:13px;" data-lda-type="t06">WA</a>
+      <a onClick="{{ onShareFacebook }}" href="#" style="width:36px;height:36px;border-radius:4px;background:#F3EEE4;display:flex;align-items:center;justify-content:center;color:#5C5142;text-decoration:none;font-size:13px;">FB</a>
+      <a onClick="{{ onShareX }}" href="#" style="width:36px;height:36px;border-radius:4px;background:#F3EEE4;display:flex;align-items:center;justify-content:center;color:#5C5142;text-decoration:none;font-size:13px;">X</a>
+      <a onClick="{{ onSharePinterest }}" href="#" style="width:36px;height:36px;border-radius:4px;background:#F3EEE4;display:flex;align-items:center;justify-content:center;color:#5C5142;text-decoration:none;font-size:13px;">P</a>
+      <a onClick="{{ onShareWhatsapp }}" href="#" style="width:36px;height:36px;border-radius:4px;background:#F3EEE4;display:flex;align-items:center;justify-content:center;color:#5C5142;text-decoration:none;font-size:13px;">WA</a>
     </div>
   </div>
 
@@ -140,22 +140,22 @@ a { color: #F65091; }
       <image-slot cms-managed="true" id="blog-post-author" shape="circle" fit="cover" srcset="{{ post.authorSrcset }}" sizes="72px" alt="{{ post.authorAlt }}" view-scale="{{ post.authorView.scale }}" view-x="{{ post.authorView.x }}" view-y="{{ post.authorView.y }}" style="width:100%;height:100%;" src="{{ post.authorPhoto }}" placeholder="foto"></image-slot>
     </div></sc-if>
     <div>
-      <div style="font-size:14px;font-weight:500;color:#000;" data-lda-type="t05">{{ post.authorName }}</div>
-      <div style="font-size:13px;color:#8B795E;" data-lda-type="t06">{{ post.authorRole }}</div>
+      <div style="font-size:14px;font-weight:500;color:#000;">{{ post.authorName }}</div>
+      <div style="font-size:13px;color:#8B795E;">{{ post.authorRole }}</div>
     </div>
   </a></sc-if>
 
   <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
   <div style="border-top:1px solid #F3EEE4;margin-top:32px;padding-top:32px;">
-    <div class="section-kicker" style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#0CC0DF;font-weight:500;margin-bottom:20px;" data-lda-type="t07">Sigue leyendo</div>
+    <div class="section-kicker" style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#0CC0DF;font-weight:500;margin-bottom:20px;">Sigue leyendo</div>
     <div class="related-grid">
       <sc-for list="{{ related }}" as="r" hint-placeholder-count="2">
       <a href="{{ r.href }}" style="text-decoration:none;display:block;">
         <div style="width:100%;aspect-ratio:16/10;background:#F3EEE4;border-radius:8px;margin-bottom:12px;overflow:hidden;">
           <image-slot cms-managed="true" id="related-post-{{ r.id }}" shape="rect" fit="cover" srcset="{{ r.imageSrcset }}" sizes="(max-width:859px) 100vw, 360px" alt="{{ r.imageAlt }}" view-scale="{{ r.imageView.scale }}" view-x="{{ r.imageView.x }}" view-y="{{ r.imageView.y }}" style="width:100%;height:100%;" src="{{ r.imageUrl }}" placeholder="foto"></image-slot>
         </div>
-        <div style="font-size:12px;color:#0CC0DF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;" data-lda-type="t07">{{ r.category }}</div>
-        <div style="font-size:15px;color:#000;font-weight:400;line-height:1.4;" data-lda-type="t05">{{ r.title }}</div>
+        <div style="font-size:12px;color:#0CC0DF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">{{ r.category }}</div>
+        <div style="font-size:15px;color:#000;font-weight:400;line-height:1.4;">{{ r.title }}</div>
       </a>
       </sc-for>
     </div>
