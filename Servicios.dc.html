@@ -32,7 +32,7 @@ try{
 
 
 
-<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261206-form-buttons">
+<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261206-desktop-type">
 </head>
 <body class="lda-public-editorial lda-public-editorial-compact">
 <x-dc>
@@ -54,7 +54,7 @@ try{
 
 <section style="font-family:'Montserrat',sans-serif;background:#FFFFFF;">
 
-  <div style="max-width:1240px;margin:0 auto;padding:{{ crumbPad }};display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#8B795E;font-weight:300;">
+  <div style="max-width:1240px;margin:0 auto;padding:{{ crumbPad }};display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#8B795E;font-weight:300;" data-lda-type="t06">
     <span>Servicios</span>
     <span>/</span>
     <span style="color:#000000;">{{ data.name }}</span>
@@ -62,9 +62,9 @@ try{
 
   <div data-reveal="" style="max-width:1240px;margin:0 auto;padding:{{ heroPad }};display:grid;grid-template-columns:{{ heroCols }};gap:{{ heroGap }};align-items:center;opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);">
     <div>
-      <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#F65091;font-weight:500;margin-bottom:14px;">Servicio</div>
-      <h1 style="font-size:{{ h1Size }};line-height:1.2;color:#000000;font-weight:300;margin:0 0 16px;">{{ data.name }}</h1>
-      <p style="font-size:15px;color:#8B795E;font-weight:300;line-height:1.7;margin:0;">{{ data.desc }}</p>
+      <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#F65091;font-weight:500;margin-bottom:14px;" data-lda-type="t07">Servicio</div>
+      <h1 style="font-size:{{ h1Size }};line-height:1.2;color:#000000;font-weight:300;margin:0 0 16px;" data-lda-type="t01">{{ data.name }}</h1>
+      <p style="font-size:15px;color:#8B795E;font-weight:300;line-height:1.7;margin:0;" data-lda-type="t05">{{ data.desc }}</p>
     </div>
     <div style="aspect-ratio:4/3;border-radius:14px;background:#F3EEE4;overflow:hidden;">
       <image-slot cms-managed="true" id="sv-hero" shape="rect" fit="cover" priority="high" srcset="{{ heroSrcset }}" sizes="(max-width:859px) 100vw, 50vw" alt="{{ heroAlt }}" view-scale="{{ heroView.scale }}" view-x="{{ heroView.x }}" view-y="{{ heroView.y }}" style="width:100%;height:100%;" src="{{ data.imageUrl }}" placeholder="foto principal del servicio"></image-slot>
@@ -72,16 +72,16 @@ try{
   </div>
 
   <div style="max-width:1240px;margin:0 auto;padding:{{ sectionPad }};">
-    <div style="font-size:18px;color:#000;font-weight:400;margin-bottom:16px;">Tipos de trabajo incluidos</div>
+    <div style="font-size:18px;color:#000;font-weight:400;margin-bottom:16px;" data-lda-type="t04">Tipos de trabajo incluidos</div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
       <sc-for list="{{ data.types }}" as="t" hint-placeholder-count="4">
-        <div style="padding:10px 18px;border-radius:999px;background:#F3EEE4;font-size:13px;color:#2B2420;font-weight:400;">{{ t }}</div>
+        <div style="padding:10px 18px;border-radius:999px;background:#F3EEE4;font-size:13px;color:#2B2420;font-weight:400;" data-lda-type="t06">{{ t }}</div>
       </sc-for>
     </div>
   </div>
 
   <div style="max-width:1240px;margin:0 auto;padding:{{ sectionPad }};">
-    <div style="font-size:18px;color:#000;font-weight:400;margin-bottom:20px;">Galería de proyectos</div>
+    <div style="font-size:18px;color:#000;font-weight:400;margin-bottom:20px;" data-lda-type="t04">Galería de proyectos</div>
     <div style="display:grid;grid-template-columns:{{ galleryCols }};gap:16px;">
       <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="4">
         <div style="aspect-ratio:1;border-radius:8px;background:#F3EEE4;overflow:hidden;">
@@ -93,9 +93,9 @@ try{
 
   <div style="max-width:1240px;margin:0 auto;padding:{{ ctaTopPad }} {{ sidePad }} 90px;">
     <div style="background:#F65091;border-radius:{{ ctaRadius }};padding:{{ ctaPad }};text-align:center;">
-      <div class="lda-editorial-heading" style="font-size:{{ h2Size }};color:#FFFFFF;line-height:1.3;font-weight:300;">¿Cotizamos tu <span class="lda-script-section" style="font-family:'Camelia Beauty',cursive;font-size:1.55em;">proyecto</span>?</div>
-      <p style="font-size:15px;color:#FCE3ED;font-weight:300;margin-top:16px;">Cuéntame qué necesitas y te respondo con opciones y tiempos.</p>
-      <a href="{{ whatsappUrl }}" target="_blank" style="display:inline-block;margin-top:26px;text-decoration:none;background:#000000;color:#FFFFFF;padding:15px 30px;border-radius:6px;font-size:14px;font-weight:500;transition:transform .25s ease;" style-hover="transform:translateY(-3px);">Solicitar cotización</a>
+      <div class="lda-editorial-heading" style="font-size:{{ h2Size }};color:#FFFFFF;line-height:1.3;font-weight:300;" data-lda-type="t02">¿Cotizamos tu <span class="lda-script-section" style="font-family:'Camelia Beauty',cursive;font-size:1.55em;">proyecto</span>?</div>
+      <p style="font-size:15px;color:#FCE3ED;font-weight:300;margin-top:16px;" data-lda-type="t05">Cuéntame qué necesitas y te respondo con opciones y tiempos.</p>
+      <a href="{{ whatsappUrl }}" target="_blank" style="display:inline-block;margin-top:26px;text-decoration:none;background:#000000;color:#FFFFFF;padding:15px 30px;border-radius:6px;font-size:14px;font-weight:500;transition:transform .25s ease;" style-hover="transform:translateY(-3px);" data-lda-type="t07">Solicitar cotización</a>
     </div>
   </div>
 

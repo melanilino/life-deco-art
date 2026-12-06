@@ -85,7 +85,7 @@ body{margin:0;background:#fff}
 
 
 
-<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261206-form-buttons">
+<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261206-desktop-type">
 </head>
 <body class="lda-public-editorial lda-public-editorial-compact">
 <div id="dc-boot-fallback" style="display:none!important" aria-hidden="true"></div>
@@ -155,42 +155,42 @@ body{margin:0;background:#fff}
   <div data-reveal="" style="max-width:1240px;margin:0 auto;padding:{{ heroPad }};display:grid;grid-template-columns:{{ heroCols }};gap:{{ heroGap }};opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);">
 
     <div>
-      <div class="lda-section-eyebrow" style="font-size:{{ eyebrowSize }};letter-spacing:0.2em;text-transform:uppercase;color:#8B795E;font-weight:500;margin-bottom:{{ eyebrowGap }};">Contacto</div>
-      <h1 style="font-size: {{ h1Size }}; line-height: 1.15; color: #000000; font-weight: 300; margin: 0">{{ heroTitlePrefix }}<span class="lda-script-hero" style="font-family:'Camelia Beauty',cursive;font-weight:400;font-size:1.35em;">{{ heroTitleAccent }}</span>{{ heroTitleSuffix }}</h1>
-      <p style="font-size: 14px; color: var(--lda-text-secondary,#756348); font-weight: 300; line-height: 1.8; margin-top: 20px; max-width: 380px">{{ introText }}</p>
+      <div class="lda-section-eyebrow" style="font-size:{{ eyebrowSize }};letter-spacing:0.2em;text-transform:uppercase;color:#8B795E;font-weight:500;margin-bottom:{{ eyebrowGap }};" data-lda-type="t07">Contacto</div>
+      <h1 style="font-size: {{ h1Size }}; line-height: 1.15; color: #000000; font-weight: 300; margin: 0" data-lda-type="t01">{{ heroTitlePrefix }}<span class="lda-script-hero" style="font-family:'Camelia Beauty',cursive;font-weight:400;font-size:1.35em;">{{ heroTitleAccent }}</span>{{ heroTitleSuffix }}</h1>
+      <p style="font-size: 14px; color: var(--lda-text-secondary,#756348); font-weight: 300; line-height: 1.8; margin-top: 20px; max-width: 380px" data-lda-type="t05">{{ introText }}</p>
     </div>
 
     <div class="lda-contact-card" style="padding: {{ formPad }}">
       <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
         <div role="status" aria-live="polite" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:340px;text-align:center;">
-          <div style="font-size:34px;color:#000000;font-weight:400;">¡<span class="lda-script-section" style="font-family:'Camelia Beauty', cursive;font-weight:400;font-size:59px;">Gracias</span>!</div>
-          <p style="font-size:14px;color:var(--lda-text-secondary,#756348);font-weight:300;line-height:1.8;margin-top:12px;">Tu mensaje fue enviado para procesamiento. Te contestaremos muy pronto a {{ form.email }}.</p>
+          <div style="font-size:34px;color:#000000;font-weight:400;" data-lda-type="t04">¡<span class="lda-script-section" style="font-family:'Camelia Beauty', cursive;font-weight:400;font-size:59px;">Gracias</span>!</div>
+          <p style="font-size:14px;color:var(--lda-text-secondary,#756348);font-weight:300;line-height:1.8;margin-top:12px;" data-lda-type="t05">Tu mensaje fue enviado para procesamiento. Te contestaremos muy pronto a {{ form.email }}.</p>
         </div>
       </sc-if>
       <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
         <form onSubmit="{{ onSubmit }}" novalidate aria-label="Formulario de contacto" aria-busy="{{ submitting }}" style="display:flex;flex-direction:column;gap:{{ formGap }};">
           <div style="display:grid;grid-template-columns:{{ nameEmailCols }};gap:16px;min-width:0;">
             <div style="display:flex;flex-direction:column;gap:6px;">
-              <label for="contact-name" style="font-size:11px;font-weight:500;color:#000000;">{{ nameLabel }}</label>
-              <input id="contact-name" type="text" name="name" autocomplete="name" aria-required="true" value="{{ form.name }}" onChange="{{ onNameChange }}" placeholder="Tu nombre" style="min-height:44px;box-sizing:border-box;padding: 11px 14px; border-radius: 4px; font-size: 14px; font-weight: 300">
+              <label for="contact-name" style="font-size:11px;font-weight:500;color:#000000;" data-lda-type="t05">{{ nameLabel }}</label>
+              <input id="contact-name" type="text" name="name" autocomplete="name" aria-required="true" value="{{ form.name }}" onChange="{{ onNameChange }}" placeholder="Tu nombre" style="min-height:44px;box-sizing:border-box;padding: 11px 14px; border-radius: 4px; font-size: 14px; font-weight: 300" data-lda-type="t05">
             </div>
             <div style="display:flex;flex-direction:column;gap:6px;">
-              <label for="contact-email" style="font-size:11px;font-weight:500;color:#000000;">{{ emailLabel }}</label>
-              <input id="contact-email" type="email" name="email" autocomplete="email" aria-required="true" value="{{ form.email }}" onChange="{{ onEmailChange }}" placeholder="tu@email.com" style="min-height:44px;box-sizing:border-box;padding: 11px 14px; border-radius: 4px; font-size: 14px; font-weight: 300">
+              <label for="contact-email" style="font-size:11px;font-weight:500;color:#000000;" data-lda-type="t05">{{ emailLabel }}</label>
+              <input id="contact-email" type="email" name="email" autocomplete="email" aria-required="true" value="{{ form.email }}" onChange="{{ onEmailChange }}" placeholder="tu@email.com" style="min-height:44px;box-sizing:border-box;padding: 11px 14px; border-radius: 4px; font-size: 14px; font-weight: 300" data-lda-type="t05">
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;">
-            <label for="contact-project" style="font-size:11px;font-weight:500;color:#000000;">{{ projectLabel }}</label>
-            <select id="contact-project" value="{{ form.type }}" onChange="{{ onTypeChange }}" style="min-height:44px;box-sizing:border-box;color:#000000; padding: 11px 36px 11px 14px; border-radius: 4px; font-size: 14px; background: #FFFFFF url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%228%22%20viewBox%3D%220%200%2014%208%22%3E%3Cpath%20d%3D%22M1%201L7%207L13%201%22%20stroke%3D%22%23000000%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E') no-repeat right 14px center; font-weight: 300; appearance: none; -webkit-appearance: none">
+            <label for="contact-project" style="font-size:11px;font-weight:500;color:#000000;" data-lda-type="t05">{{ projectLabel }}</label>
+            <select id="contact-project" value="{{ form.type }}" onChange="{{ onTypeChange }}" style="min-height:44px;box-sizing:border-box;color:#000000; padding: 11px 36px 11px 14px; border-radius: 4px; font-size: 14px; background: #FFFFFF url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%228%22%20viewBox%3D%220%200%2014%208%22%3E%3Cpath%20d%3D%22M1%201L7%207L13%201%22%20stroke%3D%22%23000000%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E') no-repeat right 14px center; font-weight: 300; appearance: none; -webkit-appearance: none" data-lda-type="t05">
               <sc-for list="{{ projectTypes }}" as="type" hint-placeholder-count="5"><option value="{{ type.value }}">{{ type.label }}</option></sc-for>
             </select>
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;">
-            <label for="contact-message" style="font-size:11px;font-weight:500;color:#000000;">{{ messageLabel }}</label>
-            <textarea id="contact-message" name="message" rows="5" aria-required="true" value="{{ form.message }}" onChange="{{ onMessageChange }}" placeholder="Describe lo que tienes en mente..." style="padding: 11px 14px; border-radius: 4px; font-size: 14px; resize: vertical; font-family: 'Montserrat',sans-serif; font-weight: 300"></textarea>
+            <label for="contact-message" style="font-size:11px;font-weight:500;color:#000000;" data-lda-type="t05">{{ messageLabel }}</label>
+            <textarea id="contact-message" name="message" rows="5" aria-required="true" value="{{ form.message }}" onChange="{{ onMessageChange }}" placeholder="Describe lo que tienes en mente..." style="padding: 11px 14px; border-radius: 4px; font-size: 14px; resize: vertical; font-family: 'Montserrat',sans-serif; font-weight: 300" data-lda-type="t05"></textarea>
           </div>
-          <button type="submit" disabled="{{ submitting }}" style="min-height:44px;box-sizing:border-box;cursor: pointer; margin-top: 8px; background: #000000; color: #FFFFFF; padding: 13px 26px; border-radius: 4px; font-size: 13px; font-weight: 500; border: none; font-family: Montserrat; transition: transform .25s ease, background .25s ease;" style-hover="transform:translateY(-3px);background:#2a2a2a;">{{ submitLabel }}</button>
-          <sc-if value="{{ submitError }}" hint-placeholder-val="{{ false }}"><p id="contact-form-error" role="alert" style="font-size:12px;color:#B3261E;font-weight:400;line-height:1.5;margin:0;">{{ submitError }}</p></sc-if>
+          <button type="submit" disabled="{{ submitting }}" style="min-height:44px;box-sizing:border-box;cursor: pointer; margin-top: 8px; background: #000000; color: #FFFFFF; padding: 13px 26px; border-radius: 4px; font-size: 13px; font-weight: 500; border: none; font-family: Montserrat; transition: transform .25s ease, background .25s ease;" style-hover="transform:translateY(-3px);background:#2a2a2a;" data-lda-type="t07">{{ submitLabel }}</button>
+          <sc-if value="{{ submitError }}" hint-placeholder-val="{{ false }}"><p id="contact-form-error" role="alert" style="font-size:12px;color:#B3261E;font-weight:400;line-height:1.5;margin:0;" data-lda-type="t06">{{ submitError }}</p></sc-if>
         </form>
       </sc-if>
     </div>
