@@ -37,7 +37,7 @@ try{
 <x-dc>
 
 <helmet>
-<script src="/image-slot.js?v=20261206cmsmedia2"></script>
+<script src="/image-slot.js?v=20261206cmsmedia3"></script>
 <style>
   html, body { margin: 0; max-width: 100%; overflow-x: clip; }
   body { background: #FFFFFF;  }
@@ -62,7 +62,7 @@ a { color: #0CC0DF; }
 
     <div style="min-width:0;width:100%;max-width:100%;">
       <div style="position:relative;box-sizing:border-box;min-width:0;width:100%;max-width:100%;margin:0;aspect-ratio:3/4;border-radius:14px;background:#F3EEE4;overflow:hidden;">
-        <image-slot id="{{ activeGalleryImage.id }}" shape="rect" fit="cover" priority="high" srcset="{{ activeGalleryImage.srcset }}" sizes="(max-width:859px) calc(100vw - 48px), 50vw" alt="{{ activeGalleryImage.alt }}" view-scale="{{ activeGalleryImage.viewScale }}" view-x="{{ activeGalleryImage.viewX }}" view-y="{{ activeGalleryImage.viewY }}" style="min-width:0;max-width:100%;width:100%;height:100%;aspect-ratio:auto;" src="{{ activeGalleryImage.url }}" placeholder="{{ activeGalleryImage.placeholder }}"></image-slot>
+        <image-slot cms-managed="true" id="{{ activeGalleryImage.id }}" shape="rect" fit="cover" priority="high" srcset="{{ activeGalleryImage.srcset }}" sizes="(max-width:859px) calc(100vw - 48px), 50vw" alt="{{ activeGalleryImage.alt }}" view-scale="{{ activeGalleryImage.viewScale }}" view-x="{{ activeGalleryImage.viewX }}" view-y="{{ activeGalleryImage.viewY }}" style="min-width:0;max-width:100%;width:100%;height:100%;aspect-ratio:auto;" src="{{ activeGalleryImage.url }}" placeholder="{{ activeGalleryImage.placeholder }}"></image-slot>
         <sc-if value="{{ showGalleryNavigation }}" hint-placeholder-val="{{ true }}">
           <button type="button" onClick="{{ onPreviousGallery }}" aria-label="Imagen anterior" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;background:transparent;color:#5C5142;font-size:25px;line-height:1;cursor:pointer;">‹</button>
           <button type="button" onClick="{{ onNextGallery }}" aria-label="Imagen siguiente" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;background:transparent;color:#5C5142;font-size:25px;line-height:1;cursor:pointer;">›</button>
@@ -113,7 +113,7 @@ a { color: #0CC0DF; }
     <div style="font-size:13px;color:#8B795E;font-weight:400;margin-bottom:12px;">Tu siguiente paso</div>
     <a href="{{ nextHref }}" style="display:flex;align-items:center;gap:16px;text-decoration:none;background:#F3EEE4;border-radius:12px;padding:18px;transition:transform .25s ease;" style-hover="transform:translateY(-3px);">
       <div style="width:64px;height:64px;border-radius:8px;background:#FFFFFF;flex-shrink:0;overflow:hidden;">
-        <image-slot id="rc-next" shape="rect" fit="cover" srcset="{{ nextImageSrcset }}" sizes="(max-width:859px) 100vw, 360px" alt="{{ nextImageAlt }}" style="width:100%;height:100%;" src="{{ nextImageUrl }}" placeholder="contenido relacionado"></image-slot>
+        <image-slot cms-managed="true" id="rc-next" shape="rect" fit="cover" srcset="{{ nextImageSrcset }}" sizes="(max-width:859px) 100vw, 360px" alt="{{ nextImageAlt }}" style="width:100%;height:100%;" src="{{ nextImageUrl }}" placeholder="contenido relacionado"></image-slot>
       </div>
       <div>
         <div style="font-size:14px;color:#000;font-weight:400;">{{ nextTitle }}</div>

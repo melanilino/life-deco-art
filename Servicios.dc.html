@@ -40,7 +40,7 @@ try{
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap" rel="stylesheet">
-<script src="/image-slot.js?v=20261206cmsmedia2"></script>
+<script src="/image-slot.js?v=20261206cmsmedia3"></script>
 <style>
   html, body { margin: 0; max-width: 100%; overflow-x: clip; }
   body { background: #FFFFFF;  }
@@ -67,7 +67,7 @@ try{
       <p style="font-size:15px;color:#8B795E;font-weight:300;line-height:1.7;margin:0;">{{ data.desc }}</p>
     </div>
     <div style="aspect-ratio:4/3;border-radius:14px;background:#F3EEE4;overflow:hidden;">
-      <image-slot id="sv-hero" shape="rect" fit="cover" priority="high" srcset="{{ heroSrcset }}" sizes="(max-width:859px) 100vw, 50vw" alt="{{ heroAlt }}" view-scale="{{ heroView.scale }}" view-x="{{ heroView.x }}" view-y="{{ heroView.y }}" style="width:100%;height:100%;" src="{{ data.imageUrl }}" placeholder="foto principal del servicio"></image-slot>
+      <image-slot cms-managed="true" id="sv-hero" shape="rect" fit="cover" priority="high" srcset="{{ heroSrcset }}" sizes="(max-width:859px) 100vw, 50vw" alt="{{ heroAlt }}" view-scale="{{ heroView.scale }}" view-x="{{ heroView.x }}" view-y="{{ heroView.y }}" style="width:100%;height:100%;" src="{{ data.imageUrl }}" placeholder="foto principal del servicio"></image-slot>
     </div>
   </div>
 
@@ -85,7 +85,7 @@ try{
     <div style="display:grid;grid-template-columns:{{ galleryCols }};gap:16px;">
       <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="4">
         <div style="aspect-ratio:1;border-radius:8px;background:#F3EEE4;overflow:hidden;">
-          <image-slot id="{{ g.id }}" shape="rect" fit="cover" srcset="{{ g.srcset }}" sizes="(max-width:859px) 50vw, 300px" alt="{{ g.alt }}" view-scale="{{ g.view.scale }}" view-x="{{ g.view.x }}" view-y="{{ g.view.y }}" style="width:100%;height:100%;" src="{{ g.src }}" placeholder="{{ g.placeholder }}"></image-slot>
+          <image-slot cms-managed="true" id="{{ g.id }}" shape="rect" fit="cover" srcset="{{ g.srcset }}" sizes="(max-width:859px) 50vw, 300px" alt="{{ g.alt }}" view-scale="{{ g.view.scale }}" view-x="{{ g.view.x }}" view-y="{{ g.view.y }}" style="width:100%;height:100%;" src="{{ g.src }}" placeholder="{{ g.placeholder }}"></image-slot>
         </div>
       </sc-for>
     </div>

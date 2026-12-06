@@ -65,7 +65,7 @@ x-dc{display:none!important}
 <meta name="twitter:description" content="Blog de lettering — Life Deco Art">
 <meta name="twitter:image" content="https://lifedecoart.com/imagenes-proceso/pieza-terminada.jpg">
 
-<script src="./image-slot.js?v=20261206cmsmedia2" defer></script>
+<script src="./image-slot.js?v=20261206cmsmedia3" defer></script>
 <style>
   html, body { margin: 0; max-width: 100%; overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body { background: #FFFFFF; font-family: 'Montserrat', sans-serif;  }
@@ -121,7 +121,7 @@ a { color: #F65091; }
   <h1 class="bp-title" style="color:#000;font-weight:300;margin:0 0 14px;">{{ post.titleStart }}<span class="lda-script-hero" style="font-family:'Camelia Beauty',cursive;font-weight:400;">{{ post.titleAccent }}</span></h1>
   <div class="bp-meta" style="color:#8B795E;margin-bottom:32px;">{{ post.meta }}</div>
   <div style="width:100%;aspect-ratio:16/9;background:#F3EEE4;border-radius:8px;margin-bottom:40px;overflow:hidden;">
-    <image-slot id="blog-post-cover" shape="rect" fit="cover" priority="high" srcset="{{ post.imageSrcset }}" sizes="100vw" alt="{{ post.imageAlt }}" view-scale="{{ post.imageView.scale }}" view-x="{{ post.imageView.x }}" view-y="{{ post.imageView.y }}" style="width:100%;height:100%;" src="{{ post.imageUrl }}" placeholder="foto de portada del artículo"></image-slot>
+    <image-slot cms-managed="true" id="blog-post-cover" shape="rect" fit="cover" priority="high" srcset="{{ post.imageSrcset }}" sizes="100vw" alt="{{ post.imageAlt }}" view-scale="{{ post.imageView.scale }}" view-x="{{ post.imageView.x }}" view-y="{{ post.imageView.y }}" style="width:100%;height:100%;" src="{{ post.imageUrl }}" placeholder="foto de portada del artículo"></image-slot>
   </div>
   <div class="post-body" dangerouslySetInnerHTML="{{ post.bodyHtml }}"></div>
 
@@ -137,7 +137,7 @@ a { color: #F65091; }
 
   <sc-if value="{{ post.hasAuthor }}" hint-placeholder-val="{{ false }}"><a href="/sobre-mi" style="display:flex;align-items:center;gap:14px;margin-top:32px;padding:20px;background:#F9F6EF;border-radius:8px;text-decoration:none;">
     <sc-if value="{{ post.hasAuthorPhoto }}" hint-placeholder-val="{{ false }}"><div style="width:48px;height:48px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#F3EEE4;">
-      <image-slot id="blog-post-author" shape="circle" fit="cover" srcset="{{ post.authorSrcset }}" sizes="72px" alt="{{ post.authorAlt }}" view-scale="{{ post.authorView.scale }}" view-x="{{ post.authorView.x }}" view-y="{{ post.authorView.y }}" style="width:100%;height:100%;" src="{{ post.authorPhoto }}" placeholder="foto"></image-slot>
+      <image-slot cms-managed="true" id="blog-post-author" shape="circle" fit="cover" srcset="{{ post.authorSrcset }}" sizes="72px" alt="{{ post.authorAlt }}" view-scale="{{ post.authorView.scale }}" view-x="{{ post.authorView.x }}" view-y="{{ post.authorView.y }}" style="width:100%;height:100%;" src="{{ post.authorPhoto }}" placeholder="foto"></image-slot>
     </div></sc-if>
     <div>
       <div style="font-size:14px;font-weight:500;color:#000;">{{ post.authorName }}</div>
@@ -152,7 +152,7 @@ a { color: #F65091; }
       <sc-for list="{{ related }}" as="r" hint-placeholder-count="2">
       <a href="{{ r.href }}" style="text-decoration:none;display:block;">
         <div style="width:100%;aspect-ratio:16/10;background:#F3EEE4;border-radius:8px;margin-bottom:12px;overflow:hidden;">
-          <image-slot id="related-post-{{ r.id }}" shape="rect" fit="cover" srcset="{{ r.imageSrcset }}" sizes="(max-width:859px) 100vw, 360px" alt="{{ r.imageAlt }}" view-scale="{{ r.imageView.scale }}" view-x="{{ r.imageView.x }}" view-y="{{ r.imageView.y }}" style="width:100%;height:100%;" src="{{ r.imageUrl }}" placeholder="foto"></image-slot>
+          <image-slot cms-managed="true" id="related-post-{{ r.id }}" shape="rect" fit="cover" srcset="{{ r.imageSrcset }}" sizes="(max-width:859px) 100vw, 360px" alt="{{ r.imageAlt }}" view-scale="{{ r.imageView.scale }}" view-x="{{ r.imageView.x }}" view-y="{{ r.imageView.y }}" style="width:100%;height:100%;" src="{{ r.imageUrl }}" placeholder="foto"></image-slot>
         </div>
         <div style="font-size:12px;color:#0CC0DF;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">{{ r.category }}</div>
         <div style="font-size:15px;color:#000;font-weight:400;line-height:1.4;">{{ r.title }}</div>
