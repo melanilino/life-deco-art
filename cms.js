@@ -354,13 +354,14 @@ export function getCachedPageContent(pageId) {
   }
 }
 
-export async function getPageContent(pageId) {
-  const user = auth.currentUser;
-  const dref = doc(db, user ? 'content' : 'publicContent', pageId);
-  const snap = await getDoc(dref);
-  if (auth.currentUser !== user) throw new Error('La sesión del CMS cambió.');
+export async function getPageContent(pageId, { privateContent = false } = {}) {
+  const user = privateContent ? auth.currentUser : null;
+  if (privateContent && !user) throw new Error('Inicia sesión en el CMS para editar contenido.');
+  const dref = doc(db, privateContent ? 'content' : 'publicContent', pageId);
+  const snap = await getDocFromServer(dref);
+  if (privateContent && auth.currentUser !== user) throw new Error('La sesión del CMS cambió.');
   const data = sanitizePageContent(pageId, snap.exists() ? snap.data() : {});
-  if (user) {
+  if (privateContent) {
     const preview = await draftFiles.preview(data);
     if (auth.currentUser !== user) throw new Error('La sesión del CMS cambió.');
     return preview;
@@ -383,7 +384,9 @@ function matchesPublished(actual, expected) {
 async function verifyPublishedPage(pageId, data) {
   const snapshot = await getDocFromServer(doc(db, 'publicContent', pageId));
   if (!snapshot.exists() || !matchesPublished(snapshot.data(), publicProjection(data))) {
-    throw new Error('No se pudo verificar el contenido publicado de ' + pageId);
+    const error = new Error('No se pudo verificar el contenido publicado de ' + pageId);
+    error.code = 'cms/publication-mismatch';
+    throw error;
   }
   try { sessionStorage.removeItem(publicPageCacheKey(pageId)); } catch (_) {}
 }
