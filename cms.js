@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, collection, getDocs, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, getDocFromServer, setDoc, collection, getDocs, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject, getBlob, updateMetadata } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 import { firebaseConfig } from "./firebase-config.js";
@@ -13,7 +13,7 @@ export { signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged,
 
 import { sanitizeRichHtml, sanitizePageContent, sanitizeEntityContent } from "./web-rich-text.js";
 export { sanitizeRichHtml };
-import { publicationStore } from './cms-publication.mjs';
+import { publicationStore, publicProjection } from './cms-publication.mjs';
 import { draftMedia } from './cms-draft-media.mjs';
 import { clearEditorialCache, publicPageCacheKey } from './cms-session-cache.mjs';
 const publications = publicationStore(db, {doc,runTransaction,serverTimestamp});
@@ -354,13 +354,14 @@ export function getCachedPageContent(pageId) {
   }
 }
 
-export async function getPageContent(pageId) {
-  const user = auth.currentUser;
-  const dref = doc(db, user ? 'content' : 'publicContent', pageId);
-  const snap = await getDoc(dref);
-  if (auth.currentUser !== user) throw new Error('La sesión del CMS cambió.');
+export async function getPageContent(pageId, { privateContent = false } = {}) {
+  const user = privateContent ? auth.currentUser : null;
+  if (privateContent && !user) throw new Error('Inicia sesión en el CMS para editar contenido.');
+  const dref = doc(db, privateContent ? 'content' : 'publicContent', pageId);
+  const snap = await getDocFromServer(dref);
+  if (privateContent && auth.currentUser !== user) throw new Error('La sesión del CMS cambió.');
   const data = sanitizePageContent(pageId, snap.exists() ? snap.data() : {});
-  if (user) {
+  if (privateContent) {
     const preview = await draftFiles.preview(data);
     if (auth.currentUser !== user) throw new Error('La sesión del CMS cambió.');
     return preview;
@@ -373,9 +374,27 @@ export async function getPageContent(pageId) {
   return data;
 }
 
+// Confirm that the server actually holds the newly published fields, not a local cache.
+function matchesPublished(actual, expected) {
+  if (Object.is(actual, expected)) return true;
+  if (expected === null || typeof expected !== 'object') return false;
+  if (Array.isArray(expected)) return Array.isArray(actual) && actual.length === expected.length && expected.every((value, i) => matchesPublished(actual[i], value));
+  return actual !== null && typeof actual === 'object' && Object.entries(expected).every(([key, value]) => matchesPublished(actual[key], value));
+}
+async function verifyPublishedPage(pageId, data) {
+  const snapshot = await getDocFromServer(doc(db, 'publicContent', pageId));
+  if (!snapshot.exists() || !matchesPublished(snapshot.data(), publicProjection(data))) {
+    const error = new Error('No se pudo verificar el contenido publicado de ' + pageId);
+    error.code = 'cms/publication-mismatch';
+    throw error;
+  }
+  try { sessionStorage.removeItem(publicPageCacheKey(pageId)); } catch (_) {}
+}
+
 export async function savePageContent(pageId, data) {
   const safeData = sanitizePageContent(pageId, await draftFiles.prepare(data));
   await publications.page(pageId, safeData);
+  await verifyPublishedPage(pageId, safeData);
 }
 
 export async function saveShopContent(tienda, encargos) {
@@ -383,6 +402,7 @@ export async function saveShopContent(tienda, encargos) {
   const prepared = await Promise.all(entries.map(async ([id, data]) =>
     [id, sanitizePageContent(id, await draftFiles.prepare(data))]));
   await publications.pages(prepared);
+  await Promise.all(prepared.map(([id, data]) => verifyPublishedPage(id, data)));
 }
 
 const ENTITY_TYPES = new Set([
