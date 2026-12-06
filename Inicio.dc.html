@@ -654,18 +654,21 @@ class Component extends DCLogic {
       const cms = await import('./cms.js');
       const cached = cms.getCachedPageContent('inicio');
       if (cached) this.setState({ content: cached });
-      const [data, tiendaData, aprendeData] = await Promise.all([
+      const [inicio, tienda, aprende] = await Promise.allSettled([
         cms.getPageContent('inicio'),
         cms.getPageContent('tienda'),
         cms.getPageContent('aprende')
       ]);
-      this.setState({ content: data, aprendeContent: aprendeData || {} });
-      if (tiendaData && tiendaData.products) {
+      if (inicio.status === 'fulfilled') this.setState({ content: inicio.value });
+      else console.warn('No se pudo cargar el contenido publicado de Inicio.', inicio.reason);
+      if (aprende.status === 'fulfilled') this.setState({ aprendeContent: aprende.value || {} });
+      else console.warn('No se pudo cargar el contenido publicado de Aprende.', aprende.reason);
+      if (tienda.status === 'fulfilled' && Array.isArray(tienda.value?.products)) {
         const map = {};
-        tiendaData.products.forEach((p) => { map[p.id] = p; });
+        tienda.value.products.forEach((p) => { map[p.id] = p; });
         this.setState({ tiendaProducts: map });
-      }
-    } catch (e) {}
+      } else if (tienda.status === 'rejected') console.warn('No se pudo cargar el contenido publicado de Tienda.', tienda.reason);
+    } catch (e) { console.warn('No se pudo inicializar el contenido de Inicio.', e); }
   }
   releaseBootBackdrop = () => {
     const backdrop = document.getElementById('dc-boot-fallback');
@@ -973,8 +976,8 @@ class Component extends DCLogic {
       ctaBottomPad: m ? '60px' : '80px',
       ctaBoxHeight: m ? '312px' : '356px',
       gapPx: gap + 'px',
-      heroTitlePre: m ? 'La evolución de' : (c.heroTitlePre ?? 'La evolución de una'),
-      heroTitleMobileUna: m ? 'una ' : '',
+      heroTitlePre: m && (c.heroTitlePre ?? 'La evolución de una') === 'La evolución de una' ? 'La evolución de' : (c.heroTitlePre ?? 'La evolución de una'),
+      heroTitleMobileUna: m && (c.heroTitlePre ?? 'La evolución de una') === 'La evolución de una' ? 'una ' : '',
       heroTitleCursive: c.heroTitleCursive ?? 'idea',
       heroSubtitle: String(c.heroSubtitle ?? 'Convierto momentos importantes: una boda, un cumpleaños, un "gracias", en piezas atemporales.').replace(/un (["“]gracias["”])/i, 'un\u00A0$1'),
       testimonialQuote: c.testimonialQuote ?? '"La bandeja quedó preciosa, mi mamá lloró al verla."',
