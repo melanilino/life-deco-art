@@ -428,7 +428,7 @@
 
   class ImageSlot extends HTMLElement {
     static get observedAttributes() {
-      return ['shape', 'radius', 'mask', 'fit', 'placeholder', 'src', 'srcset', 'sizes', 'alt', 'priority', 'id', 'credit', 'credit-href', 'view-scale', 'view-x', 'view-y', 'frame-editor'];
+      return ['cms-managed', 'shape', 'radius', 'mask', 'fit', 'placeholder', 'src', 'srcset', 'sizes', 'alt', 'priority', 'id', 'credit', 'credit-href', 'view-scale', 'view-x', 'view-y', 'frame-editor'];
     }
 
     /** Duplicate-slide hook (called by deck-stage, see its
@@ -1093,7 +1093,7 @@
       if (/^\{\{.*\}\}$/.test(srcAttr.trim())) srcAttr = '';
       // Published CMS URLs take precedence over legacy design-sidecar images.
       // The design editor keeps its original drag/drop behavior.
-      if (srcAttr && !(window.omelette && window.omelette.writeFile)) stored = null;
+      if (this.hasAttribute('cms-managed') || (srcAttr && !(window.omelette && window.omelette.writeFile))) stored = null;
       this._userUrl = (stored && stored.u) || null;
       const url = this._userUrl || srcAttr;
       const alt = this.getAttribute('alt') || this.getAttribute('placeholder') || '';
