@@ -1093,7 +1093,7 @@ class Component extends DCLogic {
     if (pageId === 'config') {
       this.setState({ configLoading: true });
       let data = {};
-      try { data = await this.state.cms.getPageContent('global'); } catch (e) { this.setState({ error: 'No se pudo cargar la configuración.' }); }
+      try { data = await this.state.cms.getPageContent('global', { privateContent: true }); } catch (e) { this.setState({ error: 'No se pudo cargar la configuración.' }); }
       const defaults = {
         whatsappNumber: '18495390410',
         email: 'hola@lifedecoart.com',
@@ -1109,12 +1109,11 @@ class Component extends DCLogic {
     } else if (pageId === 'inicio') {
       let data = {}, tienda = {}, aprende = {};
       try {
-        [data, tienda, aprende] = await Promise.all([this.state.cms.getPageContent('inicio'), this.state.cms.getPageContent('tienda'), this.state.cms.getPageContent('aprende')]);
+        [data, tienda, aprende] = await Promise.all([this.state.cms.getPageContent('inicio', { privateContent: true }), this.state.cms.getPageContent('tienda', { privateContent: true }), this.state.cms.getPageContent('aprende', { privateContent: true })]);
       } catch (e) { this.setState({ error: 'No se pudo conectar a la base de datos — revisa las reglas de Firestore.' }); }
       if (data.heroVideoUrl) this.state.cms.ensurePublicMediaCache(data.heroVideoUrl).catch(() => {});
       if (data.heroVideoUrl && !data.heroVideoPosterUrl) {
         this.state.cms.createVideoPosterFromUrl('content-files/inicio', data.heroVideoUrl).then(async (poster) => {
-          const next = { ...data, heroVideoPosterUrl: poster.posterUrl, heroVideoPosterMeta: poster.posterMeta };
           // La portada se guarda solamente al publicar los cambios del usuario.
           if (this.state.content.heroVideoUrl === data.heroVideoUrl && !this.state.content.heroVideoPosterUrl) this.setState({ content: { ...this.state.content, heroVideoPosterUrl: poster.posterUrl, heroVideoPosterMeta: poster.posterMeta }, saved: false });
         }).catch(() => {});
@@ -1124,7 +1123,7 @@ class Component extends DCLogic {
     } else if (pageId === 'tienda' && (!this.state.tiendaLoaded || !this.state.encargosLoaded)) {
       this.setState({ tiendaLoading: true, encargosLoading: true });
       let data = {}, encargos = {};
-      try { [data, encargos] = await Promise.all([this.state.cms.getPageContent('tienda'), this.state.cms.getPageContent('encargos')]); } catch (e) { this.setState({ error: 'No se pudo conectar a la base de datos — revisa las reglas de Firestore.' }); }
+      try { [data, encargos] = await Promise.all([this.state.cms.getPageContent('tienda', { privateContent: true }), this.state.cms.getPageContent('encargos', { privateContent: true })]); } catch (e) { this.setState({ error: 'No se pudo conectar a la base de datos — revisa las reglas de Firestore.' }); }
       const merged = {
         ...data,
         categories: (data.categories && data.categories.length) ? data.categories : this.DEFAULT_TIENDA.categories,
@@ -1156,7 +1155,7 @@ class Component extends DCLogic {
     } else if (pageId === 'aprende' && !this.state.aprendeLoaded) {
       this.setState({ aprendeLoading: true });
       let data = {};
-      try { data = await this.state.cms.getPageContent('aprende'); } catch (e) { this.setState({ error: 'No se pudo conectar a la base de datos — revisa las reglas de Firestore.' }); }
+      try { data = await this.state.cms.getPageContent('aprende', { privateContent: true }); } catch (e) { this.setState({ error: 'No se pudo conectar a la base de datos — revisa las reglas de Firestore.' }); }
       const merged = { ...data };
       Object.keys(this.DEFAULT_APRENDE).forEach((k) => { merged[k] = (data[k] && data[k].length) ? data[k] : this.DEFAULT_APRENDE[k]; });
       const gratisDefaultsById = Object.fromEntries(this.DEFAULT_APRENDE.gratis.map((item) => [item.id, item]));
@@ -1185,12 +1184,12 @@ class Component extends DCLogic {
       this.setState({ aprendeData: merged, aprendeLoaded: true, aprendeLoading: false });
     } else if (pageId === 'sobremi' && !this.state.sobremiLoaded) {
       let data = {};
-      try { data = await this.state.cms.getPageContent('sobremi'); } catch (e) { this.setState({ error: 'No se pudo conectar a la base de datos — revisa las reglas de Firestore.' }); }
+      try { data = await this.state.cms.getPageContent('sobremi', { privateContent: true }); } catch (e) { this.setState({ error: 'No se pudo conectar a la base de datos — revisa las reglas de Firestore.' }); }
       this.setState({ sobremiData: { ...data, featuredImageUrl: data.featuredImageUrl || '', heroImageUrl: data.heroImageUrl || '', imageAdjustments: data.imageAdjustments || {} }, sobremiLoaded: true });
     } else if (pageId === 'contacto' && !this.state.contactLoaded) {
       this.setState({ contactLoading: true });
       let data = {};
-      try { data = await this.state.cms.getPageContent('contacto'); } catch (e) { this.setState({ error: 'No se pudo cargar la configuración de Contacto.' }); }
+      try { data = await this.state.cms.getPageContent('contacto', { privateContent: true }); } catch (e) { this.setState({ error: 'No se pudo cargar la configuración de Contacto.' }); }
       data = data || {};
       const defaults = ['Cartel / decoración', 'Papelería de boda', 'Regalo personalizado', 'Taller o clase', 'Otro'];
       this.setState({ contactData: { ...data, projectTypes: (data.projectTypes && data.projectTypes.length) ? data.projectTypes : defaults }, contactLoaded: true, contactLoading: false });
@@ -1901,7 +1900,7 @@ class Component extends DCLogic {
       this.setState({ saved: true });
     } catch (e) {
       console.error('No se pudo guardar el contenido.', e);
-      this.setState({ error: 'No se pudo guardar. Revisa tu conexión y los permisos de Firebase.' });
+      this.setState({ error: e.code === 'cms/publication-mismatch' ? 'Se guardó el cambio, pero no se pudo confirmar la versión publicada. Revisa la conexión e inténtalo nuevamente.' : 'No se pudo confirmar la publicación. Revisa tu conexión y los permisos de Firebase.' });
     } finally {
       this.setState({ saving: false });
     }
