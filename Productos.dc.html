@@ -38,7 +38,7 @@ try{
 
 
 
-<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261206-desktop-type">
+<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261206-form-buttons">
 </head>
 <body class="lda-public-editorial lda-public-editorial-compact">
 <x-dc>
@@ -68,7 +68,7 @@ try{
   <sc-if value="{{ productReady }}" hint-placeholder-val="{{ true }}">
   <div>
 
-  <div style="max-width:1240px;margin:0 auto;padding:{{ crumbPad }};display:flex;align-items:center;gap:{{ crumbGap }};flex-wrap:wrap;font-size:{{ crumbSize }};line-height:1.5;color:#8B795E;font-weight:300;min-width:0;" data-lda-type="t06">
+  <div style="max-width:1240px;margin:0 auto;padding:{{ crumbPad }};display:flex;align-items:center;gap:{{ crumbGap }};flex-wrap:wrap;font-size:{{ crumbSize }};line-height:1.5;color:#8B795E;font-weight:300;min-width:0;">
     <a href="/tienda" style="text-decoration:none;color:#8B795E;">Tienda</a>
     <span>/</span>
     <a href="{{ categoryHref }}" style="text-decoration:none;color:#8B795E;">{{ productCategory }}</a>
@@ -97,21 +97,21 @@ try{
 
     <div>
       <sc-if value="{{ productTag }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#F65091;font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:10px;" data-lda-type="t07">{{ productTag }}</div>
+        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#F65091;font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:10px;">{{ productTag }}</div>
       </sc-if>
-      <h1 style="font-size:{{ h1Size }};line-height:1.2;color:#000000;font-weight:300;margin:0 0 14px;" data-lda-type="t01">{{ productName }}</h1>
-      <div style="font-size:22px;font-weight:500;color:#F65091;margin-bottom:18px;" data-lda-type="t05">{{ productPrice }}</div>
-      <p style="font-size:14px;color:#2B2420;font-weight:300;line-height:1.7;margin:0 0 24px;" data-lda-type="t05">{{ productDesc }}</p>
+      <h1 style="font-size:{{ h1Size }};line-height:1.2;color:#000000;font-weight:300;margin:0 0 14px;">{{ productName }}</h1>
+      <div style="font-size:22px;font-weight:500;color:#F65091;margin-bottom:18px;">{{ productPrice }}</div>
+      <p style="font-size:14px;color:#2B2420;font-weight:300;line-height:1.7;margin:0 0 24px;">{{ productDesc }}</p>
 
       <div style="margin-bottom:24px;">
-        <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8B795E;font-weight:600;margin-bottom:12px;" data-lda-type="t07">Personaliza tu pieza</div>
+        <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8B795E;font-weight:600;margin-bottom:12px;">Personaliza tu pieza</div>
         <div style="display:flex;flex-direction:column;gap:14px;">
           <div>
-            <label for="product-phrase" style="display:block;font-size:13px;color:#2B2420;font-weight:400;margin-bottom:8px;" data-lda-type="t05">Frase o texto</label>
-            <input id="product-phrase" type="text" name="phrase" maxlength="500" value="{{ phrase }}" onChange="{{ onPhraseChange }}" placeholder='"Te elijo hoy y siempre" — o la frase que prefieras' style="box-sizing:border-box;width:100%;min-width:0;border:1px solid #E5DDD0;border-radius:6px;padding:10px 14px;font-family:inherit;font-size:13px;font-weight:inherit;line-height:inherit;color:#8B795E;background:#FFFFFF;" data-lda-type="t05">
+            <label for="product-phrase" style="display:block;font-size:13px;color:#2B2420;font-weight:400;margin-bottom:8px;">Frase o texto</label>
+            <input id="product-phrase" type="text" name="phrase" maxlength="500" value="{{ phrase }}" onChange="{{ onPhraseChange }}" placeholder='"Te elijo hoy y siempre" — o la frase que prefieras' style="box-sizing:border-box;width:100%;min-width:0;border:1px solid #E5DDD0;border-radius:6px;padding:10px 14px;font-family:inherit;font-size:13px;font-weight:inherit;line-height:inherit;color:#8B795E;background:#FFFFFF;">
           </div>
           <div style="display:{{ colorDisplay }};">
-            <div style="font-size:13px;color:#2B2420;font-weight:400;margin-bottom:8px;" data-lda-type="t06">Color de base</div>
+            <div style="font-size:13px;color:#2B2420;font-weight:400;margin-bottom:8px;">Color de base</div>
             <sc-if value="{{ hasColors }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;gap:10px;">
               <sc-for list="{{ colors }}" as="c" hint-placeholder-count="3">
@@ -121,11 +121,11 @@ try{
             </sc-if>
           </div>
           <div style="display:{{ sizeDisplay }};">
-            <div style="font-size:13px;color:#2B2420;font-weight:400;margin-bottom:8px;" data-lda-type="t06">Tamaño</div>
+            <div style="font-size:13px;color:#2B2420;font-weight:400;margin-bottom:8px;">Tamaño</div>
             <sc-if value="{{ hasSizes }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <sc-for list="{{ sizes }}" as="s" hint-placeholder-count="3">
-                <button type="button" onClick="{{ s.onClick }}" aria-pressed="{{ s.selected }}" style="padding:8px 16px;border-radius:6px;border:1px solid {{ s.border }};font-family:inherit;line-height:inherit;font-size:13px;color:{{ s.color }};font-weight:{{ s.weight }};background:transparent;cursor:pointer;" data-lda-type="t06">{{ s.label }}</button>
+                <button type="button" onClick="{{ s.onClick }}" aria-pressed="{{ s.selected }}" style="padding:8px 16px;border-radius:6px;border:1px solid {{ s.border }};font-family:inherit;line-height:inherit;font-size:13px;color:{{ s.color }};font-weight:{{ s.weight }};background:transparent;cursor:pointer;">{{ s.label }}</button>
               </sc-for>
             </div>
             </sc-if>
@@ -135,7 +135,7 @@ try{
 
       <div style="display:grid;grid-template-columns:{{ infoCols }};gap:{{ infoGap }};margin-bottom:24px;min-width:0;">
         <div>
-          <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8B795E;font-weight:600;margin-bottom:10px;" data-lda-type="t07">Incluye</div>
+          <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8B795E;font-weight:600;margin-bottom:10px;">Incluye</div>
           <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px;">
             <sc-for list="{{ includes }}" as="i" hint-placeholder-count="3">
               <div style="display:flex;gap:8px;font-size:13px;color:#2B2420;font-weight:300;"><span style="color:#F65091;">✓</span>{{ i }}</div>
@@ -147,7 +147,7 @@ try{
           </div>
         </div>
         <div>
-          <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8B795E;font-weight:600;margin-bottom:10px;" data-lda-type="t07">No incluye</div>
+          <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8B795E;font-weight:600;margin-bottom:10px;">No incluye</div>
           <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px;">
             <sc-for list="{{ excludes }}" as="e" hint-placeholder-count="2">
               <div style="display:flex;gap:8px;font-size:13px;color:#8B795E;font-weight:300;"><span>✕</span>{{ e }}</div>
@@ -165,25 +165,25 @@ try{
       </div>
 
       <div style="display:flex;gap:{{ actionGap }};flex-wrap:{{ actionWrap }};align-items:stretch;flex-direction:{{ actionDir }};width:100%;">
-        <a href="{{ whatsappUrl }}" target="_blank" style="box-sizing:border-box;text-decoration:none;background:#F65091;color:#FFFFFF;padding:15px 22px;border-radius:6px;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .25s ease;width:{{ actionWidth }};text-align:center;" style-hover="transform:translateY(-3px);" data-lda-type="t07">
+        <a href="{{ whatsappUrl }}" target="_blank" style="box-sizing:border-box;text-decoration:none;background:#F65091;color:#FFFFFF;padding:15px 22px;border-radius:6px;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .25s ease;width:{{ actionWidth }};text-align:center;" style-hover="transform:translateY(-3px);">
           Pedir por WhatsApp
         </a>
-        <div title="Próximamente: pago en línea" style="box-sizing:border-box;padding:15px 22px;border-radius:6px;border:1px solid #E5DDD0;font-size:14px;font-weight:500;color:#B8ADA0;cursor:not-allowed;width:{{ actionWidth }};text-align:center;" data-lda-type="t05">Comprar — próximamente</div>
+        <div title="Próximamente: pago en línea" style="box-sizing:border-box;padding:15px 22px;border-radius:6px;border:1px solid #E5DDD0;font-size:14px;font-weight:500;color:#B8ADA0;cursor:not-allowed;width:{{ actionWidth }};text-align:center;">Comprar — próximamente</div>
       </div>
     </div>
 
   </div>
 
   <div style="max-width:1240px;margin:0 auto;padding:{{ relatedPad }};">
-    <div class="lda-editorial-heading" style="font-size:{{ h2Size }};line-height:1.25;color:#000;font-weight:400;margin-bottom:{{ h2Gap }};" data-lda-type="t02">También te podría <span class="lda-script-section" style="font-family:'Camelia Beauty',cursive;font-weight:400;font-size:1.55em;">gustar</span></div>
+    <div class="lda-editorial-heading" style="font-size:{{ h2Size }};line-height:1.25;color:#000;font-weight:400;margin-bottom:{{ h2Gap }};">También te podría <span class="lda-script-section" style="font-family:'Camelia Beauty',cursive;font-weight:400;font-size:1.55em;">gustar</span></div>
     <div class="lda-card-grid" style="display:grid;grid-template-columns:{{ relatedCols }};gap:{{ relatedGap }};min-width:0;">
       <sc-for list="{{ related }}" as="p" hint-placeholder-count="4">
         <div class="lda-motion-card" style="min-width:0;">
           <a href="{{ p.detailHref }}" style="display:block;aspect-ratio:4/5;border-radius:6px;background:#F3EEE4;margin-bottom:14px;overflow:hidden;text-decoration:none;">
             <image-slot cms-managed="true" id="pd-related-{{ p.id }}" shape="rect" fit="cover" srcset="{{ p.imageSrcset }}" sizes="(max-width:859px) 50vw, 300px" alt="{{ p.imageAlt }}" view-scale="{{ p.imageView.scale }}" view-x="{{ p.imageView.x }}" view-y="{{ p.imageView.y }}" style="width:100%;height:100%;" src="{{ p.imageUrl }}" placeholder="foto del producto"></image-slot>
           </a>
-          <a href="{{ p.detailHref }}" style="display:block;font-size:14px;font-weight:400;color:#000000;text-decoration:none;" data-lda-type="t05">{{ p.name }}</a>
-          <div style="font-size:13px;font-weight:500;color:#F65091;margin-top:4px;" data-lda-type="t05">{{ p.price }}</div>
+          <a href="{{ p.detailHref }}" style="display:block;font-size:14px;font-weight:400;color:#000000;text-decoration:none;">{{ p.name }}</a>
+          <div style="font-size:13px;font-weight:500;color:#F65091;margin-top:4px;">{{ p.price }}</div>
         </div>
       </sc-for>
     </div>
