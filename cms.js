@@ -393,16 +393,24 @@ async function verifyPublishedPage(pageId, data) {
 
 export async function savePageContent(pageId, data) {
   const safeData = sanitizePageContent(pageId, await draftFiles.prepare(data));
-  await publications.page(pageId, safeData);
-  await verifyPublishedPage(pageId, safeData);
+  if (!auth.currentUser || !safeData || !Object.keys(safeData).length) throw new Error('No hay contenido válido para publicar.');
+  const revision = crypto.randomUUID();
+  const payload = { ...safeData, cmsPublicationRevision: revision };
+  await publications.page(pageId, payload);
+  await verifyPublishedPage(pageId, payload);
+  return revision;
 }
 
 export async function saveShopContent(tienda, encargos) {
   const entries = [['tienda', tienda], ['encargos', encargos]];
   const prepared = await Promise.all(entries.map(async ([id, data]) =>
     [id, sanitizePageContent(id, await draftFiles.prepare(data))]));
-  await publications.pages(prepared);
-  await Promise.all(prepared.map(([id, data]) => verifyPublishedPage(id, data)));
+  if (!auth.currentUser || prepared.some(([, data]) => !Object.keys(data).length)) throw new Error('No hay contenido válido para publicar.');
+  const revision = crypto.randomUUID();
+  const payloads = prepared.map(([id, data]) => [id, { ...data, cmsPublicationRevision: revision }]);
+  await publications.pages(payloads);
+  await Promise.all(payloads.map(([id, data]) => verifyPublishedPage(id, data)));
+  return revision;
 }
 
 const ENTITY_TYPES = new Set([
