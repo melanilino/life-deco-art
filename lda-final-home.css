@@ -234,8 +234,48 @@ a.btn[href="/aprende"]:hover,.hero a.btn[href="/aprende"]:hover{background:var(-
 .lda-final-home .cmpw .note { pointer-events:none; }
 .lda-final-home .step .n { -webkit-text-stroke-color:var(--ink); }
 .lda-final-home .hero video { pointer-events:none; }
-.lda-final-home .about .ph { position:relative; }
 .lda-final-home .hero p { color:#fff; }
+.lda-final-home .hero .acts .line { color:#fff; }
+.lda-final-home .about {grid-template-columns:repeat(2,minmax(0,1fr))}
+.lda-final-home .learn .card {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.lda-final-home .about .ph > image-slot,
+.lda-final-home .learn .ph > image-slot {position:absolute;inset:0}
+.lda-final-home .about .ph {overflow:hidden}
+.lda-final-home .about .ph .note {right:clamp(16px,3vw,60px)}
+.lda-final-home .about .t {padding-inline:clamp(26px,4vw,70px)}
+.lda-final-home .learn .box {padding-inline:clamp(28px,4vw,60px)}
+.lda-final-home .learn dl {flex-wrap:wrap;gap:20px 32px}
+.lda-final-home .quote cite b {font:400 38px/1 var(--script);color:var(--pink);letter-spacing:0;text-transform:none}
+body #lda-whatsapp-fab-static:has(svg) {background:var(--ink)}
+body:has(.lda-final-home) footer {background:var(--ink)!important}
+body:has(.lda-final-home) .lda-footer-email,
+body:has(.lda-final-home) .lda-footer-submit {
+  background:transparent!important;color:#fff!important;border:0!important;
+  border-bottom:1px solid #888!important;border-radius:0!important;
+}
+body:has(.lda-final-home) .lda-footer-submit {text-transform:uppercase;letter-spacing:.18em;font-size:11px!important}
+body:has(.lda-final-home) .lda-footer-email:focus-visible,
+body:has(.lda-final-home) .lda-footer-submit:focus-visible {outline:2px solid #fff!important;outline-offset:3px}
+@media (min-width:901px) {
+  html body.lda-public-editorial #lda-static-nav {
+    padding-inline:max(48px,calc((100% - 1240px) / 2 + 48px));
+  }
+  html body.lda-public-editorial #lda-static-nav .lda-desktop {gap:34px}
+  html body.lda-public-editorial #lda-static-nav .lda-desktop .lda-link,
+  html body.lda-public-editorial #lda-static-nav .lda-desktop .lda-nav-order {
+    font-size:11px!important;letter-spacing:.22em!important;text-transform:uppercase!important;
+  }
+  html body.lda-public-editorial #lda-static-nav .lda-desktop .lda-nav-order {
+    padding:0!important;border:0!important;border-radius:0!important;
+    text-decoration:underline;text-underline-offset:8px;
+  }
+}
+@media (min-width:901px) and (max-width:1100px) {
+  html body.lda-public-editorial #lda-static-nav .lda-desktop {gap:18px}
+}
+@media (max-width:900px) {
+  .lda-final-home .about,.lda-final-home .learn .card {grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width:520px) {
   .lda-final-home .hero h1 { font-size:clamp(36px,11vw,54px); }
   .lda-final-home .big,.lda-final-home .close h2 { font-size:clamp(32px,10vw,48px); }
