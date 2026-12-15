@@ -40,7 +40,7 @@ a.btn[href="/aprende"]:hover,.hero a.btn[href="/aprende"]:hover{background:var(-
 .hero .in .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
 .hero h1{font:200 clamp(60px,8vw,128px)/.95 var(--sans);letter-spacing:-.045em}
 @media (min-width:901px){.hero h1{white-space:nowrap}}
-.hero h1 .script{font-size:1.32em;line-height:0;color:#fff}
+.hero h1 .script{font-size:1.48em;line-height:0;color:#fff}
 .hero p{font-size:16px;font-weight:400;max-width:360px;margin-bottom:26px}
 .hero .lab{margin-bottom:24px;color:rgba(255,255,255,.9)}
 .hero .acts{display:flex;gap:26px;align-items:center}
@@ -275,6 +275,22 @@ html body.lda-home-at-top:has(.lda-final-home) #lda-static-nav .lda-desktop a.ld
   color:#fff!important;
 }
 @media (min-width:901px) {
+  html body.lda-public-editorial:has(.lda-final-home) #lda-static-nav .lda-desktop a.lda-link {
+    color:#161616!important;text-decoration:none!important;transition:none!important;
+  }
+  html body.lda-public-editorial.lda-home-at-top:has(.lda-final-home) #lda-static-nav .lda-desktop a.lda-link {
+    color:#fff!important;
+  }
+  html body.lda-public-editorial:has(.lda-final-home) #lda-static-nav .lda-desktop a.lda-link .lda-underline-label {
+    color:inherit!important;text-decoration:none!important;
+  }
+  html body.lda-public-editorial:has(.lda-final-home) #lda-static-nav .lda-desktop a.lda-link:focus-visible {
+    outline:1px solid currentColor;outline-offset:4px;
+  }
+  html body.lda-public-editorial:has(.lda-final-home) #lda-static-nav .lda-desktop a.lda-link::after,
+  html body.lda-public-editorial:has(.lda-final-home) #lda-static-nav .lda-desktop a.lda-link .lda-underline-label::after {
+    content:none!important;
+  }
   html body.lda-public-editorial #lda-static-nav {
     padding-inline:max(48px,calc((100% - 1240px) / 2 + 48px));
   }
