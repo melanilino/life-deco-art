@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://lifedecoart.com/">
@@ -244,8 +245,8 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-title {margin-bottom:14
   html body.lda-public-editorial #dc-root .lda-closing-cta-text {font-size:15px!important}
 }
 </style>
-<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261206-form-buttons">
-<link rel="stylesheet" href="/lda-final-home.css?v=20261215-hero-align">
+<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261215-approved">
+<link rel="stylesheet" href="/lda-final-home.css?v=20261215-approved">
 </head>
 <body class="lda-home-nav-overlay lda-home-at-top lda-public-editorial">
 <div id="dc-boot-fallback" aria-hidden="true">
@@ -450,12 +451,12 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-title {margin-bottom:14
       <div class="cmp" id="cmp">
         <img src="{{ cwCompareBeforeUrl }}" alt="Boceto">
         <img class="after" src="{{ cwCompareAfterUrl }}" alt="Pieza terminada">
-        <span class="bar"></span><span class="knob">‹ ›</span>
+        <span class="bar"></span><span class="knob" aria-hidden="true"><svg viewBox="0 0 28 20" width="27" height="20" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4 10l5 5M19 5l5 5-5 5"/></svg></span>
         <span class="t l">Boceto</span><span class="t r">Pieza terminada</span>
         <input type="range" min="0" max="100" value="50" aria-label="Comparar boceto y pieza terminada">
       </div>
       <div class="note l">primero, el boceto<svg viewBox="0 0 70 40"><path d="M4 4 C 20 30, 45 34, 62 30"/><path d="M54 24 L62 30 L54 35"/></svg></div>
-      <div class="note r"><svg viewBox="0 0 70 40"><path d="M4 4 C 20 30, 45 34, 62 30"/><path d="M54 24 L62 30 L54 35"/></svg>y luego, la pieza</div>
+      <div class="note r"><svg viewBox="0 0 70 40" aria-hidden="true"><path d="M68 36 C 56 13, 35 5, 4 8"/><path d="M14 2 L4 8 L13 15"/></svg>y luego, la pieza</div>
     </div>
   </div>
 </section>
@@ -464,14 +465,14 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-title {margin-bottom:14
   <div class="wrap rv">
     <svg class="qm" viewBox="0 0 44 40" aria-hidden="true"><path d="M11 3a7.5 7.5 0 0 1 7.5 7.5c0 8-3.5 18-6.5 26h-2c-3-8-6.5-18-6.5-26A7.5 7.5 0 0 1 11 3z"/><path d="M33 3a7.5 7.5 0 0 1 7.5 7.5c0 8-3.5 18-6.5 26h-2c-3-8-6.5-18-6.5-26A7.5 7.5 0 0 1 33 3z"/></svg>
     <blockquote>{{ testimonialQuote }}</blockquote>
-    <cite><b class="quote-signature">{{ testimonialAuthor }}</b><sc-if value="{{ testimonialDetail }}"><i aria-hidden="true">-</i><span>{{ testimonialDetail }}</span></sc-if></cite>
+    <cite><b class="quote-signature">{{ testimonialAuthor }}</b><sc-if value="{{ testimonialDetail }}"><i aria-hidden="true">-</i><span class="quote-detail">{{ testimonialDetail }}</span></sc-if></cite>
   </div>
 </section>
 
 <section class="shop">
   <div class="wrap">
     <div class="top rv">
-      <div><span class="lab">Del estudio</span><h2 class="big">Piezas recientes</h2></div>
+      <div><span class="lab">Del estudio</span><h2 class="big">Piezas <span class="script">recientes</span></h2></div>
       <div class="note">recién salidas del taller<svg viewBox="0 0 70 40"><path d="M4 4 C 20 30, 45 34, 62 30"/><path d="M54 24 L62 30 L54 35"/></svg></div>
       <a href="/tienda" class="line">Ver la tienda</a>
     </div>
@@ -482,7 +483,7 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-title {margin-bottom:14
             <image-slot cms-managed="true" id="{{ piece.imageId }}" shape="rect" fit="cover" view-scale="{{ piece.imageView.scale }}" view-x="{{ piece.imageView.x }}" view-y="{{ piece.imageView.y }}" style="width:100%;height:100%;display:block;" src="{{ piece.imageUrl }}" placeholder="{{ piece.placeholder }}"></image-slot>
             <sc-if value="{{ piece.hasTag }}"><span class="lbl">{{ piece.tag }}</span></sc-if>
           </div>
-          <h3>{{ piece.name }}</h3><div class="price">{{ piece.price }}</div>
+          <h3>{{ piece.name }}</h3><div class="{{ piece.priceClass }}">{{ piece.price }}</div>
         </a>
       </sc-for>
     </div>
@@ -749,7 +750,8 @@ class Component extends DCLogic {
     const selectedIds = (c.recentProductIds && c.recentProductIds.length === 4) ? c.recentProductIds : defaultIds;
     const recentProducts = selectedIds.map((id, index) => {
       const product = this.state.tiendaProducts[id] || fallbackProducts[id] || fallbackProducts[defaultIds[index]];
-      return { ...product, imageView: itemImageView(product.imageAdjustments && product.imageAdjustments.imageUrl), href: '/tienda/producto?id=' + encodeURIComponent(product.id), imageId: 'inicio-pieza-' + (index + 1), placeholder: 'foto: ' + product.name, hasTag: !!product.tag };
+      const priceClass = /^próximamente$/i.test(String(product.price ?? '').trim()) ? 'price s' : 'price';
+      return { ...product, priceClass, imageView: itemImageView(product.imageAdjustments && product.imageAdjustments.imageUrl), href: '/tienda/producto?id=' + encodeURIComponent(product.id), imageId: 'inicio-pieza-' + (index + 1), placeholder: 'foto: ' + product.name, hasTag: !!product.tag };
     });
     const aprende = this.state.aprendeContent || {};
     const spotlightType = c.spotlightDestinationType || 'section';
@@ -974,6 +976,46 @@ class Component extends DCLogic {
 <script>
 (() => {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const sliderSelector = '.lda-final-home .cmp input[type="range"]';
+  let activePointer = null;
+
+  function updateComparison(event) {
+    const slider = event.target;
+    const comparison = slider.closest('.cmp');
+    const bounds = comparison.getBoundingClientRect();
+    const percent = (event.clientX - bounds.left) / bounds.width * 100;
+    slider.value = Math.round(Math.max(0, Math.min(100, percent)));
+    comparison.style.setProperty('--s', slider.value + '%');
+  }
+
+  document.addEventListener('pointerdown', event => {
+    if (!event.target.matches?.(sliderSelector) || event.button !== 0 || activePointer !== null) return;
+    event.preventDefault();
+    activePointer = event.pointerId;
+    event.target.focus({ preventScroll:true });
+    event.target.setPointerCapture(event.pointerId);
+    updateComparison(event);
+  });
+  document.addEventListener('pointermove', event => {
+    if (event.pointerId === activePointer && event.target.matches?.(sliderSelector)) updateComparison(event);
+  });
+  document.addEventListener('lostpointercapture', event => {
+    if (event.pointerId === activePointer) activePointer = null;
+  });
+  document.addEventListener('input', event => {
+    if (event.target.matches?.(sliderSelector)) event.target.closest('.cmp').style.setProperty('--s', event.target.value + '%');
+  });
+  document.addEventListener('keydown', event => {
+    const slider = event.target;
+    if (!slider.matches?.(sliderSelector)) return;
+    const values = { ArrowLeft: Number(slider.value) - 1, ArrowDown: Number(slider.value) - 1,
+      ArrowRight: Number(slider.value) + 1, ArrowUp: Number(slider.value) + 1, Home: 0, End: 100 };
+    if (!Object.hasOwn(values, event.key)) return;
+    event.preventDefault();
+    slider.value = values[event.key];
+    slider.dispatchEvent(new Event('input', { bubbles:true }));
+  }, true);
+
   const mount = () => {
     const comparison = document.querySelector('.lda-final-home .cmp');
     const slider = comparison?.querySelector('input[type="range"]');
@@ -993,8 +1035,8 @@ class Component extends DCLogic {
         observer.disconnect();
         if (used || reduceMotion.matches) return;
         const start = performance.now();
-        const points = [50,22,78,50];
-        const duration = 900;
+        const points = [50,42,58,50];
+        const duration = 480;
         function tick(now) {
           if (used || reduceMotion.matches) { render(slider.value); return; }
           const progress = (now - start) / duration;
