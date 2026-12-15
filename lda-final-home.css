@@ -95,7 +95,7 @@ a.btn[href="/aprende"]:hover,.hero a.btn[href="/aprende"]:hover{background:var(-
 .process .head{max-width:980px;margin-bottom:80px}
 .process .head .lab{display:block;margin-bottom:26px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-.step .n{font:200 110px/1 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--ink);transition:color .3s}
+.step .n{font:200 110px/1 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--ink);transition:color .3s,-webkit-text-stroke-color .3s}
 .step:hover .n{color:var(--cyan);-webkit-text-stroke-color:var(--cyan)}
 .step h3{font:400 13px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:24px 0 12px;padding-top:20px;border-top:1px solid var(--ink)}
 .step p{font-size:14px;color:#4b4642}
@@ -238,7 +238,6 @@ a.btn[href="/aprende"]:hover,.hero a.btn[href="/aprende"]:hover{background:var(-
 .lda-final-home .cmp input { touch-action:pan-y; }
 .lda-final-home .cmp:focus-within .knob { outline:2px solid #161616; outline-offset:3px; }
 .lda-final-home .cmpw .note { pointer-events:none; }
-.lda-final-home .step .n { -webkit-text-stroke-color:var(--ink); }
 .lda-final-home .hero video { pointer-events:none; }
 .lda-final-home .hero p { color:#fff; }
 .lda-final-home .hero .acts .line { color:#fff; }
@@ -251,15 +250,22 @@ a.btn[href="/aprende"]:hover,.hero a.btn[href="/aprende"]:hover{background:var(-
 .lda-final-home .about .t {padding-inline:clamp(26px,4vw,70px)}
 .lda-final-home .learn .box {padding-inline:clamp(28px,4vw,60px)}
 .lda-final-home .learn dl {flex-wrap:wrap;gap:20px 32px}
-.lda-final-home .quote cite b {font:400 38px/1 var(--script);color:var(--pink);letter-spacing:0;text-transform:none}
+.lda-final-home .quote cite .quote-signature {
+  font:400 38px/1 'Camelia Beauty',cursive!important;
+  color:var(--pink)!important;letter-spacing:0!important;text-transform:none!important;
+}
 body #lda-whatsapp-fab-static:has(svg) {background:var(--ink)}
 body:has(.lda-final-home) footer {background:var(--ink)!important}
-body:has(.lda-final-home) .lda-footer-email,
-body:has(.lda-final-home) .lda-footer-submit {
-  background:transparent!important;color:#fff!important;border:0!important;
-  border-bottom:1px solid #888!important;border-radius:0!important;
+body:has(.lda-final-home) .lda-footer-news-form {
+  flex-wrap:nowrap!important;gap:0!important;border-bottom:1px solid rgba(255,255,255,.5);
 }
-body:has(.lda-final-home) .lda-footer-submit {text-transform:uppercase;letter-spacing:.18em;font-size:11px!important}
+body:has(.lda-final-home) .lda-footer-news-form :is(.lda-footer-email,.lda-footer-submit) {
+  background:transparent!important;color:#fff!important;border:0!important;
+  border-radius:0!important;min-height:44px;padding:0!important;transform:none!important;
+}
+body:has(.lda-final-home) .lda-footer-news-form .lda-footer-email {font:300 14px var(--sans)!important}
+body:has(.lda-final-home) .lda-footer-news-form .lda-footer-email::placeholder {color:rgba(255,255,255,.65)}
+body:has(.lda-final-home) .lda-footer-news-form .lda-footer-submit {padding-inline:12px!important;text-transform:uppercase;letter-spacing:.2em;font:500 11px var(--sans)!important}
 body:has(.lda-final-home) .lda-footer-email:focus-visible,
 body:has(.lda-final-home) .lda-footer-submit:focus-visible {outline:2px solid #fff!important;outline-offset:3px}
 html body.lda-public-editorial:has(.lda-final-home) #lda-static-nav a.lda-nav-order:hover {
@@ -273,13 +279,13 @@ html body.lda-home-at-top:has(.lda-final-home) #lda-static-nav .lda-desktop a.ld
     padding-inline:max(48px,calc((100% - 1240px) / 2 + 48px));
   }
   html body.lda-public-editorial #lda-static-nav .lda-desktop {gap:34px}
-  html body.lda-public-editorial #lda-static-nav .lda-desktop .lda-link,
-  html body.lda-public-editorial #lda-static-nav .lda-desktop .lda-nav-order {
+  html body.lda-public-editorial:has(.lda-final-home) #lda-static-nav .lda-desktop a:is(.lda-link,.lda-nav-order),
+  html body.lda-public-editorial:has(.lda-final-home) #lda-static-nav .lda-desktop .lda-underline-label {
     font-size:11px!important;letter-spacing:.22em!important;text-transform:uppercase!important;
   }
-  html body.lda-public-editorial #lda-static-nav .lda-desktop .lda-nav-order {
+  html body.lda-public-editorial:has(.lda-final-home) #lda-static-nav .lda-desktop a.lda-nav-order {
     padding:0!important;border:0!important;border-radius:0!important;
-    text-decoration:underline;text-underline-offset:8px;
+    text-decoration:underline!important;text-underline-offset:8px;
   }
 }
 @media (min-width:901px) and (max-width:1100px) {
