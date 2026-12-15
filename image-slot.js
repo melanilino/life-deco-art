@@ -428,7 +428,7 @@
 
   class ImageSlot extends HTMLElement {
     static get observedAttributes() {
-      return ['shape', 'radius', 'mask', 'fit', 'placeholder', 'src', 'srcset', 'sizes', 'alt', 'priority', 'id', 'credit', 'credit-href', 'view-scale', 'view-x', 'view-y', 'frame-editor'];
+      return ['cms-managed', 'shape', 'radius', 'mask', 'fit', 'placeholder', 'src', 'srcset', 'sizes', 'alt', 'priority', 'id', 'credit', 'credit-href', 'view-scale', 'view-x', 'view-y', 'frame-editor'];
     }
 
     /** Duplicate-slide hook (called by deck-stage, see its
@@ -1091,11 +1091,14 @@
       // engine resolves the real value (or CMS data arrives). Never treat
       // that literal placeholder text as a URL to fetch.
       if (/^\{\{.*\}\}$/.test(srcAttr.trim())) srcAttr = '';
+      // Published CMS URLs take precedence over legacy design-sidecar images.
+      // The design editor keeps its original drag/drop behavior.
+      if (this.hasAttribute('cms-managed') || (srcAttr && !(window.omelette && window.omelette.writeFile))) stored = null;
       this._userUrl = (stored && stored.u) || null;
       const url = this._userUrl || srcAttr;
       const alt = this.getAttribute('alt') || this.getAttribute('placeholder') || '';
       const priority = (this.getAttribute('priority') || '').toLowerCase() === 'high';
-      const srcset = this.getAttribute('srcset') || '';
+      const srcset = srcAttr ? (this.getAttribute('srcset') || '') : '';
       const sizes = this.getAttribute('sizes') || '';
       this._img.alt = alt;
       this._img.loading = priority ? 'eager' : 'lazy';

@@ -223,6 +223,7 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-text {
 html body.lda-public-editorial #dc-root .lda-services-editorial {padding-block:96px 100px}
 html body.lda-public-editorial #dc-root .lda-services-editorial-grid {row-gap:48px;padding-top:48px}
 html body.lda-public-editorial #dc-root .lda-service-caption h3 {font-size:clamp(24px,2.4vw,30px);font-weight:200;letter-spacing:-.02em}
+@media(min-width:860px){html body.lda-public-editorial #dc-root .lda-service-caption h3 {font-weight:300;}}
 html body.lda-public-editorial #dc-root .lda-service-caption p {font-size:14px;line-height:1.65}
 html body.lda-public-editorial #dc-root .lda-editorial-quote {font-size:clamp(26px,3.4vw,44px)!important;line-height:1.3!important}
 html body.lda-public-editorial #dc-root .lda-editorial-quote-author {font-size:11px!important;letter-spacing:.24em!important;font-weight:400!important}
@@ -268,7 +269,7 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-title {margin-bottom:14
 <a id="lda-whatsapp-fab-static" href="https://wa.me/18495390410" target="_blank" rel="noopener" title="Escríbenos por WhatsApp" aria-label="Escríbenos por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.62 1.44 5.15L2 22l5.13-1.5a9.8 9.8 0 0 0 4.91 1.32h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.51 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 1.98.88 2.12.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.05.17-.17.71-.83.9-1.11.19-.29.38-.24.63-.15.26.1 1.65.78 1.93.92.29.15.48.22.55.34.07.13.07.72-.17 1.4z"></path></svg></a>
 <x-dc>
 <helmet>
-<script src="./image-slot.js?v=20260831touch1" defer></script>
+<script src="./image-slot.js?v=20261206cmsmedia3" defer></script>
 <style>
   html, body { margin: 0; max-width: 100%; overflow-x: clip; }
   body { background: #FFFFFF; }
@@ -416,7 +417,7 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-title {margin-bottom:14
 
 <section class="about">
   <div class="ph">
-    <image-slot id="inicio-melani" shape="rect" fit="cover" alt="{{ melaniPhotoAlt }}" srcset="{{ melaniPhotoSrcset }}" sizes="50vw" view-scale="{{ melaniPhotoScale }}" view-x="{{ melaniPhotoX }}" view-y="{{ melaniPhotoY }}" style="width:100%;height:100%;" src="{{ melaniPhotoUrl }}" placeholder="foto: Melani en su estudio, trabajando"></image-slot>
+    <image-slot cms-managed="true" id="inicio-melani" shape="rect" fit="cover" alt="{{ melaniPhotoAlt }}" srcset="{{ melaniPhotoSrcset }}" sizes="50vw" view-scale="{{ melaniPhotoScale }}" view-x="{{ melaniPhotoX }}" view-y="{{ melaniPhotoY }}" style="width:100%;height:100%;" src="{{ melaniPhotoUrl }}" placeholder="foto: Melani en su estudio, trabajando"></image-slot>
     <div class="note">¡hola!<svg viewBox="0 0 70 40"><path d="M4 4 C 20 30, 45 34, 62 30"/><path d="M54 24 L62 30 L54 35"/></svg></div>
   </div>
   <div class="t rv">
@@ -430,10 +431,10 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-title {margin-bottom:14
 <section class="services">
   <div class="wrap">
     <div class="head rv"><span class="lab">Servicios</span><h2 class="big">En qué puedo <span class="script">ayudarte</span></h2></div>
-    <a class="row rv" href="/servicios/personalizados"><div class="ph"><image-slot id="serv-personalizados" shape="rect" alt="{{ servPersonalizadosAlt }}" srcset="{{ servPersonalizadosSrcset }}" sizes="(max-width:859px) 100vw, 50vw" view-scale="{{ servPersonalizadosScale }}" view-x="{{ servPersonalizadosX }}" view-y="{{ servPersonalizadosY }}" style="width:100%;height:100%;display:block;" src="{{ servPersonalizadosUrl }}" placeholder="Personalizados"></image-slot></div><div><span class="n">uno</span><h3>Personalizados</h3><p>Cuadros, bandejas y regalos con tu nombre, frase o fecha especial.</p></div></a>
-    <a class="row rv" href="/servicios/rotulacion"><div class="ph"><image-slot id="serv-rotulacion" shape="rect" alt="{{ servRotulacionAlt }}" srcset="{{ servRotulacionSrcset }}" sizes="(max-width:859px) 100vw, 50vw" view-scale="{{ servRotulacionScale }}" view-x="{{ servRotulacionX }}" view-y="{{ servRotulacionY }}" style="width:100%;height:100%;display:block;" src="{{ servRotulacionUrl }}" placeholder="Rotulación"></image-slot></div><div><span class="n">dos</span><h3>Rotulación</h3><p>Letras y señalización a mano para vitrinas y oficinas.</p></div></a>
-    <a class="row rv" href="/servicios/packaging"><div class="ph"><image-slot id="serv-packaging" shape="rect" fit="cover" alt="{{ servPackagingAlt }}" srcset="{{ servPackagingSrcset }}" sizes="(max-width:859px) 100vw, 50vw" view-scale="{{ servPackagingScale }}" view-x="{{ servPackagingX }}" view-y="{{ servPackagingY }}" style="width:100%;height:100%;display:block;" src="{{ servPackagingUrl }}" placeholder="Packaging"></image-slot></div><div><span class="n">tres</span><h3>Packaging</h3><p>Empaques y etiquetas con lettering personalizado para tu marca.</p></div></a>
-    <a class="row rv" href="/servicios/souvenirs"><div class="ph"><image-slot id="serv-souvenirs" shape="rect" alt="{{ servSouvenirsAlt }}" srcset="{{ servSouvenirsSrcset }}" sizes="(max-width:859px) 100vw, 50vw" view-scale="{{ servSouvenirsScale }}" view-x="{{ servSouvenirsX }}" view-y="{{ servSouvenirsY }}" style="width:100%;height:100%;display:block;" src="{{ servSouvenirsUrl }}" placeholder="Souvenirs"></image-slot></div><div><span class="n">cuatro</span><h3>Souvenirs</h3><p>Detalles personalizados para bodas y celebraciones.</p></div></a>  </div>
+    <a class="row rv" href="/servicios/personalizados"><div class="ph"><image-slot cms-managed="true" id="serv-personalizados" shape="rect" alt="{{ servPersonalizadosAlt }}" srcset="{{ servPersonalizadosSrcset }}" sizes="(max-width:859px) 100vw, 50vw" view-scale="{{ servPersonalizadosScale }}" view-x="{{ servPersonalizadosX }}" view-y="{{ servPersonalizadosY }}" style="width:100%;height:100%;display:block;" src="{{ servPersonalizadosUrl }}" placeholder="Personalizados"></image-slot></div><div><span class="n">uno</span><h3>Personalizados</h3><p>Cuadros, bandejas y regalos con tu nombre, frase o fecha especial.</p></div></a>
+    <a class="row rv" href="/servicios/rotulacion"><div class="ph"><image-slot cms-managed="true" id="serv-rotulacion" shape="rect" alt="{{ servRotulacionAlt }}" srcset="{{ servRotulacionSrcset }}" sizes="(max-width:859px) 100vw, 50vw" view-scale="{{ servRotulacionScale }}" view-x="{{ servRotulacionX }}" view-y="{{ servRotulacionY }}" style="width:100%;height:100%;display:block;" src="{{ servRotulacionUrl }}" placeholder="Rotulación"></image-slot></div><div><span class="n">dos</span><h3>Rotulación</h3><p>Letras y señalización a mano para vitrinas y oficinas.</p></div></a>
+    <a class="row rv" href="/servicios/packaging"><div class="ph"><image-slot cms-managed="true" id="serv-packaging" shape="rect" fit="cover" alt="{{ servPackagingAlt }}" srcset="{{ servPackagingSrcset }}" sizes="(max-width:859px) 100vw, 50vw" view-scale="{{ servPackagingScale }}" view-x="{{ servPackagingX }}" view-y="{{ servPackagingY }}" style="width:100%;height:100%;display:block;" src="{{ servPackagingUrl }}" placeholder="Packaging"></image-slot></div><div><span class="n">tres</span><h3>Packaging</h3><p>Empaques y etiquetas con lettering personalizado para tu marca.</p></div></a>
+    <a class="row rv" href="/servicios/souvenirs"><div class="ph"><image-slot cms-managed="true" id="serv-souvenirs" shape="rect" alt="{{ servSouvenirsAlt }}" srcset="{{ servSouvenirsSrcset }}" sizes="(max-width:859px) 100vw, 50vw" view-scale="{{ servSouvenirsScale }}" view-x="{{ servSouvenirsX }}" view-y="{{ servSouvenirsY }}" style="width:100%;height:100%;display:block;" src="{{ servSouvenirsUrl }}" placeholder="Souvenirs"></image-slot></div><div><span class="n">cuatro</span><h3>Souvenirs</h3><p>Detalles personalizados para bodas y celebraciones.</p></div></a>  </div>
 </section>
 
 <section class="process">
@@ -478,7 +479,7 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-title {margin-bottom:14
       <sc-for list="{{ recentProducts }}" as="piece" hint-placeholder-count="4">
         <a class="item rv" href="{{ piece.href }}">
           <div class="ph">
-            <image-slot id="{{ piece.imageId }}" shape="rect" fit="cover" view-scale="{{ piece.imageView.scale }}" view-x="{{ piece.imageView.x }}" view-y="{{ piece.imageView.y }}" style="width:100%;height:100%;display:block;" src="{{ piece.imageUrl }}" placeholder="{{ piece.placeholder }}"></image-slot>
+            <image-slot cms-managed="true" id="{{ piece.imageId }}" shape="rect" fit="cover" view-scale="{{ piece.imageView.scale }}" view-x="{{ piece.imageView.x }}" view-y="{{ piece.imageView.y }}" style="width:100%;height:100%;display:block;" src="{{ piece.imageUrl }}" placeholder="{{ piece.placeholder }}"></image-slot>
             <sc-if value="{{ piece.hasTag }}"><span class="lbl">{{ piece.tag }}</span></sc-if>
           </div>
           <h3>{{ piece.name }}</h3><div class="price">{{ piece.price }}</div>
@@ -501,7 +502,7 @@ html body.lda-public-editorial #dc-root .lda-closing-cta-title {margin-bottom:14
     </dl>
     <a href="{{ spotlightHref }}" class="btn">{{ spotlightButtonLabel }}</a>
   </div>
-  <div class="ph"><image-slot id="inicio-curso-spotlight" shape="rect" fit="cover" alt="{{ spotlightImageAlt }}" view-scale="{{ spotlightImageScale }}" view-x="{{ spotlightImageX }}" view-y="{{ spotlightImageY }}" style="display:block;width:100%;height:100%;" src="{{ spotlightImageUrl }}" placeholder="foto: anuncio destacado de Aprende"></image-slot>
+  <div class="ph"><image-slot cms-managed="true" id="inicio-curso-spotlight" shape="rect" fit="cover" alt="{{ spotlightImageAlt }}" view-scale="{{ spotlightImageScale }}" view-x="{{ spotlightImageX }}" view-y="{{ spotlightImageY }}" style="display:block;width:100%;height:100%;" src="{{ spotlightImageUrl }}" placeholder="foto: anuncio destacado de Aprende"></image-slot>
     <div class="note"><svg viewBox="0 0 70 40"><path d="M4 4 C 20 30, 45 34, 62 30"/><path d="M54 24 L62 30 L54 35"/></svg>¡te espero!</div>
   </div>
   </div></div>
@@ -533,18 +534,21 @@ class Component extends DCLogic {
       const cms = await import('./cms.js');
       const cached = cms.getCachedPageContent('inicio');
       if (cached) this.setState({ content: cached });
-      const [data, tiendaData, aprendeData] = await Promise.all([
+      const [inicio, tienda, aprende] = await Promise.allSettled([
         cms.getPageContent('inicio'),
         cms.getPageContent('tienda'),
         cms.getPageContent('aprende')
       ]);
-      this.setState({ content: data, aprendeContent: aprendeData || {} });
-      if (tiendaData && tiendaData.products) {
+      if (inicio.status === 'fulfilled') this.setState({ content: inicio.value });
+      else console.warn('No se pudo cargar el contenido publicado de Inicio.', inicio.reason);
+      if (aprende.status === 'fulfilled') this.setState({ aprendeContent: aprende.value || {} });
+      else console.warn('No se pudo cargar el contenido publicado de Aprende.', aprende.reason);
+      if (tienda.status === 'fulfilled' && Array.isArray(tienda.value?.products)) {
         const map = {};
-        tiendaData.products.forEach((p) => { map[p.id] = p; });
+        tienda.value.products.forEach((p) => { map[p.id] = p; });
         this.setState({ tiendaProducts: map });
-      }
-    } catch (e) {}
+      } else if (tienda.status === 'rejected') console.warn('No se pudo cargar el contenido publicado de Tienda.', tienda.reason);
+    } catch (e) { console.warn('No se pudo inicializar el contenido de Inicio.', e); }
   }
   releaseBootBackdrop = () => {
     const backdrop = document.getElementById('dc-boot-fallback');
@@ -852,10 +856,10 @@ class Component extends DCLogic {
       ctaBottomPad: m ? '60px' : '80px',
       ctaBoxHeight: m ? '312px' : '356px',
       gapPx: gap + 'px',
-      heroTitlePre: m ? 'La evolución de' : (c.heroTitlePre ?? 'La evolución de una'),
+      heroTitlePre: m && (c.heroTitlePre ?? 'La evolución de una') === 'La evolución de una' ? 'La evolución de' : (c.heroTitlePre ?? 'La evolución de una'),
+      heroTitleMobileUna: m && (c.heroTitlePre ?? 'La evolución de una') === 'La evolución de una' ? 'una ' : '',
       heroEditorialLead: (c.heroTitlePre ?? 'La evolución de una').replace(/ de una$/i, ''),
       heroEditorialBridge: / de una$/i.test(c.heroTitlePre ?? 'La evolución de una') ? 'de una ' : '',
-      heroTitleMobileUna: m ? 'una ' : '',
       heroTitleCursive: c.heroTitleCursive ?? 'idea',
       heroSubtitle: String(c.heroSubtitle ?? 'Convierto momentos importantes: una boda, un cumpleaños, un "gracias", en piezas atemporales.').replace(/un (["“]gracias["”])/i, 'un\u00A0$1'),
       testimonialQuote: c.testimonialQuote ?? '"La bandeja quedó preciosa, mi mamá lloró al verla."',
