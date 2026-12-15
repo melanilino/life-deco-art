@@ -81,7 +81,7 @@ a.btn[href="/aprende"]:hover,.hero a.btn[href="/aprende"]:hover{background:var(-
 .row .ph{aspect-ratio:5/4;overflow:hidden;background:var(--cream)}
 .row > div:not(.ph){min-width:0;text-align:center}
 .row .n{font-family:var(--script);color:var(--pink);font-size:46px;line-height:1}
-.row h3{font:200 clamp(40px,4vw,60px)/1 var(--sans);letter-spacing:-.035em;margin:10px 0 16px}
+.services .row h3{color:var(--ink);font:200 clamp(40px,4vw,60px)/1 var(--sans);letter-spacing:-.035em;margin:10px 0 16px}
 .row p{color:#4b4642;max-width:360px;margin:0 auto}
 .services .ph:has(#serv-personalizados[data-filled]){background:#fff}
 .services #serv-personalizados[data-filled]{--image-slot-empty-background:#fff;clip-path:inset(2px)}
