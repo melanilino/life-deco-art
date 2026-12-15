@@ -66,7 +66,7 @@ a.btn[href="/aprende"]:hover,.hero a.btn[href="/aprende"]:hover{background:var(-
 .about .ph{position:relative;min-height:760px;background:#fff}
 .about .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .about .ph .note{right:60px;top:110px}
-.about .ph .note svg{transform:rotate(70deg);margin:2px 0 0 0}
+.about .ph .note svg{transform:rotate(145deg);margin:12px 0 0 0}
 .about .t{display:flex;flex-direction:column;justify-content:center;padding:100px max(48px,calc((100vw - 1240px)/2 + 48px)) 100px 90px}
 .about .lab{margin-bottom:30px}
 .about p{max-width:440px;margin:34px 0 40px;font-size:16px;color:#3b3734}
