@@ -109,3 +109,43 @@ html body.lda-public-editorial #dc-root :is(form[aria-label="Formulario de conta
 
 /* Radio común de acciones rectangulares, sin tocar imágenes, círculos o tarjetas. */
 html body.lda-public-editorial #dc-root :is(.lda-closing-cta-primary,.lda-footer-submit,.lda-footer-social a,button[type="submit"],a.lda-order-send,a.lda-rect-action,button.lda-rect-action,a[style*="text-decoration"][style*="padding:"][style*="border-radius:4px"],a[style*="text-decoration"][style*="padding:"][style*="border-radius: 4px"],a[style*="text-decoration"][style*="padding:"][style*="border-radius:6px"],a[style*="text-decoration"][style*="padding:"][style*="border-radius: 6px"],button[style*="border-radius:4px"],button[style*="border-radius: 4px"],button[style*="border-radius:6px"],button[style*="border-radius: 6px"],a[href="#"][style*="border-radius:4px"]) {border-radius:var(--lda-rect-button-radius)!important;}
+
+/* Navegación y botones editoriales de la web pública. */
+:root {
+  --lda-editorial-underline-position: calc(50% + 12px);
+}
+
+@media (min-width:901px) {
+  html body.lda-public-editorial :is(#lda-static-nav,#lda-nav) {
+    padding-inline:max(48px,calc((100% - 1240px) / 2 + 48px))!important;
+  }
+  html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-nav > div):has(a.lda-nav-order) {
+    gap:clamp(18px,2.6vw,34px)!important;
+  }
+  html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-nav > div) a,
+  html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-nav > div) a .lda-underline-label {
+    color:#161616!important;font-size:11px!important;letter-spacing:.22em!important;
+    text-transform:uppercase!important;text-decoration:none!important;transition:none!important;
+  }
+  html body.lda-public-editorial.lda-home-at-top #lda-static-nav .lda-desktop a,
+  html body.lda-public-editorial.lda-home-at-top #lda-static-nav .lda-desktop .lda-underline-label {
+    color:#fff!important;
+  }
+  html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-nav > div) :is(a,.lda-underline-label)::after {
+    content:none!important;
+  }
+  html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-nav > div) a.lda-nav-order:is(:link,:visited,:hover,:focus-visible) {
+    padding-inline:0!important;border:0!important;background:transparent!important;
+    position:relative;text-decoration:none!important;
+  }
+  html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-nav > div) a.lda-nav-order::after {
+    content:""!important;position:absolute;inset-inline:0;top:var(--lda-editorial-underline-position);
+    border-bottom:var(--lda-underline-thickness,1px) solid currentColor;pointer-events:none;
+  }
+}
+
+html body.lda-public-editorial :is(.lda-final-home .btn,.lda-closing-cta-primary):is(:hover,:focus-visible) {
+  background:#F65091!important;
+  border-color:#F65091!important;
+  color:#fff!important;
+}
