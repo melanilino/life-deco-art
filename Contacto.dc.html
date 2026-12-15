@@ -86,6 +86,12 @@ body{margin:0;background:#fff}
 
 
 <link rel="stylesheet" href="/web-editorial-refinement.css?v=20261206-form-buttons">
+<style id="lda-contact-desktop-text">
+@media(min-width:860px){
+html body.lda-public-editorial #dc-root .lda-contact-intro-copy,
+html body.lda-public-editorial #dc-root form[aria-label="Formulario de contacto"] :is(label,input,select,textarea){font-size:15px!important;font-weight:400!important;}
+}
+</style>
 </head>
 <body class="lda-public-editorial lda-public-editorial-compact">
 <div id="dc-boot-fallback" style="display:none!important" aria-hidden="true"></div>
@@ -157,7 +163,7 @@ body{margin:0;background:#fff}
     <div>
       <div class="lda-section-eyebrow" style="font-size:{{ eyebrowSize }};letter-spacing:0.2em;text-transform:uppercase;color:#8B795E;font-weight:500;margin-bottom:{{ eyebrowGap }};">Contacto</div>
       <h1 style="font-size: {{ h1Size }}; line-height: 1.15; color: #000000; font-weight: 300; margin: 0">{{ heroTitlePrefix }}<span class="lda-script-hero" style="font-family:'Camelia Beauty',cursive;font-weight:400;font-size:1.35em;">{{ heroTitleAccent }}</span>{{ heroTitleSuffix }}</h1>
-      <p style="font-size: 14px; color: var(--lda-text-secondary,#756348); font-weight: 300; line-height: 1.8; margin-top: 20px; max-width: 380px">{{ introText }}</p>
+      <p class="lda-contact-intro-copy" style="font-size: 14px; color: var(--lda-text-secondary,#756348); font-weight: 300; line-height: 1.8; margin-top: 20px; max-width: 380px">{{ introText }}</p>
     </div>
 
     <div class="lda-contact-card" style="padding: {{ formPad }}">
