@@ -234,13 +234,18 @@ a.btn[href="/aprende"]:hover,.hero a.btn[href="/aprende"]:hover{background:var(-
 /* Integración de la portada editorial con los componentes actuales. */
 .lda-final-home image-slot { display:block; width:100%; height:100%; }
 .lda-final-home .hero h1 { white-space:normal; }
-.lda-final-home .hero h1 .script { white-space:nowrap; }
+.lda-final-home .hero h1 .script { position:relative; top:.09em; white-space:nowrap; }
 .lda-final-home .cmp input { touch-action:pan-y; }
 .lda-final-home .cmp:focus-within .knob { outline:2px solid #161616; outline-offset:3px; }
 .lda-final-home .cmpw .note { pointer-events:none; }
 .lda-final-home .hero video { pointer-events:none; }
 .lda-final-home .hero p { color:#fff; }
 .lda-final-home .hero .acts .line { color:#fff; }
+.lda-final-home .hero .acts .line::after { clip-path:inset(0 100% 0 0); }
+.lda-final-home .hero .acts .line:is(:hover,:focus-visible)::after { clip-path:inset(0); }
+@media (prefers-reduced-motion:no-preference) {
+  .lda-final-home .hero .acts .line::after { transition:clip-path .25s ease; }
+}
 .lda-final-home .about {grid-template-columns:repeat(2,minmax(0,1fr))}
 .lda-final-home .learn .card {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .lda-final-home .about .ph > image-slot,
