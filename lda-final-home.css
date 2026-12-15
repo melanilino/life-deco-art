@@ -79,10 +79,16 @@ a.btn[href="/aprende"]:hover,.hero a.btn[href="/aprende"]:hover{background:var(-
 .row:last-of-type{margin-bottom:0}.row:nth-child(even){grid-template-columns:1fr 1.25fr}
 .row:nth-child(even) .ph{order:2}
 .row .ph{aspect-ratio:5/4;overflow:hidden;background:var(--cream)}
-.row img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
-.row:hover img{transform:scale(1.05)}.row .n{font-family:var(--script);color:var(--pink);font-size:46px;line-height:1}
+.row > div:not(.ph){min-width:0;text-align:center}
+.row .n{font-family:var(--script);color:var(--pink);font-size:46px;line-height:1}
 .row h3{font:200 clamp(40px,4vw,60px)/1 var(--sans);letter-spacing:-.035em;margin:10px 0 16px}
-.row p{color:#4b4642;max-width:360px;margin-bottom:24px}
+.row p{color:#4b4642;max-width:360px;margin:0 auto}
+.services .ph:has(#serv-personalizados[data-filled]){background:#fff}
+.services #serv-personalizados[data-filled]{--image-slot-empty-background:#fff;clip-path:inset(2px)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .services .row image-slot{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+  .services .row:hover image-slot[data-filled]{transform:scale(1.05)}
+}
 
 /* 5. cómo trabajamos (B + comparador con notas de la J) */
 .process{padding:140px 0;background:#fff;border-top:1px solid var(--hair)}
@@ -256,6 +262,12 @@ body:has(.lda-final-home) .lda-footer-submit {
 body:has(.lda-final-home) .lda-footer-submit {text-transform:uppercase;letter-spacing:.18em;font-size:11px!important}
 body:has(.lda-final-home) .lda-footer-email:focus-visible,
 body:has(.lda-final-home) .lda-footer-submit:focus-visible {outline:2px solid #fff!important;outline-offset:3px}
+html body.lda-public-editorial:has(.lda-final-home) #lda-static-nav a.lda-nav-order:hover {
+  color:#161616!important;background:transparent!important;border-color:currentColor!important;
+}
+html body.lda-home-at-top:has(.lda-final-home) #lda-static-nav .lda-desktop a.lda-nav-order:hover {
+  color:#fff!important;
+}
 @media (min-width:901px) {
   html body.lda-public-editorial #lda-static-nav {
     padding-inline:max(48px,calc((100% - 1240px) / 2 + 48px));
