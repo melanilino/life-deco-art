@@ -140,7 +140,7 @@ html body.lda-public-editorial #dc-root :is(.lda-closing-cta-primary,.lda-footer
   }
   html body.lda-public-editorial :is(#lda-static-nav .lda-desktop,#lda-nav > div) a.lda-nav-order::after {
     content:""!important;position:absolute;inset-inline:0;top:var(--lda-editorial-underline-position);
-    border-bottom:var(--lda-underline-thickness,1px) solid currentColor;pointer-events:none;
+    height:.8px;background:currentColor;border:0;pointer-events:none;
   }
 }
 

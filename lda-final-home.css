@@ -131,7 +131,7 @@ a.btn[href="/aprende"]:hover,.hero a.btn[href="/aprende"]:hover{background:var(-
 .shop{padding:140px 0}
 .shop .top{display:flex;justify-content:space-between;align-items:end;margin-bottom:56px;gap:20px;position:relative}
 .shop .lab{display:block;margin-bottom:22px}
-.shop .top .note{right:10px;top:-34px}
+.shop .top .note{right:10px;top:-34px;color:#8b795e}
 .shop .top .note svg{transform:rotate(80deg);margin:14px 0 0 60px}
 .items{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .item .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--cream)}
