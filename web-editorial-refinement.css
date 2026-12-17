@@ -149,3 +149,135 @@ html body.lda-public-editorial :is(.lda-final-home .btn,.lda-closing-cta-primary
   border-color:#F65091!important;
   color:#fff!important;
 }
+/* Shared visual scale for the public prototype release. */
+html body.lda-public-editorial #dc-root {
+  --lda-release-ink:#1C1A17;
+  --lda-release-cream:#F5EFE5;
+  --lda-release-gold:#8B795E;
+  --lda-release-pink:#F65091;
+  --lda-release-cyan:#0CC0DF;
+}
+
+html body.lda-public-editorial:is(.lda-public-store,.lda-public-product) #dc-root {--lda-release-accent:#F65091}
+html body.lda-public-editorial:is(.lda-public-learn,.lda-public-article,.lda-public-class,.lda-public-resource) #dc-root {--lda-release-accent:#0CC0DF}
+html body.lda-public-editorial:is(.lda-public-contact,.lda-public-order,.lda-public-service,.lda-public-about) #dc-root {--lda-release-accent:#8B795E}
+
+html body.lda-public-editorial:is(.lda-public-learn,.lda-public-contact,.lda-public-order) #dc-root h1 .lda-script-hero {
+  color:var(--lda-release-accent)!important;
+}
+
+html body.lda-public-editorial #dc-root .lda-learn-hero-description {max-width:min(900px,100%)!important;margin-inline:0!important}
+html body.lda-public-editorial #dc-root :has(> .lda-learn-hero-title) {text-align:left!important}
+html body.lda-public-editorial #dc-root .lda-learn-banner {
+  width:calc(100% - 96px);
+  max-width:1144px;
+  margin:0 auto clamp(48px,7vw,110px)!important;
+  background:var(--lda-release-cream)!important;
+}
+html body.lda-public-editorial #dc-root .lda-copy svg {width:22px;height:22px}
+html body.lda-public-editorial #dc-root .lda-product-title,
+html body.lda-public-learn #dc-root :is(.lda-card-grid,.lda-catalog-list) h3 {font-weight:300!important}
+html body.lda-public-editorial #dc-root .lda-card-grid h3 {color:var(--lda-release-ink)}
+html body.lda-public-editorial #dc-root .lda-catalog-list {--lda-catalog-end-gap:140px}
+html body.lda-public-editorial #dc-root .lda-desktop-timing,
+html body.lda-public-editorial #dc-root .lda-mobile-timing {color:var(--lda-release-gold)!important}
+
+html body.lda-public-editorial #dc-root :is(.lda-contact-card,.lda-order-form) {
+  background:#FFFFFF!important;
+  border:0!important;
+  border-radius:0!important;
+}
+html body.lda-public-editorial #dc-root :is(.lda-contact-card,.lda-order-form) :is(input,select,textarea,.lda-order-budget) {
+  border-width:0 0 1px!important;
+  border-radius:0!important;
+  border-color:rgba(28,26,23,.25)!important;
+}
+html body.lda-public-editorial #dc-root :is(.lda-contact-card,.lda-order-form) :is(input,select,textarea,.lda-order-budget):focus-visible {
+  border-color:var(--lda-release-ink)!important;
+}
+html body.lda-public-editorial #dc-root :is(.lda-contact-card button[type="submit"],.lda-order-send) {
+  width:100%;
+  background:var(--lda-release-ink)!important;
+  color:#FFFFFF!important;
+  border-radius:0!important;
+}
+html body.lda-public-editorial #dc-root :is(.lda-contact-card button[type="submit"],.lda-order-send):is(:hover,:active) {
+  background:var(--lda-release-gold)!important;
+  color:#FFFFFF!important;
+}
+html body.lda-public-editorial #dc-root .lda-order-preview > div:nth-child(2) {
+  background:var(--lda-release-cream)!important;
+  border:0!important;
+  border-radius:0!important;
+  font-size:16px!important;
+}
+
+html body.lda-public-editorial:is(.lda-public-article,.lda-public-product,.lda-public-class,.lda-public-resource,.lda-public-service,.lda-public-legal) #dc-root h1 {
+  color:var(--lda-release-ink)!important;
+  font-size:clamp(30px,5vw,56px)!important;
+  font-weight:300!important;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+html body.lda-public-editorial:is(.lda-public-article,.lda-public-product,.lda-public-class,.lda-public-resource,.lda-public-service) #dc-root h2 {
+  font-weight:300!important;
+  letter-spacing:-.02em;
+}
+html body.lda-public-editorial #dc-root .bp-title .lda-script-hero,
+html body.lda-public-editorial #dc-root .bp-kicker {color:var(--lda-release-cyan)!important}
+html body.lda-public-editorial #dc-root .post-body {font-size:16px;line-height:1.75;color:var(--lda-release-ink)}
+html body.lda-public-editorial #dc-root :is(.lda-detail-action,.lda-detail-action:hover) {border-radius:0!important}
+html body.lda-public-editorial #dc-root .lda-detail-action {background:var(--lda-release-ink)!important;color:#FFFFFF!important}
+html body.lda-public-editorial #dc-root .lda-detail-action:is(:hover,:active) {background:var(--lda-release-accent)!important}
+
+@media(min-width:901px){
+  html body.lda-public-editorial:not(.lda-public-home):is(.lda-public-about,.lda-public-store,.lda-public-learn,.lda-public-contact,.lda-public-order) #dc-root h1,
+  html body.lda-public-editorial #dc-root .lda-closing-cta-title {font-size:70px!important;font-weight:200!important}
+  html body.lda-public-editorial:is(.lda-public-store,.lda-public-learn) #dc-root .lda-faq-eyebrow ~ h2 {font-size:50px!important;font-weight:200!important}
+  html body.lda-public-editorial #dc-root .lda-learn-hero-title {min-height:2.4em}
+}
+@media(max-width:900px){
+  html body.lda-public-editorial #dc-root .lda-learn-banner {width:calc(100% - 40px)}
+  html body.lda-public-editorial #dc-root .lda-catalog-list {--lda-catalog-end-gap:90px}
+}
+
+html body.lda-public-editorial #dc-root .lda-final-home {
+  --ink:var(--lda-release-ink);
+  --cream:var(--lda-release-cream);
+  --muted:var(--lda-release-gold);
+}
+html body.lda-public-editorial #dc-root .lda-final-home .services .row .n {font-size:50px}
+html body.lda-public-editorial #dc-root .lda-final-home .quote cite b,
+html body.lda-public-editorial #dc-root .lda-final-home .note {font-size:40px}
+html body.lda-public-editorial #dc-root .lda-final-home .about .details-line .script {position:relative;top:-.055em}
+html body.lda-public-editorial #dc-root .lda-final-home .close h2 .script {color:var(--ink)}
+html body.lda-public-editorial #dc-root .lda-final-home .shop .price {font-size:14px}
+html body.lda-public-editorial #dc-root .lda-final-home .shop .price.s {color:var(--lda-release-gold)}
+
+@media(min-width:901px){
+  html body.lda-public-editorial #dc-root .lda-final-home :is(.about,.services,.process,.shop,.learn .band,.close) h2 {font-size:70px}
+  html body.lda-public-editorial #dc-root .lda-final-home .services .row h3 {font-size:50px}
+  html body.lda-public-editorial #dc-root .lda-final-home [data-home-hero] h1,
+  html body.lda-public-home #dc-boot-fallback .dc-fb-title {font-size:80px!important}
+  html body.lda-public-editorial #dc-root .lda-final-home [data-home-hero] h1 .script {
+    display:inline-block;font-size:122px!important;translate:4px 11px;
+  }
+  html body.lda-public-editorial #dc-root .lda-final-home :is(.services .head,.process .head,.learn .band,.close) h2 .script {
+    font-size:clamp(90px,9vw,122px)!important;
+  }
+  html body.lda-public-editorial #dc-root .lda-final-home .services .head h2 .script {translate:5px 10px}
+  html body.lda-public-editorial #dc-root .lda-final-home .process .head h2 .script {display:inline-block;translate:5px -8px}
+  html body.lda-public-editorial #dc-root .lda-final-home .about .note {translate:26px -28px}
+  html body.lda-public-editorial #dc-root .lda-final-home .cmpw .note.l {translate:20px -64px}
+  html body.lda-public-editorial #dc-root .lda-final-home .cmpw .note.r {translate:42px 12px}
+  html body.lda-public-editorial #dc-root .lda-final-home .quote cite b {translate:0 6px}
+  html body.lda-public-editorial #dc-root .lda-final-home .shop .note {translate:14px -7px}
+  html body.lda-public-editorial #dc-root .lda-final-home .close h2 .script {display:inline-block;translate:8px;font-size:124px!important}
+}
+@media(min-width:1100px){
+  html body.lda-public-editorial #dc-root .lda-final-home .about {grid-template-columns:46% 54%}
+  html body.lda-public-editorial #dc-root .lda-final-home .about .t {padding-inline-end:40px;container-type:inline-size;min-width:0}
+  html body.lda-public-editorial #dc-root .lda-final-home .about h2 {font-size:clamp(54px,17cqi,70px)}
+  html body.lda-public-editorial #dc-root .lda-final-home .lda-about-details-line {white-space:nowrap}
+  html body.lda-public-editorial #dc-root .lda-final-home .lda-about-details-line .script {display:inline-block;font-size:clamp(80px,24cqi,122px)!important;translate:5px 18px}
+}
