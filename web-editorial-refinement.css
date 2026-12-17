@@ -206,10 +206,17 @@ html body.lda-public-editorial #dc-root :is(.lda-contact-card button[type="submi
   color:#FFFFFF!important;
 }
 html body.lda-public-editorial #dc-root .lda-order-preview > div:nth-child(2) {
-  background:var(--lda-release-cream)!important;
+  background:#FFFFFF!important;
   border:0!important;
   border-radius:0!important;
   font-size:16px!important;
+}
+html body.lda-public-editorial #dc-root .lda-order-summary {background:var(--lda-release-cream)}
+html body.lda-public-editorial #dc-root .lda-footer-editorial > div:first-child > div:first-child > div > span {
+  font-size:40px!important;line-height:1.04!important;letter-spacing:-.02em!important;
+}
+html body.lda-public-editorial #dc-root .lda-footer-editorial b.lda-footer-script[style] {
+  font-size:1.48em!important;line-height:0!important;top:0!important;left:0!important;
 }
 
 html body.lda-public-editorial:is(.lda-public-article,.lda-public-product,.lda-public-class,.lda-public-resource,.lda-public-service,.lda-public-legal) #dc-root h1 {
@@ -257,9 +264,9 @@ html body.lda-public-editorial #dc-root .lda-final-home .shop .price.s {color:va
 @media(min-width:901px){
   html body.lda-public-editorial #dc-root .lda-final-home :is(.about,.services,.process,.shop,.learn .band,.close) h2 {font-size:70px}
   html body.lda-public-editorial #dc-root .lda-final-home .services .row h3 {font-size:50px}
-  html body.lda-public-editorial #dc-root .lda-final-home [data-home-hero] h1,
+  html body.lda-public-editorial #dc-root .lda-final-home .hero h1,
   html body.lda-public-home #dc-boot-fallback .dc-fb-title {font-size:80px!important}
-  html body.lda-public-editorial #dc-root .lda-final-home [data-home-hero] h1 .script {
+  html body.lda-public-editorial #dc-root .lda-final-home .hero h1 .script {
     display:inline-block;font-size:122px!important;translate:4px 11px;
   }
   html body.lda-public-editorial #dc-root .lda-final-home :is(.services .head,.process .head,.learn .band,.close) h2 .script {
@@ -273,6 +280,24 @@ html body.lda-public-editorial #dc-root .lda-final-home .shop .price.s {color:va
   html body.lda-public-editorial #dc-root .lda-final-home .quote cite b {translate:0 6px}
   html body.lda-public-editorial #dc-root .lda-final-home .shop .note {translate:14px -7px}
   html body.lda-public-editorial #dc-root .lda-final-home .close h2 .script {display:inline-block;translate:8px;font-size:124px!important}
+  html body.lda-public-editorial #dc-root .lda-order-page {
+    display:grid;
+    grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+    column-gap:clamp(30px,5vw,70px);
+    align-content:start;
+    max-width:1240px;
+    margin-inline:auto;
+    padding:0 48px 100px;
+  }
+  html body.lda-public-editorial #dc-root .lda-order-intro {grid-column:1/-1;text-align:left!important;max-width:none!important;margin:0!important;padding-inline:0!important}
+  html body.lda-public-editorial #dc-root .lda-order-intro p {max-width:900px!important;margin-inline:0!important}
+  html body.lda-public-editorial #dc-root .lda-order-form {grid-column:1;align-self:start}
+  html body.lda-public-editorial #dc-root .lda-order-summary {grid-column:2;align-self:start}
+  html body.lda-public-editorial #dc-root :is(.lda-order-form,.lda-order-preview,.lda-order-actions) {width:100%;max-width:none!important;margin:0!important}
+  html body.lda-public-editorial #dc-root .lda-order-form {padding:0!important}
+}
+@media(max-width:900px){
+  html body.lda-public-editorial #dc-root .lda-footer-editorial > div:first-child > div:first-child > div > span {font-size:30px!important}
 }
 @media(min-width:1100px){
   html body.lda-public-editorial #dc-root .lda-final-home .about {grid-template-columns:46% 54%}

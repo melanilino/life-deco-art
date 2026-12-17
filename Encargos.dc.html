@@ -55,9 +55,9 @@ a { color: #F65091; }
 <dc-import name="NavBar" active-page="encargo" hint-size="100%,80px" style="position: absolute; left: 4px; top: 1px"></dc-import>
 <div style="height:{{ navGap }};"></div>
 
-<section style="font-family:'Montserrat',sans-serif;background:#FFFFFF;">
+<section class="lda-order-page" style="font-family:'Montserrat',sans-serif;background:#FFFFFF;">
 
-  <div style="max-width:760px;margin:0 auto;padding:{{ heroPad }};text-align:center;">
+  <div class="lda-order-intro" style="max-width:760px;margin:0 auto;padding:{{ heroPad }};text-align:center;">
     <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#8B795E;font-weight:500;margin-bottom:16px;">Encargo Personalizado</div>
     <h1 style="font-size:{{ h1Size }};line-height:1.2;color:#000000;font-weight:300;margin:0;">Cuéntame lo<br>que <span class="lda-script-hero" style="font-family:'Camelia Beauty',cursive;font-weight:400;font-size:1.6em;">imaginas</span></h1>
     <p style="font-size:15px;color:#8B795E;font-weight:300;max-width:480px;margin:16px auto 0;">{{ introText }}</p>
@@ -144,14 +144,16 @@ a { color: #F65091; }
     </div>
   </div>
 
+  <div class="lda-order-summary">
   <div class="lda-order-preview" style="max-width:640px;margin:0 auto;padding:{{ previewPad }};">
     <div style="font-size:14px;color:#2B2420;font-weight:400;margin-bottom:10px;">Así llegará tu mensaje:</div>
     <div style="background:#F3EEE4;border-radius:10px;padding:18px 20px;font-size:13px;color:#2B2420;font-weight:300;line-height:1.7;white-space:pre-wrap;">{{ preview }}</div>
   </div>
 
-  <div style="max-width:640px;margin:0 auto;padding:{{ ctaPad }};text-align:center;">
+  <div class="lda-order-actions" style="max-width:640px;margin:0 auto;padding:{{ ctaPad }};text-align:center;">
     <a class="lda-order-send" href="{{ whatsappUrl }}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#F65091;color:#FFFFFF;padding:16px 36px;border-radius:6px;font-size:15px;font-weight:500;transition:transform .25s ease;" style-hover="transform:translateY(-3px);">Enviar</a>
     <p style="font-size:12px;color:#8B795E;font-weight:300;margin-top:14px;">Se abrirá WhatsApp con tu información precargada,<br class="lda-mobile-break"> lista para enviar.</p>
+  </div>
   </div>
 
 </section>
