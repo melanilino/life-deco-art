@@ -33,7 +33,7 @@ try{
 
 
 
-<link rel="stylesheet" href="/web-editorial-refinement.css?v=prototipo-paridad-3">
+<link rel="stylesheet" href="/web-editorial-refinement.css?v=prototipo-paridad-4">
 </head>
 <body class="lda-public-editorial lda-public-editorial-compact lda-public-class">
 <x-dc>
@@ -235,7 +235,11 @@ class Component extends DCLogic {
     try {
       const qs = new URLSearchParams(window.location.search);
       const type = window.location.pathname.includes('/taller') || qs.get('type') === 'taller' ? 'taller' : 'curso';
-      const id = qs.get('id');
+      const legacyDetailIds = {
+        '/aprende/cursos/lettering-para-bodas': 'cu1',
+        '/aprende/talleres/lettering-desde-cero': 'w1',
+      };
+      const id = qs.get('id') || legacyDetailIds[window.location.pathname];
       const cms = await import('/cms.js');
       const entityType = type === 'taller' ? 'workshops' : 'courses';
       const [data, entities, allCourses, allWorkshops, globalData] = await Promise.all([

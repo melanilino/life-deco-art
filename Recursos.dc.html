@@ -31,7 +31,7 @@ try{
 
 
 
-<link rel="stylesheet" href="/web-editorial-refinement.css?v=prototipo-paridad-3">
+<link rel="stylesheet" href="/web-editorial-refinement.css?v=prototipo-paridad-4">
 </head>
 <body class="lda-public-editorial lda-public-editorial-compact lda-public-resource">
 <x-dc>
@@ -137,7 +137,9 @@ class Component extends DCLogic {
     check();
     window.addEventListener('resize', check);
     try {
-      const id = new URLSearchParams(window.location.search).get('id');
+      const params = new URLSearchParams(window.location.search);
+      const isOriginalResource = window.location.pathname === '/aprende/gratis/plantilla-trazos-basicos';
+      const id = params.get('id') || (isOriginalResource ? 'g1' : null);
       const cms = await import('/cms.js');
       const [data, entities] = await Promise.all([
         cms.getPageContent('aprende'),
