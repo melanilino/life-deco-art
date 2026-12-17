@@ -239,7 +239,7 @@ html body.lda-public-editorial #dc-root .lda-detail-action:is(:hover,:active) {b
 
 @media(min-width:901px){
   html body.lda-public-editorial:not(.lda-public-home):is(.lda-public-about,.lda-public-store,.lda-public-learn,.lda-public-contact,.lda-public-order) #dc-root h1,
-  html body.lda-public-editorial #dc-root .lda-closing-cta-title {font-size:70px!important;font-weight:200!important}
+  html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root .lda-closing-cta-title {font-size:70px!important;font-weight:200!important}
   html body.lda-public-editorial:is(.lda-public-store,.lda-public-learn) #dc-root .lda-faq-eyebrow ~ h2 {font-size:50px!important;font-weight:200!important}
   html body.lda-public-editorial #dc-root .lda-learn-hero-title {min-height:2.4em}
 }
@@ -305,4 +305,55 @@ html body.lda-public-editorial #dc-root .lda-final-home .shop .price.s {color:va
   html body.lda-public-editorial #dc-root .lda-final-home .about h2 {font-size:clamp(54px,17cqi,70px)}
   html body.lda-public-editorial #dc-root .lda-final-home .lda-about-details-line {white-space:nowrap}
   html body.lda-public-editorial #dc-root .lda-final-home .lda-about-details-line .script {display:inline-block;font-size:clamp(80px,24cqi,122px)!important;translate:5px 18px}
+}
+
+/* The public components share the prototype's inner grid. */
+html body.lda-public-editorial #dc-root :is(.lda-prototype-intro,.lda-prototype-faq) {
+  box-sizing:border-box;
+  width:100%;
+  max-width:1240px!important;
+}
+html body.lda-public-editorial #dc-root :is(.lda-prototype-intro,.lda-order-intro) {
+  text-align:left!important;
+}
+html body.lda-public-editorial #dc-root :is(.lda-prototype-intro > p,.lda-order-intro > p,.lda-contact-page h1 + p) {
+  margin-inline:0!important;
+  max-width:900px!important;
+  font-size:16px!important;
+  line-height:1.7!important;
+  color:var(--lda-release-ink)!important;
+}
+html body.lda-public-editorial #dc-root .lda-prototype-faq > div {
+  align-items:start!important;
+}
+html body.lda-public-editorial #dc-root .lda-prototype-faq .lda-faq-eyebrow {
+  margin-bottom:30px!important;
+}
+@media(min-width:901px){
+  html body.lda-public-editorial #dc-root .lda-prototype-intro {
+    padding-top:102px!important;
+  }
+  html body.lda-public-editorial #dc-root :is(.lda-prototype-intro,.lda-prototype-faq) {
+    padding-inline:48px!important;
+  }
+  html body.lda-public-editorial #dc-root .lda-prototype-faq > div {
+    grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)!important;
+    gap:clamp(40px,6.4vw,80px)!important;
+  }
+  html body.lda-public-editorial.lda-public-about #dc-root .lda-prototype-intro {
+    grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;
+    gap:clamp(40px,7.25vw,90px)!important;
+  }
+  html body.lda-public-editorial #dc-root .lda-contact-page > .lda-prototype-intro {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:clamp(40px,7.25vw,90px)!important;
+  }
+  html body.lda-public-editorial #dc-root .lda-order-intro {
+    padding-block:94px 34px!important;
+  }
+}
+@media(max-width:900px){
+  html body.lda-public-editorial #dc-root :is(.lda-prototype-intro,.lda-prototype-faq,.lda-order-intro) {
+    padding-inline:20px!important;
+  }
 }
