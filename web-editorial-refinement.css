@@ -349,11 +349,21 @@ html body.lda-public-editorial #dc-root .lda-prototype-faq .lda-faq-eyebrow {
     gap:clamp(40px,7.25vw,90px)!important;
   }
   html body.lda-public-editorial #dc-root .lda-order-intro {
-    padding-block:94px 34px!important;
+    padding:94px 12px 34px!important;
   }
 }
 @media(max-width:900px){
   html body.lda-public-editorial #dc-root :is(.lda-prototype-intro,.lda-prototype-faq,.lda-order-intro) {
     padding-inline:20px!important;
+  }
+  html body.lda-public-editorial #dc-root :is(.lda-prototype-intro,.lda-order-intro) {
+    padding-top:64px!important;
+  }
+  html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root :is(.lda-prototype-intro,.lda-order-intro) h1,
+  html body.lda-public-editorial:not(.lda-home-nav-overlay) #dc-root .lda-closing-cta-title {
+    font-size:30px!important;
+  }
+  html body.lda-public-editorial #dc-root .lda-final-home .hero h1 {
+    font-size:clamp(36px,12.4vw,48px)!important;
   }
 }
