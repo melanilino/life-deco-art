@@ -87,9 +87,9 @@ body{margin:0;background:#fff}
 
 
 
-<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261215-underline">
+<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261217-prototipo">
 </head>
-<body class="lda-public-editorial">
+<body class="lda-public-editorial lda-public-learn">
 <div id="dc-boot-fallback" style="display:none!important" aria-hidden="true"></div>
 <nav id="lda-static-nav" aria-label="Navegación principal">
   <a href="/" class="lda-brand">Life Deco Art</a>
@@ -163,8 +163,8 @@ body{margin:0;background:#fff}
 
   <div data-reveal="" style="max-width:1240px;margin:0 auto;padding:{{ heroPad }};text-align:center;opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);">
     <div class="lda-section-eyebrow lda-eyebrow-school" style="font-size:{{ eyebrowSize }};letter-spacing:0.2em;text-transform:uppercase;font-weight:500;margin-bottom:{{ eyebrowGap }};">{{ heroEyebrow }}</div>
-    <h1 style="font-size: {{ h1Size }}; line-height: 1.2; color: #000000; font-weight: 300; margin: 0">{{ heroBefore }}<span class="lda-script-hero" style="font-family: 'Camelia Beauty', cursive; font-weight: 400; font-size: 1.6em; position: relative; top: 0px">{{ heroHighlight }}</span>{{ heroAfter }}</h1>
-    <p style="font-size:{{ subtitleSize }};color:var(--lda-text-secondary,#756348);font-weight:300;line-height:1.6;margin:20px auto 0;max-width:520px;min-height:48px;white-space:pre-line;">{{ heroSubtitle }}</p>
+    <h1 class="lda-learn-hero-title" style="font-size: {{ h1Size }}; line-height: 1.2; color: #000000; font-weight: 300; margin: 0">{{ heroLineOne }}<br>{{ heroLineTwo }}<span class="lda-script-hero" style="font-family: 'Camelia Beauty', cursive; font-weight: 400; font-size: 1.6em; position: relative; top: 0px">{{ heroHighlight }}</span></h1>
+    <p class="lda-learn-hero-description" style="font-size:{{ subtitleSize }};color:var(--lda-text-secondary,#756348);font-weight:300;line-height:1.6;margin:20px auto 0;max-width:520px;min-height:48px;white-space:pre-line;">{{ heroSubtitle }}</p>
   </div>
 
   <div style="max-width:1240px;margin:0 auto;padding:0 {{ sidePad }};">
@@ -362,32 +362,32 @@ body{margin:0;background:#fff}
   </div>
 
   <sc-if value="{{ isGratis }}" hint-placeholder-val="{{ false }}">
-    <div style="height:{{ bannerHeight }};background:#F3EEE4;overflow:hidden;margin-bottom:{{ bannerBottomGap }};">
+    <div class="lda-learn-banner" style="height:{{ bannerHeight }};background:#F3EEE4;overflow:hidden;margin-bottom:{{ bannerBottomGap }};">
       <image-slot cms-managed="true" id="aprende-banner-gratis" shape="rect" fit="cover" srcset="{{ bannerSrcset }}" sizes="100vw" alt="{{ bannerAlt }}" view-scale="{{ bannerView.scale }}" view-x="{{ bannerView.x }}" view-y="{{ bannerView.y }}" style="width:100%;height:100%;" src="{{ bannerUrl }}" placeholder="foto: alumnos practicando lettering en un taller"></image-slot>
     </div>
   </sc-if>
   <sc-if value="{{ isCursos }}" hint-placeholder-val="{{ false }}">
-    <div style="height:{{ bannerHeight }};background:#F3EEE4;overflow:hidden;margin-bottom:{{ bannerBottomGap }};">
+    <div class="lda-learn-banner" style="height:{{ bannerHeight }};background:#F3EEE4;overflow:hidden;margin-bottom:{{ bannerBottomGap }};">
       <image-slot cms-managed="true" id="aprende-banner-cursos" shape="rect" fit="cover" srcset="{{ bannerSrcset }}" sizes="100vw" alt="{{ bannerAlt }}" view-scale="{{ bannerView.scale }}" view-x="{{ bannerView.x }}" view-y="{{ bannerView.y }}" style="width:100%;height:100%;" src="{{ bannerUrl }}" placeholder="foto: alumna practicando lettering en un curso"></image-slot>
     </div>
   </sc-if>
   <sc-if value="{{ isTalleres }}" hint-placeholder-val="{{ false }}">
-    <div style="height:{{ bannerHeight }};background:#F3EEE4;overflow:hidden;margin-bottom:{{ bannerBottomGap }};">
+    <div class="lda-learn-banner" style="height:{{ bannerHeight }};background:#F3EEE4;overflow:hidden;margin-bottom:{{ bannerBottomGap }};">
       <image-slot cms-managed="true" id="aprende-banner-talleres" shape="rect" fit="cover" srcset="{{ bannerSrcset }}" sizes="100vw" alt="{{ bannerAlt }}" view-scale="{{ bannerView.scale }}" view-x="{{ bannerView.x }}" view-y="{{ bannerView.y }}" style="width:100%;height:100%;" src="{{ bannerUrl }}" placeholder="foto: grupo en un taller presencial"></image-slot>
     </div>
   </sc-if>
   <sc-if value="{{ isBlog }}" hint-placeholder-val="{{ false }}">
-    <div style="height:{{ bannerHeight }};background:#F3EEE4;overflow:hidden;margin-bottom:{{ bannerBottomGap }};">
+    <div class="lda-learn-banner" style="height:{{ bannerHeight }};background:#F3EEE4;overflow:hidden;margin-bottom:{{ bannerBottomGap }};">
       <image-slot cms-managed="true" id="aprende-banner-blog" shape="rect" fit="cover" srcset="{{ bannerSrcset }}" sizes="100vw" alt="{{ bannerAlt }}" view-scale="{{ bannerView.scale }}" view-x="{{ bannerView.x }}" view-y="{{ bannerView.y }}" style="width:100%;height:100%;" src="{{ bannerUrl }}" placeholder="foto: escritorio de trabajo con contenido del blog"></image-slot>
     </div>
   </sc-if>
   <sc-if value="{{ isComunidad }}" hint-placeholder-val="{{ false }}">
-    <div style="height:{{ bannerHeight }};background:#F3EEE4;overflow:hidden;margin-bottom:{{ bannerBottomGap }};">
+    <div class="lda-learn-banner" style="height:{{ bannerHeight }};background:#F3EEE4;overflow:hidden;margin-bottom:{{ bannerBottomGap }};">
       <image-slot cms-managed="true" id="aprende-banner-comunidad" shape="rect" fit="cover" srcset="{{ bannerSrcset }}" sizes="100vw" alt="{{ bannerAlt }}" view-scale="{{ bannerView.scale }}" view-x="{{ bannerView.x }}" view-y="{{ bannerView.y }}" style="width:100%;height:100%;" src="{{ bannerUrl }}" placeholder="foto: comunidad compartiendo su trabajo"></image-slot>
     </div>
   </sc-if>
   <sc-if value="{{ isRecomendados }}" hint-placeholder-val="{{ false }}">
-    <div style="height:{{ bannerHeight }};background:#F3EEE4;overflow:hidden;margin-bottom:{{ bannerBottomGap }};">
+    <div class="lda-learn-banner" style="height:{{ bannerHeight }};background:#F3EEE4;overflow:hidden;margin-bottom:{{ bannerBottomGap }};">
       <image-slot cms-managed="true" id="aprende-banner-esenciales" shape="rect" fit="cover" srcset="{{ bannerSrcset }}" sizes="100vw" alt="{{ bannerAlt }}" view-scale="{{ bannerView.scale }}" view-x="{{ bannerView.x }}" view-y="{{ bannerView.y }}" style="width:100%;height:100%;" src="{{ bannerUrl }}" placeholder="foto de materiales y herramientas recomendadas"></image-slot>
     </div>
   </sc-if>
@@ -640,12 +640,12 @@ class Component extends DCLogic {
     ],
   };
   HERO_BY_CATEGORY = {
-    Cursos: { eyebrow: 'LA ESCUELA', before: 'Aprende a dibujar letras ', highlight: 'bonitas', after: '', subtitle: 'Empieza desde cero o perfecciona tu técnica: presenciales u online.' },
-    Talleres: { eyebrow: 'LA ESCUELA', before: 'Juntos es más ', highlight: 'divertido', after: '', subtitle: 'Sesiones prácticas en grupos pequeños — cupo limitado, aprende haciendo.' },
-    Gratis: { eyebrow: 'LA ESCUELA', before: 'Recursos gratuitos para ', highlight: 'practicar', after: '', subtitle: 'Plantillas, guías y ejercicios para seguir aprendiendo, a tu ritmo.' },
-    Blog: { eyebrow: 'LA ESCUELA', before: 'Ideas, tips y detrás de ', highlight: 'cámaras', after: '', subtitle: 'Consejos útiles y curados para seguir mejorando entre clases.' },
-    Comunidad: { eyebrow: 'la escuela', before: 'Más de 200 personas ', highlight: 'aprendiendo', after: '', subtitle: 'Comparte tu trabajo, participa en los retos mensuales y entérate primero de encuentros y ofertas — directo a tu correo.' },
-    Esenciales: { eyebrow: 'LA ESCUELA', before: 'Lo que uso y ', highlight: 'recomiendo', after: '', subtitle: 'Materiales y herramientas que me han funcionado,\nalgunos enlaces son de afiliado.' },
+    Cursos: { eyebrow: 'LA ESCUELA', lineOne: 'Aprende a dibujar', lineTwo: 'letras ', highlight: 'bonitas', subtitle: 'Empieza desde cero o perfecciona tu técnica: presenciales u online.' },
+    Talleres: { eyebrow: 'LA ESCUELA', lineOne: 'Juntos es más', lineTwo: '', highlight: 'divertido', subtitle: 'Sesiones prácticas en grupos pequeños — cupo limitado, aprende haciendo.' },
+    Gratis: { eyebrow: 'LA ESCUELA', lineOne: 'Recursos gratuitos', lineTwo: 'para ', highlight: 'practicar', subtitle: 'Plantillas, guías y ejercicios para seguir aprendiendo, a tu ritmo.' },
+    Blog: { eyebrow: 'LA ESCUELA', lineOne: 'Ideas, tips y', lineTwo: 'detrás de ', highlight: 'cámaras', subtitle: 'Consejos útiles y curados para seguir mejorando entre clases.' },
+    Comunidad: { eyebrow: 'LA ESCUELA', lineOne: 'Más de 200 personas', lineTwo: '', highlight: 'aprendiendo', subtitle: 'Comparte tu trabajo, participa en los retos mensuales y entérate primero de encuentros y ofertas.' },
+    Esenciales: { eyebrow: 'LA ESCUELA', lineOne: 'Lo que uso y', lineTwo: '', highlight: 'recomiendo', subtitle: 'Materiales y herramientas que me han funcionado, algunos enlaces son de afiliado.' },
   };
   CTA_BY_CATEGORY = {
     Cursos: { before: '¿Nos vemos en el próximo ', highlight: 'curso', after: '?', subtitle: 'Escríbeme y te cuento cuál nivel se ajusta mejor a lo que buscas aprender.', primaryLabel: 'WhatsApp', primaryHref: '/contacto' },
@@ -878,9 +878,9 @@ class Component extends DCLogic {
       faqAfter: faqInfo ? faqInfo.after : '',
       faqSubtitle: faqInfo ? faqInfo.subtitle : '',
       heroEyebrow: heroInfo.eyebrow,
-      heroBefore: heroInfo.before,
+      heroLineOne: heroInfo.lineOne,
+      heroLineTwo: heroInfo.lineTwo,
       heroHighlight: heroInfo.highlight,
-      heroAfter: heroInfo.after,
       heroSubtitle: heroInfo.subtitle,
       ctaBefore: ctaInfo.before,
       ctaHighlight: ctaInfo.highlight,

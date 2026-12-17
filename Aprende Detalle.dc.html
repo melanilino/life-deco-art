@@ -33,9 +33,9 @@ try{
 
 
 
-<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261215-underline">
+<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261217-prototipo">
 </head>
-<body class="lda-public-editorial lda-public-editorial-compact">
+<body class="lda-public-editorial lda-public-editorial-compact lda-public-class">
 <x-dc>
 
 <helmet>
@@ -99,7 +99,7 @@ try{
               {{ cuposLabel }}
             </div>
           </sc-if>
-          <a href="{{ whatsappUrl }}" target="_blank" style="display:block;text-align:center;text-decoration:none;background:#0CC0DF;color:#FFFFFF;padding:15px 0;border-radius:6px;font-size:14px;font-weight:500;">{{ ctaLabel }}</a>
+          <a class="lda-detail-action" href="{{ whatsappUrl }}" target="_blank" style="display:block;text-align:center;text-decoration:none;background:#0CC0DF;color:#FFFFFF;padding:15px 0;border-radius:6px;font-size:14px;font-weight:500;">{{ ctaLabel }}</a>
         </div>
       </sc-if>
 
@@ -197,7 +197,7 @@ try{
               {{ cuposLabel }}
             </div>
           </sc-if>
-          <a href="{{ whatsappUrl }}" target="_blank" style="display:block;text-align:center;text-decoration:none;background:#0CC0DF;color:#FFFFFF;padding:15px 0;border-radius:6px;font-size:14px;font-weight:500;transition:transform .25s ease;" style-hover="transform:translateY(-3px);">{{ ctaLabel }}</a>
+          <a class="lda-detail-action" href="{{ whatsappUrl }}" target="_blank" style="display:block;text-align:center;text-decoration:none;background:#0CC0DF;color:#FFFFFF;padding:15px 0;border-radius:6px;font-size:14px;font-weight:500;transition:transform .25s ease;" style-hover="transform:translateY(-3px);">{{ ctaLabel }}</a>
         </div>
       </sc-if>
 

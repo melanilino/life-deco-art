@@ -33,9 +33,9 @@ try{
 
 
 
-<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261215-underline">
+<link rel="stylesheet" href="/web-editorial-refinement.css?v=20261217-prototipo">
 </head>
-<body class="lda-public-editorial">
+<body class="lda-public-editorial lda-public-order">
 <x-dc>
 
 <helmet>
@@ -55,11 +55,11 @@ a { color: #F65091; }
 <dc-import name="NavBar" active-page="encargo" hint-size="100%,80px" style="position: absolute; left: 4px; top: 1px"></dc-import>
 <div style="height:{{ navGap }};"></div>
 
-<section style="font-family:'Montserrat',sans-serif;background:#FFFFFF;">
+<section class="lda-order-page" style="font-family:'Montserrat',sans-serif;background:#FFFFFF;">
 
-  <div style="max-width:760px;margin:0 auto;padding:{{ heroPad }};text-align:center;">
-    <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#F65091;font-weight:500;margin-bottom:16px;">Encargo Personalizado</div>
-    <h1 style="font-size:{{ h1Size }};line-height:1.2;color:#000000;font-weight:300;margin:0;">Cuéntame lo que <span class="lda-script-hero" style="font-family:'Camelia Beauty',cursive;font-weight:400;font-size:1.6em;">imaginas</span></h1>
+  <div class="lda-order-intro" style="max-width:760px;margin:0 auto;padding:{{ heroPad }};text-align:center;">
+    <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#8B795E;font-weight:500;margin-bottom:16px;">Encargo Personalizado</div>
+    <h1 style="font-size:{{ h1Size }};line-height:1.2;color:#000000;font-weight:300;margin:0;">Cuéntame lo<br>que <span class="lda-script-hero" style="font-family:'Camelia Beauty',cursive;font-weight:400;font-size:1.6em;">imaginas</span></h1>
     <p style="font-size:15px;color:#8B795E;font-weight:300;max-width:480px;margin:16px auto 0;">{{ introText }}</p>
   </div>
 
@@ -144,26 +144,16 @@ a { color: #F65091; }
     </div>
   </div>
 
-  <div style="max-width:640px;margin:0 auto;padding:{{ processPad }};">
-    <div style="font-size:14px;color:#2B2420;font-weight:400;margin-bottom:8px;">Así funciona después de enviar tu solicitud:</div>
-    <div style="display:flex;flex-direction:column;gap:4px;">
-      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
-        <div style="display:flex;gap:14px;align-items:flex-start;">
-          <div style="width:26px;height:26px;border-radius:999px;background:#F65091;color:#FFFFFF;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;">{{ s.n }}</div>
-          <div style="font-size:13px;color:#8B795E;font-weight:300;line-height:1.6;padding-top:4px;">{{ s.text }}</div>
-        </div>
-      </sc-for>
-    </div>
-  </div>
-
-  <div style="max-width:640px;margin:0 auto;padding:{{ previewPad }};">
+  <div class="lda-order-summary">
+  <div class="lda-order-preview" style="max-width:640px;margin:0 auto;padding:{{ previewPad }};">
     <div style="font-size:14px;color:#2B2420;font-weight:400;margin-bottom:10px;">Así llegará tu mensaje:</div>
     <div style="background:#F3EEE4;border-radius:10px;padding:18px 20px;font-size:13px;color:#2B2420;font-weight:300;line-height:1.7;white-space:pre-wrap;">{{ preview }}</div>
   </div>
 
-  <div style="max-width:640px;margin:0 auto;padding:{{ ctaPad }};text-align:center;">
+  <div class="lda-order-actions" style="max-width:640px;margin:0 auto;padding:{{ ctaPad }};text-align:center;">
     <a class="lda-order-send" href="{{ whatsappUrl }}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:#F65091;color:#FFFFFF;padding:16px 36px;border-radius:6px;font-size:15px;font-weight:500;transition:transform .25s ease;" style-hover="transform:translateY(-3px);">Enviar</a>
     <p style="font-size:12px;color:#8B795E;font-weight:300;margin-top:14px;">Se abrirá WhatsApp con tu información precargada,<br class="lda-mobile-break"> lista para enviar.</p>
+  </div>
   </div>
 
 </section>
@@ -187,11 +177,6 @@ class Component extends DCLogic {
   }
   TIPOS = ['Cuadro personalizado', 'Bandeja', 'Caja sorpresa', 'Letrero', 'Llavero', 'Vinera', 'Otro'];
   PRESUPUESTOS = ['Menos de RD$2,000', 'RD$2,000 – RD$5,000', 'RD$5,000 – RD$10,000', 'Más de RD$10,000', 'Otro'];
-  STEPS = [
-    { n: 1, text: 'Reviso tu solicitud y te respondo con una propuesta de precio y tiempo de entrega.' },
-    { n: 2, text: 'Confirmas con un anticipo del 50% y comienzo a producir tu pieza.' },
-    { n: 3, text: 'Te comparto un boceto digital de la pieza para tu aprobación.' },
-  ];
   renderVals() {
     const m = this.state.isMobile;
     const s = this.state;
@@ -207,10 +192,6 @@ class Component extends DCLogic {
       onPresupuestoOtro = onField('presupuestoOtro'), onTipoOtro = onField('tipoOtro'), onReferencia = onField('referencia');
     const tipoFinal = s.tipo === 'Otro' ? (s.tipoOtro || 'Otro') : s.tipo;
     const presupuestoFinal = s.presupuesto === 'Otro' ? s.presupuestoOtro : s.presupuesto;
-    const contentSteps = Array.isArray(content.steps) && content.steps.length ? [...content.steps] : null;
-    if (contentSteps && contentSteps.length >= 3 && /boceto/i.test(contentSteps[1]) && /anticipo/i.test(contentSteps[2])) {
-      [contentSteps[1], contentSteps[2]] = [contentSteps[2], contentSteps[1]];
-    }
     const presupuestoOpciones = presupuestos.map(p => ({
       label: p,
       bg: s.presupuesto === p ? '#F3EEE4' : '#FFFFFF',
@@ -231,7 +212,7 @@ class Component extends DCLogic {
       s.ciudad && `Ciudad: ${s.ciudad}`,
       s.referencia && `Referencia: ${s.referencia}`,
     ].filter(Boolean);
-    const message = (content.whatsappMessage || 'Hola! Quiero hacer un encargo personalizado.') + '\n' + parts.join('\n');
+    const message = [content.whatsappMessage || 'Hola! Quiero hacer un encargo personalizado.', parts.join('\n')].filter(Boolean).join('\n\n');
     return {
       preview: message,
       previewPad: m ? '22px 24px 0' : '22px 48px 0',
@@ -240,7 +221,6 @@ class Component extends DCLogic {
       h1Size: m ? '26px' : '42px',
       formPad: m ? '32px 24px 18px' : '48px 48px 18px',
       twoCol: m ? '1fr' : '1fr 1fr',
-      processPad: m ? '0 24px' : '0 48px',
       ctaPad: m ? '40px 24px 60px' : '48px 48px 90px',
       tipo: s.tipo, tipoOtro: s.tipoOtro, tipoEsOtro: s.tipo === 'Otro', ocasion: s.ocasion, fecha: s.fecha, cantidad: s.cantidad, tamano: s.tamano,
       texto: s.texto, colores: s.colores, presupuesto: s.presupuesto, presupuestoOtro: s.presupuestoOtro, ciudad: s.ciudad, referencia: s.referencia,
@@ -250,7 +230,7 @@ class Component extends DCLogic {
       presupuestoDisplayColor: s.presupuesto ? '#2B2420' : '#8B795E',
       presupuestoArrow: s.presupuestoOpen ? 'rotate(180deg)' : 'rotate(0deg)',
       introText: content.introText || 'Completa estos datos y te escribo por WhatsApp con una propuesta y precio para tu pieza.',
-      tipos, steps: contentSteps ? contentSteps.map((text, index) => ({ n: index + 1, text })) : this.STEPS,
+      tipos,
       onTipo, onTipoOtro, onOcasion, onFecha, onCantidad, onTamano, onTexto, onColores, onPresupuesto, onCiudad, onPresupuestoOtro, onReferencia,
       whatsappUrl: 'https://wa.me/18495390410?text=' + encodeURIComponent(message),
     };
