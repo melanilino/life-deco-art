@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Life Deco Art · Inicio Final 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Camelia Beauty';src:url('./fonts/camelia-beauty-latin.otf') format('opentype');font-weight:400;font-display:block}
+:root{--ink:#1C1A17;--paper:#FFFFFF;--cream:#F5EFE5;--pink:#F65091;--cyan:#0CC0DF;--muted:#1C1A17;--hair:rgba(28,26,23,.14);
+--sans:'Montserrat',Arial,sans-serif;--script:'Camelia Beauty',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:300 15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 48px}
+.lab{font:500 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.script{font-family:var(--script);font-weight:400;letter-spacing:0;text-transform:none;color:var(--pink)}
+.big{font:200 clamp(48px,5.6vw,84px)/1.02 var(--sans);letter-spacing:-.035em}
+.big .script{font-size:1.32em;line-height:1;white-space:nowrap}
+/* enlace subrayado: la misma línea debajo del texto que en "Crear encargo" */
+.line{display:inline-block;width:fit-content;position:relative;font:500 12px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;transition:color .3s}
+.line::after,header nav .enc::after{content:"";position:absolute;left:0;right:0;bottom:-8px;border-bottom:1px solid currentColor}
+.line:hover{color:var(--pink)}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 30px;background:var(--ink);color:#FFFFFF;font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;transition:background .3s}
+.btn:hover{background:var(--pink)}
+/* colores por área: Tienda en rosa, Aprende en cian */
+a.line[href="/aprende"]:hover{color:var(--cyan)}
+a.btn[href="/aprende"]:hover,.hero a.btn[href="/aprende"]:hover{background:var(--cyan);color:#FFFFFF}
+/* notas a mano (de la J) */
+.note{position:absolute;font-family:var(--script);color:var(--pink);font-size:30px;line-height:1.05;white-space:nowrap;z-index:3;pointer-events:none}
+.note svg{display:block;width:70px;height:40px;stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round}
+
+/* cabecera sobre el vídeo (B) */
+header{position:fixed;top:0;left:0;right:0;z-index:40;color:#FFFFFF;transition:background .4s,color .4s,box-shadow .4s}
+header.solid{background:#FFFFFF;color:var(--ink);box-shadow:0 10px 30px -24px rgba(28,26,23,.35)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{font-family:var(--script);font-size:34px;line-height:1}
+header nav{display:flex;gap:34px;align-items:center}
+header nav a{font:400 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+header nav .enc{position:relative}
+
+/* 1. portada (B) */
+.hero{position:relative;height:100vh;min-height:620px;color:#FFFFFF;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,26,23,.25) 0%,rgba(28,26,23,0) 30%,rgba(28,26,23,.55) 100%)}
+.hero .in{position:absolute;left:0;right:0;bottom:64px;z-index:2}
+.hero .in .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.hero h1{font:200 clamp(60px,8vw,128px)/.95 var(--sans);letter-spacing:-.045em}
+@media (min-width:901px){.hero h1{white-space:nowrap}}
+.hero h1 .script{font-size:1.32em;line-height:0;color:#FFFFFF}
+.hero p{font-size:16px;font-weight:400;max-width:360px;margin-bottom:26px}
+.hero .lab{margin-bottom:24px;color:rgba(255,255,255,.9)}
+.hero .acts{display:flex;gap:26px;align-items:center}
+.hero .btn{background:#FFFFFF;color:var(--ink)}.hero .btn:hover{background:var(--pink);color:#FFFFFF}
+.hero .rt{position:relative}
+.hero .note{color:#FFFFFF;right:0;top:-70px;font-size:32px}
+.hero .note svg{transform:scaleX(-1) rotate(-30deg);margin:4px 0 0 30px}
+
+/* 2. franja */
+/* franja en movimiento (como la web actual), en cian */
+.strip{background:var(--cyan);color:#FFFFFF;overflow:hidden;padding:13px 0;white-space:nowrap;line-height:1}
+.strip .track{display:inline-flex;animation:marq 38s linear infinite}
+.strip .it{display:inline-flex;align-items:center;gap:.32em;padding:0 26px;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.strip .it{position:relative}
+.strip .it::after{content:"";position:absolute;right:-1.5px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:#FFFFFF;opacity:.7}
+.strip .script,.strip .t{font:inherit;letter-spacing:inherit;text-transform:inherit;color:#FFFFFF}
+.strip:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.strip .track{animation:none}}
+
+/* 3. conóceme (B, con nota de la J) */
+.about{display:grid;grid-template-columns:1fr 1fr;background:var(--cream)}
+.about .ph{position:relative;min-height:760px;background:#FFFFFF}
+.about .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.about .ph .note{right:60px;top:110px}
+.about .ph .note svg{width:45px;height:70px;margin:5px auto 0}
+.about .t{display:flex;flex-direction:column;justify-content:center;padding:100px max(48px,calc((100vw - 1240px)/2 + 48px)) 100px 90px}
+.about .lab{margin-bottom:30px}
+.about p{max-width:440px;margin:34px 0 40px;font-size:16px;color:#1C1A17}
+
+/* 4. servicios en zigzag (D) */
+.services{padding:150px 0 140px}
+.services .head{text-align:center;margin-bottom:100px}
+.services .head .lab{display:block;margin-bottom:24px}
+.services .head h2 .script{font-size:1.45em}
+.row{display:grid;grid-template-columns:1.25fr 1fr;gap:90px;align-items:center;margin-bottom:110px}
+.row:last-of-type{margin-bottom:0}.row:nth-child(even){grid-template-columns:1fr 1.25fr}
+.row:nth-child(even) .ph{order:2}
+.row .ph{aspect-ratio:5/4;overflow:hidden;background:var(--cream)}
+.row img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.row:hover img{transform:scale(1.05)}.row .n{font-family:var(--script);color:var(--pink);font-size:46px;line-height:1}
+.row h3{font:200 clamp(40px,4vw,60px)/1 var(--sans);letter-spacing:-.035em;margin:10px 0 16px}
+.row p{color:#1C1A17;max-width:360px;margin-bottom:24px}
+.services .row{text-align:center}
+.services .row p{margin-inline:auto}
+@media (min-width:901px){.services .row:first-of-type > :not(.ph){translate:12.5%}}
+
+/* 5. cómo trabajamos (B + comparador con notas de la J) */
+.process{padding:140px 0;background:#FFFFFF;border-top:1px solid var(--hair)}
+.process .head{max-width:980px;margin-bottom:80px}
+.process .head .lab{display:block;margin-bottom:26px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.step .n{font:200 110px/1 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--ink);transition:color .3s}
+.step:hover .n{color:var(--cyan);-webkit-text-stroke-color:var(--cyan)}
+.step h3{font:400 13px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:24px 0 12px;padding-top:20px;border-top:1px solid var(--ink)}
+.step p{font-size:14px;color:#1C1A17}
+.cmpw{position:relative;max-width:960px;margin:110px auto 0}
+.cmp{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--cream);--s:50%;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
+.cmp .after{clip-path:inset(0 0 0 var(--s))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--s);width:1px;background:#FFFFFF}
+.cmp .knob{position:absolute;top:50%;left:var(--s);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#FFFFFF;display:grid;place-items:center;font-size:13px;box-shadow:0 4px 14px rgba(28,26,23,.18)}
+.cmp .t{display:none;position:absolute;top:16px;background:#FFFFFF;padding:8px 14px;font:500 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.cmp .t.l{left:16px}.cmp .t.r{right:16px;background:var(--pink);color:#FFFFFF}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.cmpw .note.l{left:-140px;top:34%}
+.cmpw .note.l svg{margin:6px 0 0 40px;transform:rotate(-10deg)}
+.cmpw .note.r{right:-170px;bottom:22%}
+.cmpw .note.r svg{margin:6px 0 0 -24px}
+
+/* testimonio (B, firma de la J) */
+.quote{background:var(--ink);color:#FFFFFF;padding:140px 0;text-align:center}
+.quote .script{display:block;font-size:56px;margin-bottom:20px;line-height:1}
+.quote blockquote{font:200 clamp(34px,4.2vw,60px)/1.2 var(--sans);letter-spacing:-.025em;max-width:980px;margin:0 auto}
+.quote cite{display:flex;justify-content:center;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:34px;font-style:normal}
+.quote cite b{font-family:var(--script);font-weight:400;font-size:38px;color:var(--pink);line-height:1}
+.quote cite i{font:500 14px/1 var(--sans);font-style:normal;color:rgba(255,255,255,.6)}
+.quote .qm{display:block;width:44px;height:40px;margin:0 auto 40px;fill:#F5EFE5}
+.quote cite span{font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* 6. piezas (B) */
+.shop{padding:140px 0}
+.shop .top{display:flex;justify-content:space-between;align-items:end;margin-bottom:56px;gap:20px;position:relative}
+.shop .lab{display:block;margin-bottom:22px}
+.shop .top .note{right:10px;top:-34px;font-size:28px}
+.shop .top .note svg{transform:rotate(80deg);margin:14px 0 0 60px}
+.lda-home .note svg{stroke-width:1.6}
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.item .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--cream)}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.item:hover .ph img{transform:scale(1.05)}
+.item .lbl{position:absolute;top:14px;left:14px;background:#FFFFFF;padding:7px 12px;font:400 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.item h3{font:300 17px/1.3 var(--sans);margin-top:16px}
+.item .price{color:var(--pink);font-weight:600;font-size:13px;margin-top:4px;letter-spacing:.04em}
+.item .price.s{color:var(--muted);font-weight:400}
+
+/* 7. aprende: banda cian con título grande (rescatada de la web actual) + tarjeta montada */
+.learn{padding-bottom:140px}
+.learn .band{background:var(--cyan);color:#FFFFFF;text-align:center;padding:80px 0 270px}
+.learn .band .lab{color:#FFFFFF;display:block;margin-bottom:26px}
+.learn .band h2{font:200 clamp(32px,3.9vw,60px)/1.1 var(--sans);letter-spacing:-.03em}
+@media (min-width:901px){.learn .band h2{white-space:nowrap}}
+.learn .band h2 .script{font-size:1.32em;line-height:0;color:#FFFFFF}
+.learn .card{display:grid;grid-template-columns:1fr 1.1fr;margin-top:-190px;position:relative;z-index:2}
+.learn .box{background:var(--cream);padding:64px 60px;display:flex;flex-direction:column;justify-content:center}
+.learn .box .lab{color:var(--cyan)}
+.learn .box h3{font:200 clamp(38px,3.6vw,54px)/1.02 var(--sans);letter-spacing:-.03em;margin:20px 0 22px}
+.learn .ph{position:relative;min-height:560px;overflow:visible}
+.learn .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.learn .btn{align-self:flex-start}
+.learn p{color:#1C1A17;margin-bottom:26px}
+.learn dl{display:flex;gap:40px;margin-bottom:34px;padding-top:20px;border-top:1px solid var(--hair)}
+.learn dt{font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.learn dd{font:300 16px/1 var(--sans)}
+.learn .note{right:40px;bottom:-62px;color:var(--cyan);font-size:36px}
+.learn .note svg{transform:rotate(200deg);margin:0 0 6px 0}
+
+/* 8. encargo (B dentro del marco de la J) */
+.close{padding:0 0 140px}
+.close .box{position:relative;padding:40px 40px 0;text-align:center}
+.close .tagx{position:absolute;left:50%;top:-26px;transform:translateX(-50%);background:#FFFFFF;padding:0 20px;font-family:var(--script);color:var(--pink);font-size:42px;line-height:1}
+.close .lab{display:block;margin-bottom:30px}
+.close h2{font:200 clamp(56px,7vw,108px)/1 var(--sans);letter-spacing:-.045em}
+.close h2 .script{font-size:1.32em;line-height:0;white-space:nowrap;color:var(--ink)}
+.close p{margin:30px auto 44px;font-size:16px;color:#1C1A17}
+.close .row2{display:flex;gap:30px;justify-content:center;align-items:center;flex-wrap:wrap}
+
+/* pie (A) */
+footer{background:#161616;color:#FFFFFF;padding:80px 0 30px}
+footer .top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.18)}
+footer .brand{grid-column:auto;width:300px;flex:none}
+footer .motto{font:300 44px/1.02 var(--sans);letter-spacing:-.02em;margin-top:-.2em}
+footer .motto b{font-weight:700;color:var(--pink)}
+footer .motto .script{color:var(--cyan);font-size:1.32em;line-height:1}
+footer .col.nav{grid-column:auto}
+footer .col.soc{grid-column:auto}
+footer .sq{display:flex;gap:16px;margin-bottom:28px}
+footer .sq a{width:48px;height:48px;display:grid;place-items:center;background:#2a2a2a;font:600 12px/1 var(--sans);letter-spacing:.04em;transition:background .3s}
+footer .sq a:hover{background:#3a3a3a}
+footer .legal .lk{display:flex;gap:32px}
+footer .legal a:hover{color:#FFFFFF}
+/* botón flotante de WhatsApp, en negro de la marca */
+.wa{position:fixed;right:28px;bottom:28px;z-index:50;width:58px;height:58px;border-radius:50%;background:var(--ink);color:#FFFFFF;display:grid;place-items:center;box-shadow:0 8px 24px rgba(28,26,23,.25),0 0 0 1px rgba(255,255,255,.14);transition:background .3s,color .3s,transform .3s}
+.wa svg{width:34px;height:34px}.wa svg .ph{fill:var(--ink);transition:fill .3s}.wa:hover svg .ph{fill:#FFFFFF}
+.wa:hover{background:#FFFFFF;color:var(--ink);transform:translateY(-2px)}
+footer .news{grid-column:auto;width:300px}
+footer h4{font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:22px}
+footer li{list-style:none;margin-bottom:10px;font-size:14px}
+footer form{display:flex;border-bottom:1px solid rgba(255,255,255,.5)}
+footer input{flex:1;background:none;border:0;color:#FFFFFF;height:44px;font:300 14px var(--sans)}
+footer input::placeholder{color:rgba(255,255,255,.5)}
+footer button{background:none;border:0;color:#FFFFFF;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+footer .legal{display:flex;justify-content:space-between;padding-top:24px;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.5)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1180px){.cmpw .note,.learn .note,.shop .top .note{display:none}.cmp .t{display:block}}
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  header nav a:not(.enc){display:none}header .wrap{height:64px}.logo{font-size:30px}
+  .hero .in{bottom:60px}.hero .in .wrap{grid-template-columns:1fr;gap:20px}.hero .note{display:none}
+  .about{grid-template-columns:1fr}.about .ph{min-height:460px}.about .t{padding:70px 20px}.about .ph .note{right:20px;top:40px;font-size:26px}
+  .services,.process,.shop,.close{padding:90px 0}.services .head{margin-bottom:56px}
+  .row,.row:nth-child(even){grid-template-columns:1fr;gap:24px;margin-bottom:64px}.row:nth-child(even) .ph{order:0}
+  .steps{grid-template-columns:1fr 1fr;gap:40px 20px}.step .n{font-size:76px}
+  .cmp{aspect-ratio:4/3}
+  .shop .top{flex-direction:column;align-items:flex-start}
+  .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+  .learn{padding-bottom:90px}.learn .band{padding:80px 0 190px}
+  .learn .card{grid-template-columns:1fr;margin-top:-110px}.learn .ph{min-height:300px;order:-1}.learn .box{padding:40px 28px}
+  .quote cite{flex-direction:column;align-items:center;gap:10px}.quote cite i{display:none}
+  .close{padding:0 0 90px}.close .box{padding:30px 20px 0}
+  footer .top{flex-direction:column;gap:44px}footer .news{width:100%}
+  footer .legal{flex-direction:column;gap:14px}footer .legal .lk{gap:20px;flex-wrap:wrap}
+  .wa{right:16px;bottom:16px;width:52px;height:52px}
+}
+
+/* conóceme con aire: separada de la franja y dentro de los márgenes de la página */
+.about{background:#FFFFFF;max-width:1240px;margin:0 auto;padding:130px 48px}
+.about .ph{min-height:640px}
+.about .t{background:var(--cream);padding:80px 70px}
+.about .details-line .script{position:relative;top:-.055em}
+@media (min-width:1100px){
+  .about{grid-template-columns:46% 54%}
+  .about .t{padding-inline-end:40px}
+  .about .details-line{white-space:nowrap}
+}
+.services{padding-top:20px}
+@media (max-width:900px){.services{padding-top:40px}.about{padding:56px 20px}.about .ph{min-height:420px}.about .t{padding:50px 26px}}
+
+/* portada: texto en una sola columna (título, párrafo, botones) */
+.hero .in{bottom:80px}
+.hero .in .wrap{display:block}
+.hero h1{font-size:clamp(54px,7vw,112px);line-height:.98;margin-bottom:30px}
+.hero p{max-width:480px;margin-bottom:30px}
+@media (max-width:900px){.hero .in{bottom:60px}}
+/* ===== ESCALA ÚNICA: 11 etiqueta · 18 texto · 30 destacado (24 móvil) · ~52 sección · ~80 página ===== */
+/* etiquetas */
+.lab,.item .lbl,.cmp .t,.learn dt,.quote cite span{font-size:12px}
+/* texto */
+.hero p,.about p,.close p,.step p,.row p,.learn p,.learn dd,.quote cite i{font-size:16px;line-height:1.65}
+.item .price{font-size:16px;font-weight:500;letter-spacing:0}
+/* destacado */
+.item h3,.learn .box h3{font:200 30px/1.2 var(--sans);letter-spacing:-.02em}
+.step h3{font:200 30px/1.2 var(--sans);letter-spacing:-.02em;text-transform:none}
+/* título de sección */
+.close h2,.learn .band h2,.quote blockquote,.row h3{font-size:clamp(38px,3.6vw,54px);line-height:1.1}
+.close h2 .script,.learn .band h2 .script{font-size:1.5em;line-height:1;vertical-align:-.1em}
+/* título de página */
+.hero h1{font-size:clamp(48px,5.6vw,84px);line-height:1}
+@media (max-width:900px){
+  .item h3,.learn .box h3,.step h3{font-size:24px}
+  .hero h1{font-size:48px}
+}
+@media (max-width:900px){.item h3{font:400 16px/1.3 var(--sans);letter-spacing:0}}
+@media (max-width:900px){.big .script{white-space:normal}}
+</style>
+<link rel="stylesheet" href="/web-publica/navegacion.css">
+<link rel="stylesheet" href="/web-publica/tipografia.css">
+<script src="/web-publica/contenido.js"></script>
+</head>
+<body class="lda-home">
+
+<header id="hd">
+  <div class="wrap">
+    <a href="/" class="logo">Life Deco Art</a>
+    <nav><a href="/" aria-current="page">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto">Contacto</a><a href="/encargo-personalizado" class="enc">Crear encargo</a></nav><details class="lda-preview-menu"><summary>Menú</summary><div aria-label="Navegación principal"><a href="/" aria-current="page">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto">Contacto</a><a href="/encargo-personalizado" class="enc">Crear encargo</a></div></details>
+  </div>
+</header>
+
+<section class="hero">
+  <video src="https://lifedecoart.com/api/hero-video" poster="https://lifedecoart.com/api/hero-poster" autoplay muted loop playsinline></video>
+  <div class="in">
+    <div class="wrap">
+      <h1>La evolución<br>de una <span class="script">idea.</span></h1>
+      <p>Convierto momentos importantes: una boda, un cumpleaños, un "gracias", en piezas atemporales.</p>
+      <div class="acts"><a href="/tienda" class="btn">Comprar</a><a href="/aprende" class="line">Aprender</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-label="10% off en tu primera compra"><div class="track" aria-hidden="true">
+  <span class="it"><span class="script">10% off</span><span class="t">en tu primera compra</span></span><span class="it"><span class="script">10% off</span><span class="t">en tu primera compra</span></span><span class="it"><span class="script">10% off</span><span class="t">en tu primera compra</span></span><span class="it"><span class="script">10% off</span><span class="t">en tu primera compra</span></span><span class="it"><span class="script">10% off</span><span class="t">en tu primera compra</span></span>
+  <span class="it"><span class="script">10% off</span><span class="t">en tu primera compra</span></span><span class="it"><span class="script">10% off</span><span class="t">en tu primera compra</span></span><span class="it"><span class="script">10% off</span><span class="t">en tu primera compra</span></span><span class="it"><span class="script">10% off</span><span class="t">en tu primera compra</span></span><span class="it"><span class="script">10% off</span><span class="t">en tu primera compra</span></span>
+</div></div>
+
+<section class="about">
+  <div class="ph">
+    <img src="https://firebasestorage.googleapis.com/v0/b/lifedecoart-cms.firebasestorage.app/o/content-files%2Fcms-published%2F265eb2ba-e3cc-4b74-bcea-eda33d34ff34?alt=media&amp;token=7b1988b6-c42c-4470-87b3-ef179e79168b" alt="Melani">
+    <div class="note">¡hola!<svg viewBox="0 0 40 62" aria-hidden="true"><path d="M29 3 C30 24, 20 45, 7 56"/><path d="M8 46 L7 56 L17 54"/></svg></div>
+  </div>
+  <div class="t rv">
+    <span class="lab">Conóceme</span>
+    <h2 class="big">Soy Melani,<br>me<br>apasionan<br><span class="details-line">los <span class="script">detalles.</span></span></h2>
+    <p>Trabajo con personas, marcas y espacios que tienen algo importante que decir y quieren decirlo con belleza.</p>
+    <a href="/sobre-mi" class="line">Ver mi historia</a>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap">
+    <div class="head rv"><span class="lab">Servicios</span><h2 class="big">En qué puedo <span class="script">ayudarte</span></h2></div>
+    <a class="row rv" href="/tienda"><div class="ph"><img src="https://firebasestorage.googleapis.com/v0/b/lifedecoart-cms.firebasestorage.app/o/content-files%2Finicio%2F1786503918975_Dise-o-sin-t-tulo-2.webp?alt=media&amp;token=5a594ef1-c02e-4fea-add9-4ddefb8d2a94" alt=""></div><div><span class="n">uno</span><h3>Personalizados</h3><p>Cuadros, bandejas y regalos con tu nombre, frase o fecha especial.</p></div></a>
+    <a class="row rv" href="/contacto"><div class="ph"><img src="https://firebasestorage.googleapis.com/v0/b/lifedecoart-cms.firebasestorage.app/o/content-files%2Finicio%2F1786503962208_ChatGPT-Image-31-jul-2026-21_45_27.webp?alt=media&amp;token=5a00c0e3-3525-4bf0-9a15-3eb80565e93b" alt=""></div><div><span class="n">dos</span><h3>Rotulación</h3><p>Letras y señalización a mano para vitrinas y oficinas.</p></div></a>
+    <a class="row rv" href="/contacto"><div class="ph"><img src="https://firebasestorage.googleapis.com/v0/b/lifedecoart-cms.firebasestorage.app/o/content-files%2Finicio%2F1786503939192_IMG_5613.webp?alt=media&amp;token=fd70976b-3481-4f99-b56a-7936fddf92be" alt=""></div><div><span class="n">tres</span><h3>Packaging</h3><p>Empaques y etiquetas con lettering personalizado para tu marca.</p></div></a>
+    <a class="row rv" href="/tienda"><div class="ph"><img src="https://firebasestorage.googleapis.com/v0/b/lifedecoart-cms.firebasestorage.app/o/content-files%2Finicio%2F1786503946781_ChatGPT-Image-2-ago-2026-08_05_14.webp?alt=media&amp;token=5b9333d4-2b94-4d22-8a74-c641ecd6acc1" alt=""></div><div><span class="n">cuatro</span><h3>Souvenirs</h3><p>Detalles personalizados para bodas y celebraciones.</p></div></a>  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <div class="head rv"><span class="lab">Cómo trabajamos</span><h2 class="big">Un proceso artesanal,<br>respaldado por<br><span class="script">garantías reales.</span></h2></div>
+    <div class="steps">
+      <div class="step rv"><div class="n">01</div><h3>Cuéntame tu idea</h3><p>Escríbeme qué quieres celebrar o regalar, y a quién va dirigido.</p></div>
+      <div class="step rv"><div class="n">02</div><h3>Boceto</h3><p>Te comparto un boceto digital antes de empezar a producir.</p></div>
+      <div class="step rv"><div class="n">03</div><h3>Trazo a mano</h3><p>Cada letra se dibuja con cuidado, cuidando cada detalle.</p></div>
+      <div class="step rv"><div class="n">04</div><h3>Entrega</h3><p>Recibes tu pieza lista, empacada con el mismo cuidado con que se hizo.</p></div>
+    </div>
+    <div class="cmpw rv">
+      <div class="cmp" id="cmp">
+        <img src="https://lifedecoart.com/imagenes-proceso/boceto.jpg" alt="Boceto">
+        <img class="after" src="https://firebasestorage.googleapis.com/v0/b/lifedecoart-cms.firebasestorage.app/o/content-files%2Fcms-published%2Fad91b5c9-8327-4de9-af8d-fd34b76001fb?alt=media&amp;token=3cfb68c8-5eda-41dc-92b9-63188a330f76" alt="Pieza terminada">
+        <span class="bar"></span><span class="knob">‹ ›</span>
+        <span class="t l">Boceto</span><span class="t r">Pieza terminada</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar boceto y pieza terminada">
+      </div>
+      <div class="note l">primero, el boceto<svg viewBox="0 0 70 40"><path d="M4 4 C 20 30, 45 34, 62 30"/><path d="M54 24 L62 30 L54 35"/></svg></div>
+      <div class="note r"><svg viewBox="0 0 70 40" aria-hidden="true"><path d="M68 36 C 56 13, 35 5, 4 8"/><path d="M14 2 L4 8 L13 15"/></svg>y luego, la pieza</div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap rv">
+    <svg class="qm" viewBox="0 0 44 40" aria-hidden="true"><path d="M11 3a7.5 7.5 0 0 1 7.5 7.5c0 8-3.5 18-6.5 26h-2c-3-8-6.5-18-6.5-26A7.5 7.5 0 0 1 11 3z"/><path d="M33 3a7.5 7.5 0 0 1 7.5 7.5c0 8-3.5 18-6.5 26h-2c-3-8-6.5-18-6.5-26A7.5 7.5 0 0 1 33 3z"/></svg>
+    <blockquote>"La bandeja quedó preciosa, mi mamá lloró al verla."</blockquote>
+    <cite><b>Carolina Reyes</b><i aria-hidden="true">-</i><span>Pieza personalizada</span></cite>
+  </div>
+</section>
+
+<section class="shop">
+  <div class="wrap">
+    <div class="top rv">
+      <div><span class="lab">Del estudio</span><h2 class="big">Piezas recientes</h2></div>
+      <div class="note">recién salidas del taller<svg viewBox="0 0 70 40"><path d="M4 4 C 20 30, 45 34, 62 30"/><path d="M54 24 L62 30 L54 35"/></svg></div>
+      <a href="/tienda" class="line">Ver la tienda</a>
+    </div>
+    <div class="items">
+      <a class="item rv" href="/tienda"><div class="ph"><img src="https://firebasestorage.googleapis.com/v0/b/lifedecoart-cms.firebasestorage.app/o/content-images%2Fproducts%2F1794539953777_1.webp?alt=media&amp;token=9c8b01e1-4f7f-42cd-9108-610ae0fe72e0" alt=""><span class="lbl">Bestseller</span></div><h3>Bandeja "Te Elijo Hoy"</h3><div class="price">RD$2,220</div></a>
+      <a class="item rv" href="/tienda"><div class="ph"><img src="https://firebasestorage.googleapis.com/v0/b/lifedecoart-cms.firebasestorage.app/o/content-images%2Fproducts%2F1794540000608_11.webp?alt=media&amp;token=c839ea71-b1fa-4ede-8f9a-0867620b5124" alt=""></div><h3>Cartel de Propuesta</h3><div class="price">RD$1,600</div></a>
+      <a class="item rv" href="/tienda"><div class="ph"><img src="https://firebasestorage.googleapis.com/v0/b/lifedecoart-cms.firebasestorage.app/o/content-images%2Fproducts%2F1794540037510_9.webp?alt=media&amp;token=8d958845-e370-4c50-bbda-d866f5beacfe" alt=""><span class="lbl">Bestseller</span></div><h3>Caja Recuerdo de Nacimiento</h3><div class="price">RD$1,870</div></a>
+      <a class="item rv" href="/tienda"><div class="ph"><img src="https://firebasestorage.googleapis.com/v0/b/lifedecoart-cms.firebasestorage.app/o/content-images%2Fproducts%2F1794540080216_3.webp?alt=media&amp;token=906f0c2e-d978-4638-a7bf-7aa4c2ae9fe9" alt=""><span class="lbl">Ed. limitada</span></div><h3>Caja Sorpresa Kraft con Lazo</h3><div class="price s">Próximamente</div></a>
+    </div>
+  </div>
+</section>
+
+<section class="learn">
+  <div class="band"><div class="wrap rv"><h2>¿Y si también <span class="script">aprendes</span> a hacerlo?</h2></div></div>
+  <div class="wrap"><div class="card rv">
+  <div class="box">
+    <span class="lab">Inscripciones abiertas</span>
+    <h3>Lettering desde cero</h3>
+    <p>Descubre el poder de tu propio trazo. En este workshop intensivo aprenderás las bases estructurales y el manejo de herramientas profesionales.</p>
+    <dl><div><dt>Fecha</dt><dd>17 de octubre, 2026</dd></div><div><dt>Modalidad</dt><dd>Online</dd></div></dl>
+    <a href="/aprende" class="btn">Reservar mi plaza</a>
+  </div>
+  <div class="ph"><img src="https://firebasestorage.googleapis.com/v0/b/lifedecoart-cms.firebasestorage.app/o/content-files%2Finicio%2F1786504061527_pexels-pavel-danilyuk-6925175.webp?alt=media&amp;token=df55a996-0d9b-4f8a-919f-9cd47b968f23" alt="">
+    <div class="note"><svg viewBox="0 0 70 40"><path d="M4 4 C 20 30, 45 34, 62 30"/><path d="M54 24 L62 30 L54 35"/></svg>¡te espero!</div>
+  </div>
+  </div></div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <div class="box rv">
+     <span class="lab">Encargo a medida</span>
+      <h2>¿Tienes otra idea<br>en <span class="script">mente?</span></h2>
+      <p>Hagamos una pieza 100% a medida, creada desde cero para ti.</p>
+      <div class="row2"><a href="/encargo-personalizado" class="btn">Crear encargo</a><a href="https://wa.me/18495390410" class="line">WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><p class="motto">Letras<br><b>BONITAS</b><br>y con<br><span class="script">propósito</span>.</p></div>
+      <div class="col nav"><h4>Explora</h4><ul><li><a href="/">Inicio</a></li><li><a href="/sobre-mi">Sobre mí</a></li><li><a href="/tienda">Tienda</a></li><li><a href="/aprende">Aprende</a></li><li><a href="/contacto">Contacto</a></li></ul></div>
+      <div class="col soc"><h4>Sígueme</h4><div class="sq"><a href="#" aria-label="Facebook">FB</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="TikTok">TT</a><a href="#" aria-label="Pinterest">PIN</a></div><ul><li><a href="mailto:hola@lifedecoart.com">hola@lifedecoart.com</a></li><li><a href="tel:+18495390410">+1 849-539-0410</a></li></ul></div>
+      <div class="news"><h4>Comunidad</h4><form onsubmit="return false"><input type="email" placeholder="Tu correo" aria-label="Correo"><button>Unirme</button></form></div>
+    </div>
+    <div class="legal"><span>© 2026</span><span class="lk"><a href="/politica-de-privacidad">Política de privacidad</a><a href="/terminos-y-condiciones">Términos y condiciones</a></span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/18495390410" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.4.7 4.7 1.9 6.6L3.4 28.6l6.6-1.8c1.8 1 3.9 1.5 6 1.5 7.2 0 13-5.6 13-12.7S23.2 3 16 3z"/><path class="ph" transform="translate(5.8 5.4) scale(.85)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const hd=document.getElementById('hd');
+const upd=()=>hd.classList.toggle('solid',scrollY>innerHeight-90);upd();addEventListener('scroll',upd,{passive:true});
+const cmp=document.getElementById('cmp'),rg=cmp.querySelector('input');
+const set=v=>{cmp.style.setProperty('--s',v+'%');rg.value=v};
+rg.addEventListener('input',()=>set(rg.value));
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();const pts=[50,22,78,50];let i=0;
+ const step=()=>{if(i>=pts.length-1)return;const a=pts[i],b=pts[i+1],t0=performance.now(),d=900;
+  const f=t=>{const k=Math.min(1,(t-t0)/d);set(a+(b-a)*ease(k));if(k<1)requestAnimationFrame(f);else{i++;step()}};requestAnimationFrame(f)};step()}),{threshold:.5}).observe(cmp);
+</script>
+<script src="/web-publica/lda-camelia-fijo.js"></script>
+<script src="/web-publica/dda-formularios.js"></script>
+<script src="/web-publica/catalogo.js"></script>
+</body>
+</html>

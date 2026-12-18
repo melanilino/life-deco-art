@@ -1,0 +1,72 @@
+/* ===== TIPOGRAFÍA según la guía (tipografia.html) =====
+   Se carga la última en todas las páginas. Cambia grosores y entreletras;
+   los tamaños siguen siendo los de cada página. Camelia no se toca.
+   "html body" sube la prioridad. */
+
+/* 200 · títulos grandes */
+html body h1,html body .big,html body .hero h1,html body .rs h1,html body .art h1,html body .ws .date{font-weight:200}
+
+/* 400 · precios grandes (cursos, talleres y ficha de producto) */
+html body .price-c,html body .crs .card .price,html body .pd .info .price{font-weight:400}
+
+/* tamaños de escritorio: título grande 80 px, título de sección 60 px */
+@media (min-width:901px){
+  html body .big,html body .hero h1,html body .rs h1,html body .art h1{font-size:80px}
+  html body .close h2,html body .faq h2,html body .learn .band h2,html body .h2,html body .quote blockquote,html body .philo p,html body .services h3,html body .pd .info h1{font-size:60px}
+}
+
+/* 200 · títulos de sección */
+html body .close h2,html body .faq h2,html body .learn .band h2,html body .h2,html body .quote blockquote,html body .philo p,
+html body .services h3,html body .pd .info h1{font-weight:200}
+
+/* 200 · destacados */
+html body .item h3,html body .learn .box h3,html body .step h3,html body .course h3,html body .ws h3,
+html body .com .card h3,html body .ess h3,html body .res h3,html body .post h3,html body .story .lead,html body .story blockquote,
+html body .svc b,html body .types h3,html body .next h3,html body .art .dek,html body .legal-b .dek,html body .art .body h2,
+html body .map h2,html body .com blockquote{font-weight:200}
+
+/* 300 · todo lo que se lee */
+html body,html body p,html body .hero p,html body .legal-b h2,html body .map li code,html body .price-c small,
+html body .crs .card .price small,html body .item .meta p,
+html body select,html body option,html body input,html body textarea{font-weight:300}
+
+/* 500 · preguntas, etiquetas, botones, enlaces y precios de la tienda */
+html body .lab,html body .btn,html body .line,html body .go,html body .more-btn button,html body footer button,html body footer h4,
+html body .item .lbl,html body .pd .main .lbl,html body .fmt,html body .res .fmt,
+html body footer .sq a,html body .share a,html body footer .motto b{font-weight:500}
+
+/* 400 · menú y pestañas; la página activa en 500 */
+html body header nav a,html body .tabs button,html body .lda-preview-menu summary,html body .lda-preview-menu>div a{font-weight:400}
+html body header nav a[aria-current],html body header nav a.enc[aria-current],html body .tabs button.on,html body .tabs button[aria-selected="true"],
+html body .lda-preview-menu>div a[aria-current]{font-weight:500}
+
+/* entreletra única para todo lo pequeño en mayúsculas: 0,24 em */
+html body .lab,html body .crumbs,html body .item .lbl,html body .pd .main .lbl,html body .learn dt,html body .meta3 dt,
+html body .crs .card dt,html body .fld label,html body .bar label,html body .item .days,html body .ws .cupo,html body .crs .card .cupo,
+html body .post .ft,html body .post .ft span:first-child,html body .art .when,html body .art .by .who span,html body .map h2 small,
+html body .map li .st,html body .pd .f>span,html body .cmp .t,html body .quote cite span,html body .ws .date small,
+html body footer h4,html body .blocks h2,html body .fmt,html body .res .fmt,html body .strip .it,html body .rs .shots .nav span,
+html body .com blockquote cite,html body .gap,
+html body header nav a,html body .tabs button,html body .lda-preview-menu summary,html body .lda-preview-menu>div a,
+html body .btn,html body .line,html body .go,html body .more-btn button,html body footer button{letter-spacing:.24em}
+
+/* 500 · precios de la tienda */
+html body .item .price,html body .item .price.s{font-weight:500}
+
+/* nombres de producto en las cuadrículas: siempre 2 líneas en escritorio */
+@media (min-width:901px){
+  html body .item h3,html body .related .item h3,html body .shop .item h3{min-height:2.4em;text-wrap:balance}
+}
+
+/* descripción en las tarjetas de producto: siempre 3 líneas */
+html body .item h3 + p{min-height:calc(3 * 1.5em);line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+
+/* 400 · preguntas frecuentes */
+html body .qa summary{font-weight:400}
+
+/* ===== CAMELIA (2026-12-17) =====
+   Medido: la "x" de Camelia mide 0,34 em y la de Montserrat 0,52 em, y Camelia
+   apoya sus letras 0,06 em por encima de la línea base. Para que una palabra en
+   Camelia se vea del mismo tamaño que el texto de al lado: 1,5 veces su tamaño
+   y 0,06 em más abajo. Vale para todas las palabras en Camelia dentro de un título o frase. */
+html body .script:not(.strip *){font-size:1.5em !important;line-height:1 !important;vertical-align:-.06em !important}

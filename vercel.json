@@ -222,35 +222,40 @@
     },
     {
       "source": "/",
-      "destination": "/Inicio.dc.html"
+      "destination": "/web-publica/inicio.html"
     },
     {
       "source": "/sobre-mi",
-      "destination": "/Sobre Mi.dc.html"
+      "destination": "/web-publica/sobre-mi.html"
     },
     {
       "source": "/tienda",
-      "destination": "/Tienda.dc.html"
+      "destination": "/web-publica/tienda.html"
     },
     {
       "source": "/aprende",
-      "destination": "/Aprende.dc.html"
+      "destination": "/web-publica/aprende.html"
     },
     {
       "source": "/contacto",
-      "destination": "/Contacto.dc.html"
+      "destination": "/web-publica/contacto.html"
     },
     {
       "source": "/blog",
-      "destination": "/Blog Post.dc.html"
+      "has": [{"type":"query","key":"id"}],
+      "destination": "/web-publica/articulo.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/web-publica/blog.html"
     },
     {
       "source": "/politica-de-privacidad",
-      "destination": "/Politica de Privacidad.dc.html"
+      "destination": "/web-publica/legal.html"
     },
     {
       "source": "/terminos-y-condiciones",
-      "destination": "/Terminos y Condiciones.dc.html"
+      "destination": "/web-publica/legal.html"
     },
     {
       "source": "/cms",
@@ -258,55 +263,55 @@
     },
     {
       "source": "/tienda/bandeja-te-elijo-hoy",
-      "destination": "/Productos.dc.html"
+      "destination": "/web-publica/producto.html"
     },
     {
       "source": "/tienda/producto",
-      "destination": "/Productos.dc.html"
+      "destination": "/web-publica/producto.html"
     },
     {
       "source": "/aprende/cursos/lettering-para-bodas",
-      "destination": "/Aprende Detalle.dc.html"
+      "destination": "/web-publica/curso.html"
     },
     {
       "source": "/aprende/curso",
-      "destination": "/Aprende Detalle.dc.html"
+      "destination": "/web-publica/curso.html"
     },
     {
       "source": "/aprende/talleres/lettering-desde-cero",
-      "destination": "/Aprende Detalle.dc.html"
+      "destination": "/web-publica/taller.html"
     },
     {
       "source": "/aprende/taller",
-      "destination": "/Aprende Detalle.dc.html"
+      "destination": "/web-publica/taller.html"
     },
     {
       "source": "/aprende/gratis/plantilla-trazos-basicos",
-      "destination": "/Recursos.dc.html"
+      "destination": "/web-publica/recurso.html"
     },
     {
       "source": "/aprende/recurso",
-      "destination": "/Recursos.dc.html"
+      "destination": "/web-publica/recurso.html"
     },
     {
       "source": "/servicios/rotulacion",
-      "destination": "/Servicios.dc.html"
+      "destination": "/web-publica/servicio.html"
     },
     {
       "source": "/servicios/personalizados",
-      "destination": "/Servicios.dc.html"
+      "destination": "/web-publica/servicio.html"
     },
     {
       "source": "/servicios/packaging",
-      "destination": "/Servicios.dc.html"
+      "destination": "/web-publica/servicio.html"
     },
     {
       "source": "/servicios/souvenirs",
-      "destination": "/Servicios.dc.html"
+      "destination": "/web-publica/servicio.html"
     },
     {
       "source": "/encargo-personalizado",
-      "destination": "/Encargos.dc.html"
+      "destination": "/web-publica/crear-encargo.html"
     }
   ]
 }
