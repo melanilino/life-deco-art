@@ -43,6 +43,9 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('footer .legal > span:first-child').forEach(element => {
+      if (/^©\s*\d{4}$/.test(element.textContent.trim())) element.textContent = '© ' + new Date().getFullYear();
+    });
     const contact = document.querySelector('.ct form');
     if (contact) {
       const name = contact.querySelector('#n');

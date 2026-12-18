@@ -100,6 +100,10 @@ const PAGES = {
       return;
     }
     setTitle(p.name);
+    const gallery = [
+      { url: p.imageUrl, alt: p.imageAlts?.imageUrl || p.name },
+      ...(Array.isArray(p.gallery) ? p.gallery.map(item => typeof item === 'string' ? { url: item } : item) : []),
+    ].filter(item => item && publicUrl(item.url));
     const same = P.filter(x => x.id !== p.id && x.category === p.category), rest = P.filter(x => x.id !== p.id && x.category !== p.category);
     const rel = [...same, ...rest].slice(0, 4);
     const soon = !p.price || /pr[oó]ximamente/i.test(p.price);
@@ -107,7 +111,9 @@ const PAGES = {
     main(`<section class="pd"><div class="wrap">
       ${crumbs([['Tienda', u('tienda')], [p.category, u('tienda')], [p.subcategory, u('tienda')], [p.name]])}
       <div class="grid2">
-        <div class="gal"><div class="main"><img src="${esc(p.imageUrl)}" alt="${esc(p.name)}">${p.tag ? `<span class="lbl">${esc(p.tag)}</span>` : ''}</div></div>
+        <div class="gal"><div class="main">${gallery.length ? `<img src="${publicUrl(gallery[0].url)}" alt="${esc(gallery[0].alt || p.name)}">` : GAP('Foto del producto')}${p.tag ? `<span class="lbl">${esc(p.tag)}</span>` : ''}</div>
+          ${gallery.length > 1 ? `<div class="product-thumbnails">${gallery.map((item, index) => `<button type="button" aria-label="Ver foto ${index + 1}" aria-pressed="${index === 0}" data-photo="${index}"><img src="${publicUrl(item.url)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+        </div>
         <div class="info">
           <span class="lab">${esc(p.subcategory)}</span>
           <h1>${esc(p.name)}</h1>
@@ -131,6 +137,14 @@ const PAGES = {
       ${close('Encargo a medida', '¿Tienes otra idea<br>en <span class="script">mente</span>?', 'Hagamos una pieza 100% a medida, creada desde cero para ti.', 'Crear encargo', u('encargo'), `<a href="${u('contacto')}" class="line">Correo</a>`)}`);
     document.querySelectorAll('.sw button').forEach(b => b.onclick = () => { document.querySelectorAll('.sw button').forEach(x => x.classList.remove('on')); b.classList.add('on'); });
     document.querySelectorAll('.chips button').forEach(b => b.onclick = () => { b.parentElement.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); });
+    const thumbnails = [...document.querySelectorAll('.product-thumbnails button')];
+    thumbnails.forEach(button => button.addEventListener('click', () => {
+      const selected = gallery[Number(button.dataset.photo)];
+      const photo = document.querySelector('.pd .gal .main img');
+      photo.src = selected.url;
+      photo.alt = selected.alt || p.name;
+      thumbnails.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    }));
     const order = document.querySelector('[data-product-order]');
     const updateOrder = () => {
       const text = document.querySelector('.pd .opt input').value.trim();
