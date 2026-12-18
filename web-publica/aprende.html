@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Life Deco Art · Aprende</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Camelia Beauty';src:url('./fonts/camelia-beauty-latin.otf') format('opentype');font-weight:400;font-display:block}
+:root{--ink:#1C1A17;--paper:#FFFFFF;--cream:#F5EFE5;--pink:#F65091;--cyan:#0CC0DF;--muted:#1C1A17;--hair:rgba(28,26,23,.14);
+--sans:'Montserrat',Arial,sans-serif;--script:'Camelia Beauty',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:300 15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 48px}
+.lab{font:500 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.script{font-family:var(--script);font-weight:400;letter-spacing:0;text-transform:none;color:var(--pink)}
+.big{font:200 clamp(48px,5.6vw,84px)/1.02 var(--sans);letter-spacing:-.035em}
+.big .script{font-size:1.32em;line-height:1;white-space:nowrap}
+/* enlace subrayado: la misma línea debajo del texto que en "Crear encargo" */
+.line{display:inline-block;width:fit-content;position:relative;font:500 12px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;transition:color .3s}
+.line::after,header nav .enc::after{content:"";position:absolute;left:0;right:0;bottom:-8px;border-bottom:1px solid currentColor}
+.line:hover{color:var(--pink)}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 30px;background:var(--ink);color:#FFFFFF;font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;transition:background .3s}
+.btn:hover{background:var(--pink)}
+/* colores por área: Tienda en rosa, Aprende en cian */
+a.line[href="/aprende"]:hover{color:var(--cyan)}
+a.btn[href="/aprende"]:hover,.hero a.btn[href="/aprende"]:hover{background:var(--cyan);color:#FFFFFF}
+/* notas a mano (de la J) */
+.note{position:absolute;font-family:var(--script);color:var(--pink);font-size:30px;line-height:1.05;white-space:nowrap;z-index:3;pointer-events:none}
+.note svg{display:block;width:70px;height:40px;stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round}
+
+/* cabecera sobre el vídeo (B) */
+header{position:fixed;top:0;left:0;right:0;z-index:40;color:#FFFFFF;transition:background .4s,color .4s,box-shadow .4s}
+header.solid{background:#FFFFFF;color:var(--ink);box-shadow:0 10px 30px -24px rgba(28,26,23,.35)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{font-family:var(--script);font-size:34px;line-height:1}
+header nav{display:flex;gap:34px;align-items:center}
+header nav a{font:400 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+header nav .enc{position:relative}
+
+/* 1. portada (B) */
+.hero{position:relative;height:100vh;min-height:620px;color:#FFFFFF;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,26,23,.25) 0%,rgba(28,26,23,0) 30%,rgba(28,26,23,.55) 100%)}
+.hero .in{position:absolute;left:0;right:0;bottom:64px;z-index:2}
+.hero .in .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.hero h1{font:200 clamp(60px,8vw,128px)/.95 var(--sans);letter-spacing:-.045em}
+@media (min-width:901px){.hero h1{white-space:nowrap}}
+.hero h1 .script{font-size:1.32em;line-height:0;color:#FFFFFF}
+.hero p{font-size:16px;font-weight:400;max-width:360px;margin-bottom:26px}
+.hero .lab{margin-bottom:24px;color:rgba(255,255,255,.9)}
+.hero .acts{display:flex;gap:26px;align-items:center}
+.hero .btn{background:#FFFFFF;color:var(--ink)}.hero .btn:hover{background:var(--pink);color:#FFFFFF}
+.hero .rt{position:relative}
+.hero .note{color:#FFFFFF;right:0;top:-70px;font-size:32px}
+.hero .note svg{transform:scaleX(-1) rotate(-30deg);margin:4px 0 0 30px}
+
+/* 2. franja */
+/* franja en movimiento (como la web actual), en cian */
+.strip{background:var(--cyan);color:#FFFFFF;overflow:hidden;padding:13px 0;white-space:nowrap;line-height:1}
+.strip .track{display:inline-flex;animation:marq 38s linear infinite}
+.strip .it{display:inline-flex;align-items:center;gap:.32em;padding:0 26px;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.strip .it{position:relative}
+.strip .it::after{content:"";position:absolute;right:-1.5px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:#FFFFFF;opacity:.7}
+.strip .script,.strip .t{font:inherit;letter-spacing:inherit;text-transform:inherit;color:#FFFFFF}
+.strip:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.strip .track{animation:none}}
+
+/* 3. conóceme (B, con nota de la J) */
+.about{display:grid;grid-template-columns:1fr 1fr;background:var(--cream)}
+.about .ph{position:relative;min-height:760px;background:#FFFFFF}
+.about .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.about .ph .note{right:60px;top:110px}
+.about .ph .note svg{transform:rotate(70deg);margin:2px 0 0 0}
+.about .t{display:flex;flex-direction:column;justify-content:center;padding:100px max(48px,calc((100vw - 1240px)/2 + 48px)) 100px 90px}
+.about .lab{margin-bottom:30px}
+.about p{max-width:440px;margin:34px 0 40px;font-size:16px;color:#1C1A17}
+
+/* 4. servicios en zigzag (D) */
+.services{padding:150px 0 140px}
+.services .head{text-align:center;margin-bottom:100px}
+.services .head .lab{display:block;margin-bottom:24px}
+.row{display:grid;grid-template-columns:1.25fr 1fr;gap:90px;align-items:center;margin-bottom:110px}
+.row:last-of-type{margin-bottom:0}.row:nth-child(even){grid-template-columns:1fr 1.25fr}
+.row:nth-child(even) .ph{order:2}
+.row .ph{aspect-ratio:5/4;overflow:hidden;background:var(--cream)}
+.row img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.row:hover img{transform:scale(1.05)}.row .n{font-family:var(--script);color:var(--pink);font-size:46px;line-height:1}
+.row h3{font:200 clamp(40px,4vw,60px)/1 var(--sans);letter-spacing:-.035em;margin:10px 0 16px}
+.row p{color:#1C1A17;max-width:360px;margin-bottom:24px}
+
+/* 5. cómo trabajamos (B + comparador con notas de la J) */
+.process{padding:140px 0;background:#FFFFFF;border-top:1px solid var(--hair)}
+.process .head{max-width:980px;margin-bottom:80px}
+.process .head .lab{display:block;margin-bottom:26px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.step .n{font:200 110px/1 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--ink);transition:color .3s}
+.step:hover .n{color:var(--cyan);-webkit-text-stroke-color:var(--cyan)}
+.step h3{font:400 13px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:24px 0 12px;padding-top:20px;border-top:1px solid var(--ink)}
+.step p{font-size:14px;color:#1C1A17}
+.cmpw{position:relative;max-width:960px;margin:110px auto 0}
+.cmp{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--cream);--s:50%;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
+.cmp .after{clip-path:inset(0 0 0 var(--s))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--s);width:1px;background:#FFFFFF}
+.cmp .knob{position:absolute;top:50%;left:var(--s);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#FFFFFF;display:grid;place-items:center;font-size:13px;box-shadow:0 4px 14px rgba(28,26,23,.18)}
+.cmp .t{display:none;position:absolute;top:16px;background:#FFFFFF;padding:8px 14px;font:500 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.cmp .t.l{left:16px}.cmp .t.r{right:16px;background:var(--pink);color:#FFFFFF}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.cmpw .note.l{left:-140px;top:34%}
+.cmpw .note.l svg{margin:6px 0 0 40px;transform:rotate(-10deg)}
+.cmpw .note.r{right:-170px;bottom:22%}
+.cmpw .note.r svg{transform:scaleX(-1) rotate(10deg);margin:6px 0 0 10px}
+
+/* testimonio (B, firma de la J) */
+.quote{background:var(--ink);color:#FFFFFF;padding:140px 0;text-align:center}
+.quote .script{display:block;font-size:56px;margin-bottom:20px;line-height:1}
+.quote blockquote{font:200 clamp(34px,4.2vw,60px)/1.2 var(--sans);letter-spacing:-.025em;max-width:980px;margin:0 auto}
+.quote cite{display:flex;justify-content:center;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:34px;font-style:normal}
+.quote cite b{font-family:var(--script);font-weight:400;font-size:38px;color:var(--pink);line-height:1}
+.quote cite i{font:500 14px/1 var(--sans);font-style:normal;color:rgba(255,255,255,.6)}
+.quote .qm{display:block;width:44px;height:40px;margin:0 auto 40px;fill:#F5EFE5}
+.quote cite span{font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* 6. piezas (B) */
+.shop{padding:140px 0}
+.shop .top{display:flex;justify-content:space-between;align-items:end;margin-bottom:56px;gap:20px;position:relative}
+.shop .lab{display:block;margin-bottom:22px}
+.shop .top .note{right:10px;top:-34px;font-size:28px}
+.shop .top .note svg{transform:rotate(80deg);width:44px;height:30px;margin:2px 0 0 60px}
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.item .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--cream)}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.item:hover .ph img{transform:scale(1.05)}
+.item .lbl{position:absolute;top:14px;left:14px;background:#FFFFFF;padding:7px 12px;font:400 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.item h3{font:300 17px/1.3 var(--sans);margin-top:16px}
+.item .price{color:var(--pink);font-weight:600;font-size:13px;margin-top:4px;letter-spacing:.04em}
+.item .price.s{color:var(--muted);font-weight:400}
+
+/* 7. aprende: banda cian con título grande (rescatada de la web actual) + tarjeta montada */
+.learn{padding-bottom:140px}
+.learn .band{background:var(--cyan);color:#FFFFFF;text-align:center;padding:80px 0 270px}
+.learn .band .lab{color:#FFFFFF;display:block;margin-bottom:26px}
+.learn .band h2{font:200 clamp(32px,3.9vw,60px)/1.1 var(--sans);letter-spacing:-.03em}
+@media (min-width:901px){.learn .band h2{white-space:nowrap}}
+.learn .band h2 .script{font-size:1.32em;line-height:0;color:#FFFFFF}
+.learn .card{display:grid;grid-template-columns:1fr 1.1fr;margin-top:-190px;position:relative;z-index:2}
+.learn .box{background:var(--cream);padding:64px 60px;display:flex;flex-direction:column;justify-content:center}
+.learn .box .lab{color:var(--cyan)}
+.learn .box h3{font:200 clamp(38px,3.6vw,54px)/1.02 var(--sans);letter-spacing:-.03em;margin:20px 0 22px}
+.learn .ph{position:relative;min-height:560px;overflow:visible}
+.learn .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.learn .btn{align-self:flex-start}
+.learn p{color:#1C1A17;margin-bottom:26px}
+.learn dl{display:flex;gap:40px;margin-bottom:34px;padding-top:20px;border-top:1px solid var(--hair)}
+.learn dt{font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.learn dd{font:300 16px/1 var(--sans)}
+.learn .note{right:40px;bottom:-62px;color:var(--cyan);font-size:36px}
+.learn .note svg{transform:rotate(200deg);margin:0 0 6px 0}
+
+/* 8. encargo (B dentro del marco de la J) */
+.close{padding:0 0 140px}
+.close .box{position:relative;padding:40px 40px 0;text-align:center}
+.close .tagx{position:absolute;left:50%;top:-26px;transform:translateX(-50%);background:#FFFFFF;padding:0 20px;font-family:var(--script);color:var(--pink);font-size:42px;line-height:1}
+.close .lab{display:block;margin-bottom:30px}
+.close h2{font:200 clamp(56px,7vw,108px)/1 var(--sans);letter-spacing:-.045em}
+.close h2 .script{font-size:1.32em;line-height:0;white-space:nowrap}
+.close p{margin:30px auto 44px;font-size:16px;color:#1C1A17}
+.close .row2{display:flex;gap:30px;justify-content:center;align-items:center;flex-wrap:wrap}
+
+/* pie (A) */
+footer{background:#161616;color:#FFFFFF;padding:80px 0 30px}
+footer .top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.18)}
+footer .brand{grid-column:auto;width:300px;flex:none}
+footer .motto{font:300 44px/1.02 var(--sans);letter-spacing:-.02em;margin-top:-.2em}
+footer .motto b{font-weight:700;color:var(--pink)}
+footer .motto .script{color:var(--cyan);font-size:1.32em;line-height:1}
+footer .col.nav{grid-column:auto}
+footer .col.soc{grid-column:auto}
+footer .sq{display:flex;gap:16px;margin-bottom:28px}
+footer .sq a{width:48px;height:48px;display:grid;place-items:center;background:#2a2a2a;font:600 12px/1 var(--sans);letter-spacing:.04em;transition:background .3s}
+footer .sq a:hover{background:#3a3a3a}
+footer .legal .lk{display:flex;gap:32px}
+footer .legal a:hover{color:#FFFFFF}
+/* botón flotante de WhatsApp, en negro de la marca */
+.wa{position:fixed;right:28px;bottom:28px;z-index:50;width:58px;height:58px;border-radius:50%;background:var(--ink);color:#FFFFFF;display:grid;place-items:center;box-shadow:0 8px 24px rgba(28,26,23,.25),0 0 0 1px rgba(255,255,255,.14);transition:background .3s,color .3s,transform .3s}
+.wa svg{width:34px;height:34px}.wa svg .ph{fill:var(--ink);transition:fill .3s}.wa:hover svg .ph{fill:#FFFFFF}
+.wa:hover{background:#FFFFFF;color:var(--ink);transform:translateY(-2px)}
+footer .news{grid-column:auto;width:300px}
+footer h4{font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:22px}
+footer li{list-style:none;margin-bottom:10px;font-size:14px}
+footer form{display:flex;border-bottom:1px solid rgba(255,255,255,.5)}
+footer input{flex:1;background:none;border:0;color:#FFFFFF;height:44px;font:300 14px var(--sans)}
+footer input::placeholder{color:rgba(255,255,255,.5)}
+footer button{background:none;border:0;color:#FFFFFF;font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+footer .legal{display:flex;justify-content:space-between;padding-top:24px;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.5)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1180px){.cmpw .note,.learn .note,.shop .top .note{display:none}.cmp .t{display:block}}
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  header nav a:not(.enc){display:none}header .wrap{height:64px}.logo{font-size:30px}
+  .hero .in{bottom:60px}.hero .in .wrap{grid-template-columns:1fr;gap:20px}.hero .note{display:none}
+  .about{grid-template-columns:1fr}.about .ph{min-height:460px}.about .t{padding:70px 20px}.about .ph .note{right:20px;top:40px;font-size:26px}
+  .services,.process,.shop,.close{padding:90px 0}.services .head{margin-bottom:56px}
+  .row,.row:nth-child(even){grid-template-columns:1fr;gap:24px;margin-bottom:64px}.row:nth-child(even) .ph{order:0}
+  .steps{grid-template-columns:1fr 1fr;gap:40px 20px}.step .n{font-size:76px}
+  .cmp{aspect-ratio:4/3}
+  .shop .top{flex-direction:column;align-items:flex-start}
+  .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+  .learn{padding-bottom:90px}.learn .band{padding:80px 0 190px}
+  .learn .card{grid-template-columns:1fr;margin-top:-110px}.learn .ph{min-height:300px;order:-1}.learn .box{padding:40px 28px}
+  .quote cite{flex-direction:column;align-items:center;gap:10px}.quote cite i{display:none}
+  .close{padding:0 0 90px}.close .box{padding:30px 20px 0}
+  footer .top{flex-direction:column;gap:44px}footer .news{width:100%}
+  footer .legal{flex-direction:column;gap:14px}footer .legal .lk{gap:20px;flex-wrap:wrap}
+  .wa{right:16px;bottom:16px;width:52px;height:52px}
+}
+
+/* conóceme con aire: separada de la franja y dentro de los márgenes de la página */
+.about{background:#FFFFFF;max-width:1240px;margin:0 auto;padding:130px 48px}
+.about .ph{min-height:640px}
+.about .t{background:var(--cream);padding:80px 70px}
+.services{padding-top:20px}
+@media (max-width:900px){.services{padding-top:40px}.about{padding:56px 20px}.about .ph{min-height:420px}.about .t{padding:50px 26px}}
+
+/* portada: texto en una sola columna (título, párrafo, botones) */
+.hero .in{bottom:80px}
+.hero .in .wrap{display:block}
+.hero h1{font-size:clamp(54px,7vw,112px);line-height:.98;margin-bottom:30px}
+.hero p{max-width:480px;margin-bottom:30px}
+@media (max-width:900px){.hero .in{bottom:60px}}
+
+/* ===== APRENDE: el cian es el color del área ===== */
+header nav a[aria-current]{font-weight:600}
+.intro{padding:170px 0 60px}
+.intro .lab{display:block;margin-bottom:30px;color:var(--cyan)}
+.intro h1 .script{font-size:1.5em;vertical-align:-.1em;margin-left:.04em;color:var(--cyan)}
+.intro p{font:300 16px/1.7 var(--sans);color:#1C1A17;max-width:600px;margin-top:20px}
+.intro :is([data-tab="esenciales"],[data-tab="talleres"]) p{max-width:780px;align-self:start}
+.intro [data-tab="comunidad"] p{max-width:900px;align-self:start}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr)}
+.intro .lab{grid-area:1/1}
+.intro [data-tab]{display:grid;grid-area:2/1/4/2;grid-template-rows:subgrid;visibility:hidden}
+.intro [data-tab].on{display:grid;visibility:visible}
+[data-tab]{display:none}
+[data-tab].on{display:block}
+
+/* pestañas */
+.tabs{position:sticky;top:80px;z-index:20;background:#FFFFFF}
+.tabs .wrap{display:flex;gap:44px;overflow-x:auto;scrollbar-width:none}
+.tabs button{all:unset;cursor:pointer;position:relative;padding:24px 0 22px;font:400 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:var(--muted);transition:color .3s}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--cyan);font-weight:600}
+.tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:calc(22px - var(--lda-underline-gap));border-bottom:1px solid var(--cyan)}
+.tabs button:focus-visible{outline:1px solid currentColor;outline-offset:-2px}
+.panel{--panel-bottom-space:140px;padding:80px 0 var(--panel-bottom-space)}
+.learn-banner{height:clamp(560px,36vw,680px);background:var(--cream)}
+.learn-banners{margin-bottom:clamp(48px,7vw,110px)}
+@media(max-width:900px){.learn-banner{height:clamp(300px,50vw,450px)}}
+.ph-box{background:var(--cream);display:grid;place-items:center;font:500 12px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#1C1A17;text-align:center}
+.go{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;transition:color .3s}
+.go i{font-style:normal;font-size:16px;color:var(--cyan);transition:transform .3s}
+.post .go i{position:relative;top:-2px}
+.go:hover{color:var(--cyan)}.go:hover i{transform:translateX(4px)}
+.btn.cy:hover{background:var(--cyan)}
+/* esenciales */
+.tools{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:40px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.tools input{flex:1;max-width:420px;border:0;background:none;font:300 16px var(--sans);padding:6px 0}
+.tools input:focus{outline:none}
+.tools select{border:0;background:none;font:300 16px var(--sans);cursor:pointer}
+.ess{list-style:none}
+.ess li{display:grid;grid-template-columns:120px 1fr auto;gap:36px;align-items:center;padding:28px 0;border-bottom:1px solid var(--hair)}
+.ess .ph-box{aspect-ratio:1}
+.ess h3{font:300 22px/1.3 var(--sans);margin-bottom:8px}
+.ess p{font:300 16px/1.65 var(--sans);color:#1C1A17;max-width:640px}
+.copy-essential{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#8B795E;cursor:pointer;justify-self:end}
+.copy-essential[data-copied]{color:var(--cyan)}
+.copy-essential:focus-visible{outline:1px solid currentColor}
+.copy-essential svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* cursos */
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.course{background:var(--cream);display:grid;grid-template-rows:auto 1fr}
+.course .ph-box{aspect-ratio:16/9}
+.course .bd{padding:40px 44px 44px;display:flex;flex-direction:column}
+.course .lab{color:var(--cyan);margin-bottom:18px}
+.course h3{font:200 30px/1.15 var(--sans);letter-spacing:-.02em;margin-bottom:14px}
+.course p{font:300 16px/1.6 var(--sans);color:#1C1A17;flex:1;margin-bottom:30px}
+.course .row3{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:22px;border-top:1px solid var(--hair)}
+.price-c{font:300 22px/1 var(--sans)}.price-c small{font-size:13px;color:var(--muted)}
+/* talleres */
+.ws{list-style:none}
+.ws li{display:grid;grid-template-columns:150px 1fr auto;gap:44px;align-items:center;padding:40px 0;border-bottom:1px solid var(--hair)}
+.ws .date{font:200 64px/.9 var(--sans);letter-spacing:-.04em}
+.ws .date small{display:block;font:500 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.ws .lab{color:var(--cyan);margin-bottom:14px;display:block}
+.ws h3{font:200 30px/1.15 var(--sans);letter-spacing:-.02em;margin-bottom:8px}
+.ws .place{font-size:16px;color:#1C1A17}
+.ws .side-r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.ws .cupo{font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}
+.ws li.out{opacity:.55}.ws li.out .cupo{color:var(--muted)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}.btn.ghost:hover{background:var(--ink);color:#FFFFFF}
+/* gratis */
+.free{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.res{border:1px solid var(--hair);padding:34px 32px 32px;display:flex;flex-direction:column;min-height:260px;transition:border-color .3s}
+.res:hover{border-color:var(--cyan)}
+.res .fmt{align-self:flex-start;font:600 12px/1 var(--sans);letter-spacing:.2em;color:var(--cyan);border:1px solid var(--cyan);padding:7px 10px;margin-bottom:30px}
+.res h3{font:300 22px/1.3 var(--sans);flex:1;margin-bottom:26px}
+.res .acts2{display:flex;justify-content:space-between;align-items:center}
+.res .acts2 .line:is(:hover,:focus-visible,:active){color:var(--cyan)}
+/* blog */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:54px 26px}
+.post .ph-box{aspect-ratio:4/3;margin-bottom:22px}
+.post .lab{color:var(--cyan);display:block;margin-bottom:14px}
+.post h3{font:300 22px/1.3 var(--sans);margin-bottom:10px}
+.post p{font:300 16px/1.6 var(--sans);color:#1C1A17;margin-bottom:18px}
+.post .ft{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--hair);font-size:13px;color:var(--muted)}
+/* comunidad */
+.com{--community-gap:26px;display:grid;grid-template-columns:1fr 1fr;gap:var(--community-gap);align-items:stretch}
+.com .info{display:grid;gap:26px}
+.com .card{background:var(--cream);padding:44px}
+.com .card .lab{color:var(--cyan);display:block;margin-bottom:18px}
+.com .card h3{font:200 30px/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:14px}
+.com .card p{font:300 16px/1.6 var(--sans);color:#1C1A17}
+.com form{border:1px solid var(--ink);padding:48px;display:flex;flex-direction:column;gap:22px}
+.com form .lab{color:var(--cyan)}
+.fld{display:flex;flex-direction:column;gap:10px}
+.fld label{font:500 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.fld input,.fld select,.fld textarea{border:0;border-bottom:1px solid var(--hair);background:none;font:300 16px var(--sans);color:var(--ink);padding:8px 0;border-radius:0}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
+.com form small{font-size:13px;color:var(--muted)}
+.com blockquote{grid-column:1/-1;text-align:center;padding:calc(var(--panel-bottom-space) - var(--community-gap)) 0 0;font:200 30px/1.35 var(--sans);letter-spacing:-.02em;max-width:900px;margin:0 auto}
+.com blockquote cite{display:block;margin-top:20px;font:500 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;font-style:normal;color:var(--muted)}
+/* preguntas frecuentes */
+.faq{padding:0 0 140px}
+.faq .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start}
+.qa[data-tab].on{display:grid}
+.faq h2 .script{font-size:1.5em;line-height:1;vertical-align:-.1em;color:var(--cyan)}
+.faq .lab{display:block;margin-bottom:30px;color:var(--cyan)}
+.faq h2 .script{color:var(--ink)}
+.faq h2{font:200 clamp(38px,3.6vw,54px)/1.1 var(--sans);letter-spacing:-.035em}
+.faq .intro-t{font:300 16px/1.7 var(--sans);color:#1C1A17;margin-top:30px;max-width:420px}
+.qa{display:grid;gap:12px}
+.qa details{background:var(--cream)}
+.qa[data-tab]:not(.on){display:none}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 30px;font:400 16px/1.4 var(--sans)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{font-style:normal;font-size:24px;line-height:1;color:var(--cyan);transition:transform .3s;flex:none}
+.qa details[open] summary i{transform:rotate(90deg)}
+.qa details p{padding:0 30px 28px;font:300 16px/1.7 var(--sans);color:#1C1A17}
+@media (max-width:900px){
+  .intro{padding:110px 0 40px}.tabs{top:64px}.tabs .wrap{gap:28px}
+  .panel{--panel-bottom-space:90px;padding-top:50px}.faq{padding-bottom:90px}
+  .ess li{grid-template-columns:72px 1fr;gap:18px}.ess li .go{grid-column:2}
+  .courses,.free,.posts,.com{grid-template-columns:1fr}
+  .course .bd,.com .card,.com form{padding:30px 26px}
+  .ws li{grid-template-columns:1fr;gap:16px}.ws .side-r{align-items:flex-start;text-align:left}
+  .faq .wrap{grid-template-columns:1fr;gap:40px}
+  .qa summary{padding:20px 22px;font-size:16px}.qa details p{padding:0 22px 22px;font-size:16px}
+}
+/* recuadro de cierre en el color del área */
+.close .box{background:var(--cyan);padding:96px 40px 100px}
+.close .lab,.close h2,.close h2 .script,.close p{color:#FFFFFF}
+.close p{font:300 16px/1.7 var(--sans)}
+.close .btn{background:var(--ink);color:#FFFFFF}.close .btn:hover{background:#FFFFFF;color:var(--ink)}
+.close .line{color:#FFFFFF;border-color:#FFFFFF}
+@media (max-width:900px){.close .box{padding:60px 22px 64px}}
+/* regla de tamaños: 18 texto, 30 destacado, 11 etiquetas */
+.close p{font-size:16px}
+@media (max-width:900px){.qa summary,.qa details p{font-size:16px}}.ess h3,.res h3,.post h3{font-size:16px;font-weight:400}
+.ess p,.post p,.ws .place{font-size:16px}
+.price-c{font:200 30px/1 var(--sans);letter-spacing:-.02em}.price-c small{font-size:16px;font-weight:300}
+.com form small,.post .ft span:first-child{font-size:16px}
+.ws .cupo,.res .fmt{font-size:12px}@media (max-width:900px){.tools{flex-wrap:wrap}.tools input{flex:1 1 100%;max-width:none}.tools select{max-width:100%}}
+/* blog: 11 etiqueta, 30 título, 18 descripción */
+.post h3{font:300 30px/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:14px}
+.post p{font:300 16px/1.65 var(--sans)}
+.post .ft span:first-child{font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:900px){.post h3{font-size:24px}}
+.post{display:flex;flex-direction:column}.post .ft{margin-top:auto}
+/* ===== ESCALA ÚNICA: 11 etiqueta · 18 texto · 30 destacado (24 móvil) · ~52 sección · ~80 página ===== */
+.close h2{font-size:clamp(38px,3.6vw,54px);line-height:1.1;letter-spacing:-.035em}
+.close h2 .script{font-size:1.5em;line-height:1;vertical-align:-.1em}
+.ess h3,.res h3,.item h3{font:200 30px/1.2 var(--sans);letter-spacing:-.02em}
+.ess h3,.course h3,.ws h3,.com .card h3{font-weight:300}
+.ws .date{font-size:clamp(38px,3.6vw,54px)}
+@media (max-width:900px){
+  .intro [data-tab],.intro [data-tab] > *{min-width:0}
+  .intro h1.big{font-size:clamp(32px,10vw,48px)}
+  .tabs .wrap{min-width:0;max-width:100%}
+  .ess h3,.res h3,.item h3,.post h3,.course h3,.ws h3,.com .card h3,.com blockquote,.price-c,
+  .story .lead,.story blockquote,.svc b,.work .proc p:first-of-type{font-size:24px}
+}
+</style>
+
+<link rel="stylesheet" href="/web-publica/navegacion.css">
+<link rel="stylesheet" href="/web-publica/tipografia.css">
+<script src="/web-publica/contenido.js"></script>
+</head>
+<body>
+
+<header id="hd" class="solid">
+  <div class="wrap">
+    <a href="/" class="logo">Life Deco Art</a>
+    <nav><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende" aria-current="page">Aprende</a><a href="/contacto">Contacto</a><a href="/encargo-personalizado" class="enc">Crear encargo</a></nav><details class="lda-preview-menu"><summary>Menú</summary><div aria-label="Navegación principal"><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende" aria-current="page">Aprende</a><a href="/contacto">Contacto</a><a href="/encargo-personalizado" class="enc">Crear encargo</a></div></details>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <span class="lab">La escuela</span>
+    <div data-tab="esenciales"><h1 class="big">Lo que uso y<br><span class="script">recomiendo</span></h1><p>Materiales y herramientas que me han funcionado, algunos enlaces son de afiliado.</p></div>
+    <div data-tab="cursos"><h1 class="big">Aprende a dibujar<br>letras <span class="script">bonitas</span></h1><p>Empieza desde cero o perfecciona tu técnica: presenciales u online.</p></div>
+    <div data-tab="talleres"><h1 class="big">Juntos es más<br><span class="script">divertido</span></h1><p>Sesiones prácticas en grupos pequeños — cupo limitado, aprende haciendo.</p></div>
+    <div data-tab="gratis"><h1 class="big">Recursos gratuitos<br>para <span class="script">practicar</span></h1><p>Plantillas, guías y ejercicios para seguir aprendiendo, a tu ritmo.</p></div>
+    <div data-tab="blog"><h1 class="big">Ideas, tips y<br>detrás de <span class="script">cámaras</span></h1><p>Consejos útiles y curados para seguir mejorando entre clases.</p></div>
+    <div data-tab="comunidad"><h1 class="big">Más de 200 personas<br><span class="script">aprendiendo</span></h1><p>Comparte tu trabajo, participa en los retos mensuales y entérate primero de encuentros y ofertas.</p></div>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Secciones de Aprende"><div class="wrap">
+  <button data-go="esenciales">Esenciales</button><button data-go="cursos">Cursos</button><button data-go="talleres">Talleres</button><button data-go="gratis">Gratis</button><button data-go="blog">Blog</button><button data-go="comunidad">Comunidad</button>
+</div></nav>
+
+<section class="panel"><div class="wrap">
+
+  <div data-tab="esenciales">
+    <div class="tools"><input type="search" placeholder="Buscar producto recomendado" aria-label="Buscar producto recomendado"><select aria-label="Orden"><option>Orden predeterminado</option><option>Orden: A-Z</option><option>Orden: Z-A</option></select></div>
+    <span class="copy-status" role="status"></span>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <symbol id="essential-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="essential-copied" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    </svg>
+    <ul class="ess">
+      <li><div class="ph-box">Foto</div><div><h3>Crayola Marcadores de línea ancha</h3><p>Marcadores de lettering lavables y de colores surtidos, ideales para practicar bocetos, rotular sobres o darle color rápido a una tarjeta hecha a mano.</p></div><button class="copy-essential" type="button" aria-label="Copiar enlace" title="Copiar enlace"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#essential-copy"></use></svg></button></li>
+      <li><div class="ph-box">Foto</div><div><h3>Legigo Bolsa de Lona con Cremallera</h3><p>Estuche de lona resistente para organizar marcadores, lápices y herramientas pequeñas — útil para llevar tu kit de lettering a talleres o de viaje.</p></div><button class="copy-essential" type="button" aria-label="Copiar enlace" title="Copiar enlace"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#essential-copy"></use></svg></button></li>
+      <li><div class="ph-box">Foto</div><div><h3>Anezus Tapete de Corte Rotativo Autorreparable</h3><p>Base autorreparable de doble cara que protege tu mesa de trabajo al cortar papel, vinilo o cartulina con cutter o cuchilla rotativa.</p></div><button class="copy-essential" type="button" aria-label="Copiar enlace" title="Copiar enlace"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#essential-copy"></use></svg></button></li>
+      <li><div class="ph-box">Foto</div><div><h3>Woolsche Trituradora de Papel</h3><p>Trituradora de corte cruzado con cesta de 2.38 galones, útil para deshacerte de bocetos descartados o papelería con información sensible.</p></div><button class="copy-essential" type="button" aria-label="Copiar enlace" title="Copiar enlace"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#essential-copy"></use></svg></button></li>
+      <li><div class="ph-box">Foto</div><div><h3>Johnson Level &amp; Tool Mouse Láser</h3><p>Nivel láser de interior con alcance de 30 pies, ideal para alinear letreros, cuadros o piezas de lettering antes de colgarlos en la pared.</p></div><button class="copy-essential" type="button" aria-label="Copiar enlace" title="Copiar enlace"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#essential-copy"></use></svg></button></li>
+      <li><div class="ph-box">Foto</div><div><h3>Ecraft Cortador de Papel Guillotina</h3><p>Guillotina para cortes rectos y precisos en cartulina o papel, hasta 15 hojas a la vez — agiliza la producción de tarjetas o invitaciones en serie.</p></div><button class="copy-essential" type="button" aria-label="Copiar enlace" title="Copiar enlace"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#essential-copy"></use></svg></button></li>
+    </ul>
+  </div>
+
+  <div data-tab="cursos">
+    <div class="courses">
+      <article class="course"><div class="ph-box">Foto del curso</div><div class="bd"><span class="lab">Nivel intermedio · Online</span><h3>Lettering para bodas</h3><p>Diseña tu propia papelería: nombres, monogramas y composiciones para invitaciones.</p><div class="row3"><span class="price-c">$55 <small>/ persona</small></span><a href="/aprende/curso?id=cu1" class="btn cy">Reservar plaza</a></div></div></article>
+      <article class="course"><div class="ph-box">Foto del curso</div><div class="bd"><span class="lab">Nivel avanzado · Online</span><h3>Lettering digital</h3><p>Lleva tus trazos a tablet: pinceles, texturas y acabados listos para imprimir.</p><div class="row3"><span class="price-c">$60 <small>/ persona</small></span><a href="/aprende/curso?id=cu2" class="btn cy">Reservar plaza</a></div></div></article>
+    </div>
+  </div>
+
+  <div data-tab="talleres">
+    <ul class="ws">
+      <li><div class="date">25<small>Sáb · jul</small></div><div><span class="lab">Nivel básico · Presencial</span><h3>Lettering desde cero</h3><span class="place">Estudio, Santo Domingo</span></div><div class="side-r"><span class="cupo">3 cupos disponibles</span><span class="price-c">$40 <small>/ persona</small></span><a href="/aprende/taller?id=w1" class="btn cy">Reservar</a></div></li>
+      <li class="out"><div class="date">8<small>Sáb · ago</small></div><div><span class="lab">Nivel intermedio · Presencial</span><h3>Monogramas y composición</h3><span class="place">Estudio, Santiago</span></div><div class="side-r"><span class="cupo">Agotado</span><span class="price-c">$45 <small>/ persona</small></span><a href="/aprende/taller?id=w2" class="btn ghost">Lista de espera</a></div></li>
+    </ul>
+  </div>
+
+  <div data-tab="gratis">
+    <div class="free">
+      <article class="res"><span class="fmt">PDF</span><h3>Plantilla de práctica de trazos básicos</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g1">Ver detalle</a><a class="go" href="#">Descargar <i>›</i></a></div></article>
+      <article class="res"><span class="fmt">PDF</span><h3>Alfabeto completo para calcar</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g2">Ver detalle</a><a class="go" href="#">Descargar <i>›</i></a></div></article>
+      <article class="res"><span class="fmt">PDF</span><h3>Guía de proporciones y espaciado</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g3">Ver detalle</a><a class="go" href="#">Descargar <i>›</i></a></div></article>
+      <article class="res"><span class="fmt">PNG</span><h3>Set de fondos digitales para tablet</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g4">Ver detalle</a><a class="go" href="#">Descargar <i>›</i></a></div></article>
+      <article class="res"><span class="fmt">PDF</span><h3>Checklist: materiales para empezar</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g5">Ver detalle</a><a class="go" href="#">Descargar <i>›</i></a></div></article>
+      <article class="res"><span class="fmt">PDF</span><h3>Cuaderno de práctica de 30 días</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g6">Ver detalle</a><a class="go" href="#">Descargar <i>›</i></a></div></article>
+    </div>
+  </div>
+
+  <div data-tab="blog">
+    <div class="posts">
+      <a class="post" href="/blog?id=b1"><div class="ph-box">Foto del artículo</div><span class="lab">Técnica</span><h3>Cómo sostener el marcador: el error que comete el 90% de las principiantes</h3><p>Un pequeño ajuste en la posición de tu mano puede cambiarlo todo.</p><div class="ft"><span>3 jul 2026 · 4 min</span><span class="go">Leer <i>›</i></span></div></a>
+      <a class="post" href="/blog?id=b2"><div class="ph-box">Foto del artículo</div><span class="lab">Materiales</span><h3>Mis herramientas favoritas: guía honesta para quien empieza</h3><p>Sin marcas de lujo ni listas interminables — lo que yo misma uso.</p><div class="ft"><span>26 jun 2026 · 6 min</span><span class="go">Leer <i>›</i></span></div></a>
+      <a class="post" href="/blog?id=b3"><div class="ph-box">Foto del artículo</div><span class="lab">Ideas creativas</span><h3>5 superficies que no sabías que podías usar para lettering</h3><p>El papel es solo el comienzo — cinco superficies sorprendentes.</p><div class="ft"><span>18 jun 2026 · 5 min</span><span class="go">Leer <i>›</i></span></div></a>
+      <a class="post" href="/blog?id=b4"><div class="ph-box">Foto del artículo</div><span class="lab">Diseño</span><h3>Combinaciones de tipografías que sí funcionan</h3><p>Pares clásicos para tus composiciones de lettering.</p><div class="ft"><span>10 jun 2026 · 5 min</span><span class="go">Leer <i>›</i></span></div></a>
+      <a class="post" href="/blog?id=b5"><div class="ph-box">Foto del artículo</div><span class="lab">Lettering</span><h3>De boceto a pieza final: mi proceso creativo</h3><p>Los pasos que sigo antes de dibujar la versión final.</p><div class="ft"><span>2 jun 2026 · 7 min</span><span class="go">Leer <i>›</i></span></div></a>
+      <a class="post" href="/blog?id=b6"><div class="ph-box">Foto del artículo</div><span class="lab">Manualidades</span><h3>3 manualidades con lettering para regalar</h3><p>Proyectos fáciles de hacer en una tarde.</p><div class="ft"><span>26 may 2026 · 4 min</span><span class="go">Leer <i>›</i></span></div></a>
+    </div>
+  </div>
+
+  <div data-tab="comunidad">
+    <div class="com">
+      <div class="info">
+        <div class="card"><span class="lab">Reto de este mes</span><h3>"Tu nombre en 3 estilos"</h3><p>Practica el ejercicio y comparte tu resultado respondiendo el correo del reto — lo compartimos con toda la comunidad.</p></div>
+        <div class="card"><span class="lab">Próximo encuentro en vivo</span><h3>Sesión de preguntas y práctica</h3><p>Una vez al mes, por videollamada — el enlace llega por correo a quienes están en la comunidad.</p></div>
+      </div>
+      <form onsubmit="return false">
+        <span class="lab">Suscríbete gratis</span>
+        <div class="fld"><label for="cn">Tu nombre</label><input id="cn" type="text"></div>
+        <div class="fld"><label for="ca">Tu apellido (opcional)</label><input id="ca" type="text"></div>
+        <div class="fld"><label for="ce">Tu correo</label><input id="ce" type="email"></div>
+        <button class="btn cy" style="border:0;cursor:pointer;align-self:flex-start;margin-top:10px">Quiero unirme a la comunidad</button>
+        <small>Puedes darte de baja cuando quieras.</small>
+      </form>
+      <blockquote>"Participar en los retos me ayudó a no rendirme — ver el progreso de otras alumnas es súper motivante."<cite>Miembro de la comunidad</cite></blockquote>
+    </div>
+  </div>
+
+</div></section>
+
+<div class="wrap learn-banners" aria-hidden="true">
+  <div class="learn-banner" id="aprende-banner-esenciales" data-tab="esenciales"></div>
+  <div class="learn-banner" id="aprende-banner-cursos" data-tab="cursos"></div>
+  <div class="learn-banner" id="aprende-banner-talleres" data-tab="talleres"></div>
+  <div class="learn-banner" id="aprende-banner-gratis" data-tab="gratis"></div>
+  <div class="learn-banner" id="aprende-banner-blog" data-tab="blog"></div>
+  <div class="learn-banner" id="aprende-banner-comunidad" data-tab="comunidad"></div>
+</div>
+
+<section class="faq"><div class="wrap">
+  <div>
+    <span class="lab">Preguntas frecuentes</span>
+    <div data-tab="esenciales"><h2>Transparencia sobre estos <span class="script">enlaces</span></h2><p class="intro-t">De dónde vienen estos productos y cómo funcionan los enlaces.</p></div>
+    <div data-tab="cursos"><h2>Aclaremos esto antes de tu <span class="script">primera</span> clase</h2><p class="intro-t">Requisitos, certificado y acceso a las clases.</p></div>
+    <div data-tab="talleres"><h2>Diseñado para que te <span class="script">salga bien</span></h2><p class="intro-t">Qué llevar, qué esperar y si necesitas experiencia previa.</p></div>
+    <div data-tab="gratis"><h2>Listo para usar en un <span class="script">clic</span></h2><p class="intro-t">Formato, uso y acceso.</p></div>
+    <div data-tab="blog"><h2>Contenido diseñado para <span class="script">sumarte</span></h2><p class="intro-t">Acceso, contenido y frecuencia.</p></div>
+    <div data-tab="comunidad"><h2>Lo que recibes en tu <span class="script">bandeja</span></h2><p class="intro-t">Costo (gratis), frecuencia y qué esperar de la comunidad.</p></div>
+  </div>
+  <div>
+    <div class="qa" data-tab="esenciales">
+      <details><summary>¿Estos productos los vendes tú?<i>›</i></summary><p>No, son productos de terceros que uso o recomiendo — la compra se hace directo en la tienda correspondiente.</p></details>
+      <details><summary>¿Ganas algo si compro a través de estos enlaces?<i>›</i></summary><p>Sí, en algunos casos recibo una pequeña comisión, sin costo extra para ti.</p></details>
+      <details><summary>¿Con qué frecuencia agregan nuevas recomendaciones?<i>›</i></summary><p>Cada vez que encuentro algo que realmente uso y me gustaría compartir.</p></details>
+      <details><summary>¿Puedo pedir que recomiende algo en específico?<i>›</i></summary><p>Sí, escríbeme y con gusto lo considero para futuras recomendaciones.</p></details>
+      <details><summary>¿Los precios de los productos pueden cambiar?<i>›</i></summary><p>Sí, los precios los define la tienda correspondiente y pueden variar sin previo aviso.</p></details>
+    </div>
+    <div class="qa" data-tab="cursos">
+      <details><summary>¿Necesito saber dibujar para tomar algún curso?<i>›</i></summary><p>Para nada. El lettering es una técnica que se aprende paso a paso, no un talento con el que se nace. Si puedes sostener un lápiz, puedes aprender lettering.</p></details>
+      <details><summary>¿Otorgan certificados al finalizar?<i>›</i></summary><p>Sí, al completar el curso recibes un certificado digital que confirma tu finalización.</p></details>
+      <details><summary>¿Hay límite de edad para participar?<i>›</i></summary><p>No hay límite de edad. Los cursos están abiertos a cualquier persona interesada en aprender lettering.</p></details>
+      <details><summary>¿Cuáles son las formas de pago disponibles?<i>›</i></summary><p>Transferencia bancaria: 50% de anticipo para reservar tu cupo y el resto antes de iniciar el curso.</p></details>
+      <details><summary>¿Puedo tomar el curso si vivo fuera del país?<i>›</i></summary><p>Sí, los cursos online se toman en vivo por videollamada, así que puedes unirte desde donde estés.</p></details>
+    </div>
+    <div class="qa" data-tab="talleres">
+      <details><summary>¿Necesito saber dibujar para tomar un taller?<i>›</i></summary><p>Para nada. El lettering es una técnica que se aprende paso a paso, no un talento con el que se nace. Si puedes sostener un lápiz, puedes aprender lettering.</p></details>
+      <details><summary>¿Puedo asistir a un taller si ya tengo experiencia en lettering?<i>›</i></summary><p>Sí. Los talleres se adaptan al nivel del grupo. Si vienes con experiencia, el enfoque será perfeccionar tu técnica.</p></details>
+      <details><summary>¿Otorgan certificados al finalizar?<i>›</i></summary><p>Sí, al completar el taller recibes un certificado digital que confirma tu finalización.</p></details>
+      <details><summary>¿Hay límite de edad para participar?<i>›</i></summary><p>No hay límite de edad. Los talleres están abiertos a cualquier persona interesada en aprender lettering.</p></details>
+      <details><summary>¿Cuánto dura cada taller?<i>›</i></summary><p>La mayoría dura entre 3 y 4 horas, en una sola sesión presencial.</p></details>
+    </div>
+    <div class="qa" data-tab="gratis">
+      <details><summary>¿Cómo recibo el material gratuito?<i>›</i></summary><p>Al descargarlo te pedimos tu correo — ahí te llega el archivo y podrás enterarte de futuras novedades.</p></details>
+      <details><summary>¿En qué formato están las plantillas y recursos?<i>›</i></summary><p>Principalmente en PDF, listos para imprimir o practicar en tablet.</p></details>
+      <details><summary>¿Puedo usar lo que aprenda o descargue para vender mis propias piezas?<i>›</i></summary><p>Sí, el contenido es para tu práctica y crecimiento personal, incluido uso en tus propios proyectos.</p></details>
+      <details><summary>¿Tiene algún costo oculto?<i>›</i></summary><p>No, el contenido gratuito es completamente gratis — solo pedimos tu correo para enviártelo.</p></details>
+      <details><summary>¿Cada cuánto publican contenido nuevo gratuito?<i>›</i></summary><p>Agregamos nuevas plantillas y recursos cada mes — el correo es la mejor forma de enterarte.</p></details>
+    </div>
+    <div class="qa" data-tab="blog">
+      <details><summary>¿Necesito registrarme para leer el blog?<i>›</i></summary><p>No, el blog es de acceso libre — puedes leer todos los artículos sin registrarte.</p></details>
+      <details><summary>¿Con qué frecuencia publican contenido nuevo?<i>›</i></summary><p>Publicamos artículos nuevos cada dos semanas, aproximadamente.</p></details>
+      <details><summary>¿Puedo sugerir un tema para el blog?<i>›</i></summary><p>Sí, escríbeme tu idea y con gusto la considero para un próximo artículo.</p></details>
+      <details><summary>¿Los artículos incluyen tutoriales paso a paso?<i>›</i></summary><p>Sí, muchos incluyen ejercicios y guías prácticas que puedes seguir en casa.</p></details>
+      <details><summary>¿Puedo compartir los artículos?<i>›</i></summary><p>Claro, compártelos con quien creas que le pueda servir — solo pedimos que menciones la fuente.</p></details>
+    </div>
+    <div class="qa" data-tab="comunidad">
+      <details><summary>¿Tiene algún costo unirme a la comunidad?<i>›</i></summary><p>No, el acceso es y será completamente gratuito.</p></details>
+      <details><summary>¿Cuándo abre la comunidad?<i>›</i></summary><p>Estamos preparando todo — quienes dejen su correo serán las primeras en enterarse.</p></details>
+      <details><summary>¿Qué voy a encontrar ahí?<i>›</i></summary><p>Un espacio para compartir tu trabajo, retos mensuales, encuentros en vivo y ofertas exclusivas.</p></details>
+      <details><summary>¿Necesito estar tomando un curso para unirme?<i>›</i></summary><p>No, la comunidad está abierta para cualquier persona interesada en el lettering, tome o no un curso.</p></details>
+      <details><summary>¿Cómo me entero cuando abran las inscripciones?<i>›</i></summary><p>Te escribimos directo al correo que nos dejes — solo cuando haya novedades reales.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="close">
+  <div class="wrap">
+    <div class="box rv">
+     <span class="lab">Encargo a medida</span>
+      <h2>¿Tienes otra idea<br>en <span class="script">mente</span>?</h2>
+      <p>Hagamos una pieza 100% a medida, creada desde cero para ti.</p>
+      <div class="row2"><a href="/encargo-personalizado" class="btn">Crear encargo</a><a href="/contacto" class="line">Correo</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><p class="motto">Letras<br><b>BONITAS</b><br>y con<br><span class="script">propósito</span>.</p></div>
+      <div class="col nav"><h4>Explora</h4><ul><li><a href="/">Inicio</a></li><li><a href="/sobre-mi">Sobre mí</a></li><li><a href="/tienda">Tienda</a></li><li><a href="/aprende">Aprende</a></li><li><a href="/contacto">Contacto</a></li></ul></div>
+      <div class="col soc"><h4>Sígueme</h4><div class="sq"><a href="https://web.facebook.com/lifedecoart/" aria-label="Facebook">FB</a><a href="https://www.instagram.com/lifedecoart" aria-label="Instagram">IG</a><a href="https://www.tiktok.com/@lifedecoart" aria-label="TikTok">TT</a><a href="https://www.pinterest.com/lifedecoart/" aria-label="Pinterest">PIN</a></div><ul><li><a href="mailto:hola@lifedecoart.com">hola@lifedecoart.com</a></li><li><a href="tel:+18495390410">+1 849-539-0410</a></li></ul></div>
+      <div class="news"><h4>Comunidad</h4><form onsubmit="return false"><input type="email" placeholder="Tu correo" aria-label="Correo"><button>Unirme</button></form></div>
+    </div>
+    <div class="legal"><span>© 2026</span><span class="lk"><a href="/politica-de-privacidad">Política de privacidad</a><a href="/terminos-y-condiciones">Términos y condiciones</a></span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/18495390410" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.4.7 4.7 1.9 6.6L3.4 28.6l6.6-1.8c1.8 1 3.9 1.5 6 1.5 7.2 0 13-5.6 13-12.7S23.2 3 16 3z"/><path class="ph" transform="translate(5.8 5.4) scale(.85)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const tabsTrack = document.querySelector('.tabs .wrap');
+const tabButtons = [...tabsTrack.querySelectorAll('button')];
+const show = tab => {
+  document.querySelectorAll('[data-tab]').forEach(element => element.classList.toggle('on', element.dataset.tab === tab));
+  tabButtons.forEach(button => button.classList.toggle('on', button.dataset.go === tab));
+  const selected = tabButtons.find(button => button.dataset.go === tab);
+  if (selected && tabsTrack.scrollWidth > tabsTrack.clientWidth) {
+    const track = tabsTrack.getBoundingClientRect();
+    const active = selected.getBoundingClientRect();
+    if (active.left < track.left) tabsTrack.scrollLeft += active.left - track.left - 20;
+    if (active.right > track.right) tabsTrack.scrollLeft += active.right - track.right + 20;
+  }
+  try { history.replaceState(null, '', location.href.split('?')[0] + '?tab=' + tab); } catch {}
+};
+const copyStatus=document.querySelector('.copy-status');
+document.querySelectorAll('.copy-essential').forEach(button=>{
+  const name=button.closest('li').querySelector('h3').textContent;
+  const label='Copiar enlace de '+name;
+  const icon=button.querySelector('use');
+  let reset;
+  button.setAttribute('aria-label',label);
+  button.addEventListener('click',async ()=>{
+    copyStatus.textContent='';
+    try {
+      await navigator.clipboard.writeText('https://lifedecoart.com/aprende?tab=Esenciales');
+    } catch {
+      copyStatus.textContent='No se pudo copiar el enlace.';
+      return;
+    }
+    clearTimeout(reset);
+    button.setAttribute('data-copied','');
+    icon.setAttribute('href','#essential-copied');
+    copyStatus.textContent='Enlace copiado.';
+    reset=setTimeout(()=>{
+      button.removeAttribute('data-copied');
+      icon.setAttribute('href','#essential-copy');
+    },1600);
+  });
+});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+show(new URLSearchParams(location.search).get('tab')||'esenciales');
+document.querySelectorAll('.qa details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)d.parentElement.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false})}));
+</script>
+<script src="/web-publica/lda-camelia-fijo.js"></script>
+<script src="/web-publica/dda-formularios.js"></script>
+<script src="/web-publica/aprende-cms.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* menú y medidas compartidas del prototipo */
+:root{--lda-underline-gap:8px}
+.lda-preview-menu{display:none;position:relative}
+.lda-preview-menu summary{list-style:none;cursor:pointer;font:500 12px/1 'Montserrat',Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;padding:14px 0 14px 18px}
+.lda-preview-menu summary::-webkit-details-marker{display:none}
+.lda-preview-menu>div{position:absolute;right:0;top:100%;min-width:220px;background:#fff;color:#1C1A17;box-shadow:0 18px 40px -20px rgba(28,26,23,.4);display:flex;flex-direction:column;padding:10px 0}
+.lda-preview-menu>div a{padding:13px 24px;font:400 12px/1 'Montserrat',Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.lda-preview-menu>div a[aria-current]{font-weight:600}
+.lda-preview-menu>div a.enc{border-top:1px solid rgba(28,26,23,.14);margin-top:6px;padding-top:19px}
+@media (max-width:900px){header nav{display:none}.lda-preview-menu{display:block}}
+/* pie: Explora igual en todas las páginas; correo alineado con Tienda y teléfono con Aprende (escritorio) */
+@media (min-width:901px){ html body footer .soc .sq{margin-bottom:22px} }
+
+/* regla del sitio: en botones con fondo de color (negro, rosa, cian, dorado) el texto va en blanco; solo va en tinta cuando el fondo es blanco */
+
+/* "Próximamente" en lugar de precio: dorado */
+html body .item .price.s,html body .pd .info .price.s{color:#8B795E}
+
+/* lema del pie: "propósito" en cian */
+html body footer .motto .script,html body footer .motto i,html body footer .motto em{color:#0CC0DF;opacity:1}

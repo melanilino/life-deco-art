@@ -424,7 +424,8 @@ function assertEntityType(type) {
 
 export async function getEntities(type, options = {}) {
   assertEntityType(type);
-  const snapshot = await getDocs(collection(db, auth.currentUser ? 'cmsEntities' : 'publicEntities', type, 'items'));
+  const collectionName = auth.currentUser && !options.publicOnly ? 'cmsEntities' : 'publicEntities';
+  const snapshot = await getDocs(collection(db, collectionName, type, 'items'));
   const items = snapshot.docs.map((item) => sanitizeEntityContent(type, { id: item.id, ...item.data() }));
   const visible = options.includeDrafts ? items : items.filter((item) => !item.status || item.status === 'Publicado' || item.status === 'Activo');
   return visible.sort((a, b) => Number(a.order || 0) - Number(b.order || 0));
