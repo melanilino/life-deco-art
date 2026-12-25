@@ -6,8 +6,14 @@
   const setLink = (card, selector, href) => {
     const element = card.matches(selector) ? card : card.querySelector(selector);
     if (!element) return;
-    if (href) element.href = href;
-    else element.removeAttribute('href');
+    if (href) {
+      element.href = href;
+      element.removeAttribute('aria-disabled');
+      element.removeAttribute('title');
+    } else {
+      element.removeAttribute('href');
+      element.setAttribute('aria-disabled','true');
+    }
   };
   const external = url => /^https?:\/\//i.test(url || '') ? url : '';
   const description = item => item.shortDescription || item.desc || item.description;
@@ -35,11 +41,17 @@
       const items = await window.ldaEntries(type);
       const cards = items.map(item => {
         const card = template.cloneNode(true);
+        if (item.publishedAt || item.date || item.createdAt) {
+          const date = item.publishedAt || item.date || item.createdAt;
+          if (typeof date === 'string') card.dataset.date = date;
+          else if (date?.seconds) card.dataset.date = new Date(date.seconds * 1000).toISOString();
+        }
         update(card,item);
         return card;
       });
       if (cards.length) parent.replaceChildren(...cards);
       else state.textContent = 'Aún no hay contenido disponible.';
+      document.dispatchEvent(new CustomEvent('lda:learn-catalog', { detail: { type, cards } }));
     } catch {
       state.textContent = 'No se pudo cargar este contenido. Recarga la página para volver a intentarlo.';
     }
@@ -47,7 +59,7 @@
 
   catalog('courses', '.courses', (card, item) => {
     setText(card,'h3',item.name);
-    setText(card,'.lab',item.level);
+    setText(card,'.lab',[item.level,item.modality].filter(Boolean).join(' · '));
     setText(card,'p',description(item));
     setText(card,'.price-c',item.price);
     setLink(card,'.row3 a',route('/aprende/curso',item));
@@ -55,13 +67,32 @@
   });
   catalog('workshops', '.ws', (card, item) => {
     setText(card,'h3',item.name);
-    setText(card,'.date',item.date || item.dateLevel);
+    const date = String(item.date || item.dateLevel || '').split('·')[0].trim();
+    const dateBox = card.querySelector('.date');
+    if (dateBox) {
+      const match = date.match(/^(.*?)(\d{1,2})\s*(.*)$/);
+      dateBox.replaceChildren(document.createTextNode(match?.[2] || date));
+      if (match) {
+        const detail = document.createElement('small');
+        detail.textContent = [match[1].trim(), match[3].trim()].filter(Boolean).join(' · ');
+        dateBox.append(detail);
+      }
+    }
+    setText(card,'.ws-mobile-date',date);
     setText(card,'.lab',[item.level,item.modality].filter(Boolean).join(' · '));
+    setText(card,'.ws-mobile-meta:not(.ws-mobile-unit)',[item.modality,item.level].filter(Boolean).join(' · '));
     setText(card,'.place',item.location);
     setText(card,'.cupo',item.reservationStatus || item.badge);
-    setText(card,'.price-c',item.price);
+    const price = card.querySelector('.price-c');
+    if (price) {
+      const units = price.querySelector('small');
+      price.replaceChildren(document.createTextNode(String(item.price || '').replace(/\s*\/\s*persona\s*$/i,'')));
+      if (units) price.append(units);
+    }
     setLink(card,'.side-r a',route('/aprende/taller',item));
-    card.classList.toggle('out', /agotado/i.test(item.reservationStatus || item.badge || ''));
+    const out = /agotado|lista de espera/i.test(item.reservationStatus || item.badge || '');
+    card.classList.toggle('out', out);
+    setText(card,'.side-r a',item.ctaLabel || (out ? 'Lista de espera' : 'Reservar'));
   });
   catalog('resources', '.free', (card, item) => {
     setText(card,'h3',item.title);
@@ -81,19 +112,13 @@
     setText(card,'h3',item.name);
     setText(card,'p',description(item));
     image(card,item);
-    const button = card.querySelector('.copy-essential');
     const link = external(item.url || item.link || item.affiliateUrl);
-    button.disabled = !link;
-    button.setAttribute('aria-label','Copiar enlace de ' + item.name);
-    button.addEventListener('click',async () => {
-      const status = document.querySelector('.copy-status');
-      try {
-        await navigator.clipboard.writeText(link);
-        button.querySelector('use').setAttribute('href','#essential-copied');
-        status.textContent = 'Enlace copiado.';
-      } catch {
-        status.textContent = 'No se pudo copiar el enlace.';
-      }
-    });
+    setLink(card,'.view-essential',link);
+    const button = card.querySelector('.view-essential');
+    if (button) {
+      button.target = '_blank';
+      button.rel = 'noopener noreferrer';
+      button.setAttribute('aria-label','Ver producto: ' + item.name);
+    }
   });
 })();

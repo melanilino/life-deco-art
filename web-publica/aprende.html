@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="preload" href="/web-publica/fonts/camelia-beauty-latin.otf" as="font" type="font/otf" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Life Deco Art · Aprende</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Camelia Beauty';src:url('./fonts/camelia-beauty-latin.otf') format('opentype');font-weight:400;font-display:block}
+@font-face{font-family:'Camelia Beauty';src:url('/web-publica/fonts/camelia-beauty-latin.otf') format('opentype');font-weight:400;font-display:block}
 :root{--ink:#1C1A17;--paper:#FFFFFF;--cream:#F5EFE5;--pink:#F65091;--cyan:#0CC0DF;--muted:#1C1A17;--hair:rgba(28,26,23,.14);
 --sans:'Montserrat',Arial,sans-serif;--script:'Camelia Beauty',cursive}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -274,20 +272,15 @@ header nav a[aria-current]{font-weight:600}
 .go:hover{color:var(--cyan)}.go:hover i{transform:translateX(4px)}
 .btn.cy:hover{background:var(--cyan)}
 /* esenciales */
-.tools{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:40px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
-.tools input{flex:1;max-width:420px;border:0;background:none;font:300 16px var(--sans);padding:6px 0}
-.tools input:focus{outline:none}
+.tools{display:flex;justify-content:flex-end;align-items:center;margin-bottom:40px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
 .tools select{border:0;background:none;font:300 16px var(--sans);cursor:pointer}
 .ess{list-style:none}
 .ess li{display:grid;grid-template-columns:120px 1fr auto;gap:36px;align-items:center;padding:28px 0;border-bottom:1px solid var(--hair)}
 .ess .ph-box{aspect-ratio:1}
 .ess h3{font:300 22px/1.3 var(--sans);margin-bottom:8px}
 .ess p{font:300 16px/1.65 var(--sans);color:#1C1A17;max-width:640px}
-.copy-essential{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#8B795E;cursor:pointer;justify-self:end}
-.copy-essential[data-copied]{color:var(--cyan)}
-.copy-essential:focus-visible{outline:1px solid currentColor}
-.copy-essential svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.view-essential{display:grid;place-items:center;width:max-content;min-height:44px;padding:0;border:0;background:none;color:var(--cyan);justify-self:end;font-size:14px}
+.view-essential:focus-visible{outline:1px solid currentColor}
 /* cursos */
 .courses{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .course{background:var(--cream);display:grid;grid-template-rows:auto 1fr}
@@ -317,6 +310,7 @@ header nav a[aria-current]{font-weight:600}
 .res .fmt{align-self:flex-start;font:600 12px/1 var(--sans);letter-spacing:.2em;color:var(--cyan);border:1px solid var(--cyan);padding:7px 10px;margin-bottom:30px}
 .res h3{font:300 22px/1.3 var(--sans);flex:1;margin-bottom:26px}
 .res .acts2{display:flex;justify-content:space-between;align-items:center}
+.res .acts2 .go .editorial-arrow{translate:0 -2px}
 .res .acts2 .line:is(:hover,:focus-visible,:active){color:var(--cyan)}
 /* blog */
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:54px 26px}
@@ -332,8 +326,11 @@ header nav a[aria-current]{font-weight:600}
 .com .card .lab{color:var(--cyan);display:block;margin-bottom:18px}
 .com .card h3{font:200 30px/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:14px}
 .com .card p{font:300 16px/1.6 var(--sans);color:#1C1A17}
+.com .card.community-challenge{background:color-mix(in srgb,var(--cyan) 12%,var(--paper));color:var(--ink)}
+.com .community-challenge .lab{color:var(--ink)}
 .com form{border:1px solid var(--ink);padding:48px;display:flex;flex-direction:column;gap:22px}
-.com form .lab{color:var(--cyan)}
+.com form .lab{color:var(--cyan);text-align:center}
+.com form .btn{align-self:center}
 .fld{display:flex;flex-direction:column;gap:10px}
 .fld label{font:500 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
 .fld input,.fld select,.fld textarea{border:0;border-bottom:1px solid var(--hair);background:none;font:300 16px var(--sans);color:var(--ink);padding:8px 0;border-radius:0}
@@ -362,7 +359,22 @@ header nav a[aria-current]{font-weight:600}
 @media (max-width:900px){
   .intro{padding:110px 0 40px}.tabs{top:64px}.tabs .wrap{gap:28px}
   .panel{--panel-bottom-space:90px;padding-top:50px}.faq{padding-bottom:90px}
-  .ess li{grid-template-columns:72px 1fr;gap:18px}.ess li .go{grid-column:2}
+  .ess li{
+    grid-template-columns:minmax(78px,31%) minmax(0,1fr);grid-template-rows:1fr auto;
+    gap:0 14px;align-items:start;padding-block:16px
+  }
+  .ess li>.ph-box{grid-area:1/1/3/2;width:100%;min-height:116px;aspect-ratio:auto;align-self:stretch}
+  .ess li>.ph-box+div{grid-area:1/2}
+  html body .ess li h3{font-size:15px!important;margin-bottom:6px}
+  .ess li p{
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+    font-size:13px;line-height:1.5
+  }
+  .ess .view-essential{
+    grid-area:2/2;justify-self:start;display:flex;align-items:flex-end;
+    width:auto;height:auto;min-height:30px;color:var(--cyan);font:400 13px/1.5 var(--sans);
+    text-decoration:none
+  }
   .courses,.free,.posts,.com{grid-template-columns:1fr}
   .course .bd,.com .card,.com form{padding:30px 26px}
   .ws li{grid-template-columns:1fr;gap:16px}.ws .side-r{align-items:flex-start;text-align:left}
@@ -381,8 +393,12 @@ header nav a[aria-current]{font-weight:600}
 @media (max-width:900px){.qa summary,.qa details p{font-size:16px}}.ess h3,.res h3,.post h3{font-size:16px;font-weight:400}
 .ess p,.post p,.ws .place{font-size:16px}
 .price-c{font:200 30px/1 var(--sans);letter-spacing:-.02em}.price-c small{font-size:16px;font-weight:300}
-.com form small,.post .ft span:first-child{font-size:16px}
-.ws .cupo,.res .fmt{font-size:12px}@media (max-width:900px){.tools{flex-wrap:wrap}.tools input{flex:1 1 100%;max-width:none}.tools select{max-width:100%}}
+.post .ft span:first-child{font-size:16px}
+.com form small{align-self:flex-end;text-align:right;font-size:11px}
+@media (width > 900px){
+  .com form small{margin-top:auto;padding-top:12px}
+}
+.ws .cupo,.res .fmt{font-size:12px}
 /* blog: 11 etiqueta, 30 título, 18 descripción */
 .post h3{font:300 30px/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:14px}
 .post p{font:300 16px/1.65 var(--sans)}
@@ -406,49 +422,105 @@ header nav a[aria-current]{font-weight:600}
 
 <link rel="stylesheet" href="/web-publica/navegacion.css">
 <link rel="stylesheet" href="/web-publica/tipografia.css">
-<script src="/web-publica/contenido.js"></script>
-</head>
-<body>
+<link rel="preload" href="/web-publica/fonts/montserrat-normal-300-5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web-publica/editorial.css">
+<style>
+.tabs .tabs-toggle{display:none}
+.learn-mobile-break{display:none}
+@media (max-width:900px){
+  .learn-mobile-break{display:initial}
+  .tabs .tabs-toggle{
+    box-sizing:border-box;display:flex;width:calc(100% - 40px);min-height:52px;
+    align-items:center;justify-content:space-between;margin-inline:auto;padding:0 2px 0 0;
+    border-block:1px solid var(--hair);color:var(--ink);
+    font:300 16px/1.4 var(--sans);letter-spacing:0;text-transform:none;
+  }
+  .tabs-toggle::after{
+    content:"";width:7px;height:7px;border:solid currentColor;
+    border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg);
+  }
+  .tabs-toggle[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
+  .tabs #learn-tabs{
+    display:none;position:absolute;inset:100% 0 auto;gap:0;
+    max-height:calc(100dvh - 120px);overflow:auto;
+    background:var(--paper);border-bottom:1px solid var(--hair);
+  }
+  .tabs-toggle[aria-expanded="true"] + #learn-tabs{display:grid}
+  .tabs #learn-tabs button{
+    padding-block:16px;font:300 16px/1.4 var(--sans);
+    letter-spacing:0;text-transform:none;
+  }
+  .tabs #learn-tabs button + button{border-top:1px solid var(--hair)}
+}
+</style>
+<link rel="stylesheet" href="/web-publica/filtros-movil.css">
+<style>
+.ws-mobile-date,.ws-mobile-meta{display:none}
+@media (max-width:900px){
+  .ws > li{grid-template-columns:minmax(0,1fr) auto;gap:9px 12px;padding-block:26px 18px}
+  .ws > li.out{opacity:1}
+  .ws > li > .date,.ws .lab{display:none}
+  .ws > li > .ws-mobile-date{
+    display:block;
+    grid-area:1/1;justify-self:start;background:#e5f8fb;color:var(--acc);
+    padding:3px 8px;font:500 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase
+  }
+  .ws > li > .ws-mobile-date + div{grid-area:2/1/3/-1;min-width:0}
+  .ws .ws-mobile-meta,.ws .place{display:block;color:#5b544c;font-size:13px}
+  .ws .ws-desktop-unit{display:none}
+  .ws .ws-mobile-unit{display:inline;color:inherit;font-size:inherit}
+  html body .ws li h3{font-size:20px;font-weight:400;line-height:1.24;margin:0 0 8px}
+  .ws .side-r{display:contents}
+  .ws{--workshop-detail-size:11px}
+  html body .ws li .cupo{grid-area:1/2;justify-self:end;text-align:right;font:400 var(--workshop-detail-size)/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
+  .ws .price-c{grid-area:3/1;line-height:1.25;font-size:19px}
+  html body .ws li .price-c :is(small,.ws-mobile-unit){font-size:var(--workshop-detail-size)}
+  html body .ws li :is(.ws-mobile-meta,.place,.price-c small){font-weight:400}
+  html body .ws .side-r .btn{
+    box-sizing:border-box;grid-area:3/2;justify-content:center;
+    width:clamp(144px,42vw,164px);height:39px;
+  }
+}
+</style>
+<script src="/web-publica/contenido.js"></script></head>
+<body data-editorial-section="aprende">
 
-<header id="hd" class="solid">
-  <div class="wrap">
-    <a href="/" class="logo">Life Deco Art</a>
-    <nav><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende" aria-current="page">Aprende</a><a href="/contacto">Contacto</a><a href="/encargo-personalizado" class="enc">Crear encargo</a></nav><details class="lda-preview-menu"><summary>Menú</summary><div aria-label="Navegación principal"><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende" aria-current="page">Aprende</a><a href="/contacto">Contacto</a><a href="/encargo-personalizado" class="enc">Crear encargo</a></div></details>
-  </div>
-</header>
+<header class="editorial-header"><div class="editorial-wrap"><a class="editorial-logo" href="/">Life Deco Art</a><nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende" aria-current="page">Aprende</a><a href="/contacto">Contacto</a><a href="/?encargo-directo">Crear encargo</a></nav><details><summary aria-label="Menú"><span class="editorial-menu-icon" aria-hidden="true"></span></summary><nav aria-label="Navegación móvil"><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende" aria-current="page">Aprende</a><a href="/contacto">Contacto</a><a href="/?encargo-directo">Crear encargo</a></nav></details></div></header>
 
 <section class="intro">
   <div class="wrap">
     <span class="lab">La escuela</span>
-    <div data-tab="esenciales"><h1 class="big">Lo que uso y<br><span class="script">recomiendo</span></h1><p>Materiales y herramientas que me han funcionado, algunos enlaces son de afiliado.</p></div>
-    <div data-tab="cursos"><h1 class="big">Aprende a dibujar<br>letras <span class="script">bonitas</span></h1><p>Empieza desde cero o perfecciona tu técnica: presenciales u online.</p></div>
-    <div data-tab="talleres"><h1 class="big">Juntos es más<br><span class="script">divertido</span></h1><p>Sesiones prácticas en grupos pequeños — cupo limitado, aprende haciendo.</p></div>
-    <div data-tab="gratis"><h1 class="big">Recursos gratuitos<br>para <span class="script">practicar</span></h1><p>Plantillas, guías y ejercicios para seguir aprendiendo, a tu ritmo.</p></div>
-    <div data-tab="blog"><h1 class="big">Ideas, tips y<br>detrás de <span class="script">cámaras</span></h1><p>Consejos útiles y curados para seguir mejorando entre clases.</p></div>
-    <div data-tab="comunidad"><h1 class="big">Más de 200 personas<br><span class="script">aprendiendo</span></h1><p>Comparte tu trabajo, participa en los retos mensuales y entérate primero de encuentros y ofertas.</p></div>
+    <div data-tab="esenciales"><h1 class="big">Lo que<br class="learn-mobile-break"> uso y<br><span class="script" style="--camellia-size:1.51em;--camellia-mobile-size:1.39em;--camellia-align:-.05em">recomiendo</span></h1><p>Materiales y herramientas que me han funcionado, algunos enlaces son de afiliado.</p></div>
+    <div data-tab="cursos"><h1 class="big">Aprende a<br class="learn-mobile-break"> dibujar<br>letras <span class="script" style="--camellia-size:1.50em;--camellia-mobile-size:1.40em;--camellia-align:-.02em">bonitas</span></h1><p>Empieza desde cero o perfecciona tu técnica: presenciales u online.</p></div>
+    <div data-tab="talleres"><h1 class="big">Juntos<br class="learn-mobile-break"> es más<br><span class="script" style="--camellia-size:1.47em;--camellia-mobile-size:1.38em;--camellia-align:-.05em">divertido</span></h1><p>Sesiones prácticas en grupos pequeños — cupo limitado, aprende haciendo.</p></div>
+    <div data-tab="gratis"><h1 class="big">Recursos<br class="learn-mobile-break"> gratuitos<br>para <span class="script" style="--camellia-size:1.54em;--camellia-mobile-size:1.42em;--camellia-align:0em">practicar</span></h1><p>Plantillas, guías y ejercicios para seguir aprendiendo, a tu ritmo.</p></div>
+    <div data-tab="blog"><h1 class="big">Ideas, tips y<br class="learn-mobile-break"> detrás<br><span class="camellia-phrase">de <span class="script" style="--camellia-size:1.51em;--camellia-mobile-size:1.42em;--camellia-align:-.06em">cámaras</span></span></h1><p>Consejos útiles y curados para seguir mejorando entre clases.</p></div>
+    <div data-tab="comunidad"><h1 class="big">Más de<br class="learn-mobile-break"> 200 personas<br><span class="script" style="--camellia-size:1.45em;--camellia-mobile-size:1.32em;--camellia-align:-.04em">aprendiendo</span></h1><p>Comparte tu trabajo, participa en los retos mensuales y entérate primero de encuentros y ofertas.</p></div>
   </div>
 </section>
 
-<nav class="tabs" aria-label="Secciones de Aprende"><div class="wrap">
+<nav class="tabs" aria-label="Secciones de Aprende">
+
+<button type="button" class="tabs-toggle" aria-controls="learn-tabs" aria-expanded="false"><span><small>Secciones</small><span class="mobile-filter-value">Esenciales</span></span></button>
+<div class="wrap" id="learn-tabs">
   <button data-go="esenciales">Esenciales</button><button data-go="cursos">Cursos</button><button data-go="talleres">Talleres</button><button data-go="gratis">Gratis</button><button data-go="blog">Blog</button><button data-go="comunidad">Comunidad</button>
-</div></nav>
+</div>
+<div class="mobile-sort" data-select="#learn-order"></div>
+</nav>
 
 <section class="panel"><div class="wrap">
 
   <div data-tab="esenciales">
-    <div class="tools"><input type="search" placeholder="Buscar producto recomendado" aria-label="Buscar producto recomendado"><select aria-label="Orden"><option>Orden predeterminado</option><option>Orden: A-Z</option><option>Orden: Z-A</option></select></div>
-    <span class="copy-status" role="status"></span>
+    <div class="tools"><select id="learn-order" aria-label="Ordenar"><option>Predeterminado</option><option>A–Z</option><option>Z–A</option></select></div>
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-      <symbol id="essential-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-      <symbol id="essential-copied" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     </svg>
     <ul class="ess">
-      <li><div class="ph-box">Foto</div><div><h3>Crayola Marcadores de línea ancha</h3><p>Marcadores de lettering lavables y de colores surtidos, ideales para practicar bocetos, rotular sobres o darle color rápido a una tarjeta hecha a mano.</p></div><button class="copy-essential" type="button" aria-label="Copiar enlace" title="Copiar enlace"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#essential-copy"></use></svg></button></li>
-      <li><div class="ph-box">Foto</div><div><h3>Legigo Bolsa de Lona con Cremallera</h3><p>Estuche de lona resistente para organizar marcadores, lápices y herramientas pequeñas — útil para llevar tu kit de lettering a talleres o de viaje.</p></div><button class="copy-essential" type="button" aria-label="Copiar enlace" title="Copiar enlace"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#essential-copy"></use></svg></button></li>
-      <li><div class="ph-box">Foto</div><div><h3>Anezus Tapete de Corte Rotativo Autorreparable</h3><p>Base autorreparable de doble cara que protege tu mesa de trabajo al cortar papel, vinilo o cartulina con cutter o cuchilla rotativa.</p></div><button class="copy-essential" type="button" aria-label="Copiar enlace" title="Copiar enlace"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#essential-copy"></use></svg></button></li>
-      <li><div class="ph-box">Foto</div><div><h3>Woolsche Trituradora de Papel</h3><p>Trituradora de corte cruzado con cesta de 2.38 galones, útil para deshacerte de bocetos descartados o papelería con información sensible.</p></div><button class="copy-essential" type="button" aria-label="Copiar enlace" title="Copiar enlace"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#essential-copy"></use></svg></button></li>
-      <li><div class="ph-box">Foto</div><div><h3>Johnson Level &amp; Tool Mouse Láser</h3><p>Nivel láser de interior con alcance de 30 pies, ideal para alinear letreros, cuadros o piezas de lettering antes de colgarlos en la pared.</p></div><button class="copy-essential" type="button" aria-label="Copiar enlace" title="Copiar enlace"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#essential-copy"></use></svg></button></li>
-      <li><div class="ph-box">Foto</div><div><h3>Ecraft Cortador de Papel Guillotina</h3><p>Guillotina para cortes rectos y precisos en cartulina o papel, hasta 15 hojas a la vez — agiliza la producción de tarjetas o invitaciones en serie.</p></div><button class="copy-essential" type="button" aria-label="Copiar enlace" title="Copiar enlace"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#essential-copy"></use></svg></button></li>
+      <li><div class="ph-box">Foto</div><div><h3>Crayola Marcadores de línea ancha</h3><p>Marcadores de lettering lavables y de colores surtidos, ideales para practicar bocetos, rotular sobres o darle color rápido a una tarjeta hecha a mano.</p></div><a class="view-essential" aria-disabled="true" title="Enlace pendiente">Ver producto</a></li>
+      <li><div class="ph-box">Foto</div><div><h3>Legigo Bolsa de Lona con Cremallera</h3><p>Estuche de lona resistente para organizar marcadores, lápices y herramientas pequeñas — útil para llevar tu kit de lettering a talleres o de viaje.</p></div><a class="view-essential" aria-disabled="true" title="Enlace pendiente">Ver producto</a></li>
+      <li><div class="ph-box">Foto</div><div><h3>Anezus Tapete de Corte Rotativo Autorreparable</h3><p>Base autorreparable de doble cara que protege tu mesa de trabajo al cortar papel, vinilo o cartulina con cutter o cuchilla rotativa.</p></div><a class="view-essential" aria-disabled="true" title="Enlace pendiente">Ver producto</a></li>
+      <li><div class="ph-box">Foto</div><div><h3>Woolsche Trituradora de Papel</h3><p>Trituradora de corte cruzado con cesta de 2.38 galones, útil para deshacerte de bocetos descartados o papelería con información sensible.</p></div><a class="view-essential" aria-disabled="true" title="Enlace pendiente">Ver producto</a></li>
+      <li><div class="ph-box">Foto</div><div><h3>Johnson Level &amp; Tool Mouse Láser</h3><p>Nivel láser de interior con alcance de 30 pies, ideal para alinear letreros, cuadros o piezas de lettering antes de colgarlos en la pared.</p></div><a class="view-essential" aria-disabled="true" title="Enlace pendiente">Ver producto</a></li>
+      <li><div class="ph-box">Foto</div><div><h3>Ecraft Cortador de Papel Guillotina</h3><p>Guillotina para cortes rectos y precisos en cartulina o papel, hasta 15 hojas a la vez — agiliza la producción de tarjetas o invitaciones en serie.</p></div><a class="view-essential" aria-disabled="true" title="Enlace pendiente">Ver producto</a></li>
     </ul>
   </div>
 
@@ -461,45 +533,45 @@ header nav a[aria-current]{font-weight:600}
 
   <div data-tab="talleres">
     <ul class="ws">
-      <li><div class="date">25<small>Sáb · jul</small></div><div><span class="lab">Nivel básico · Presencial</span><h3>Lettering desde cero</h3><span class="place">Estudio, Santo Domingo</span></div><div class="side-r"><span class="cupo">3 cupos disponibles</span><span class="price-c">$40 <small>/ persona</small></span><a href="/aprende/taller?id=w1" class="btn cy">Reservar</a></div></li>
-      <li class="out"><div class="date">8<small>Sáb · ago</small></div><div><span class="lab">Nivel intermedio · Presencial</span><h3>Monogramas y composición</h3><span class="place">Estudio, Santiago</span></div><div class="side-r"><span class="cupo">Agotado</span><span class="price-c">$45 <small>/ persona</small></span><a href="/aprende/taller?id=w2" class="btn ghost">Lista de espera</a></div></li>
+      <li><div class="date">25<small>Sáb · jul</small></div><span class="ws-mobile-date">Sáb. 25 jul</span><div><span class="lab">Nivel básico · Presencial</span><h3>Lettering desde <span class="camellia-workshop">cero</span></h3><span class="ws-mobile-meta">Presencial · Nivel básico</span><span class="place">Estudio, Santo Domingo</span></div><div class="side-r"><span class="cupo">3 cupos disponibles</span><span class="price-c">$40 <small><span class="ws-desktop-unit">/ persona</span><span class="ws-mobile-meta ws-mobile-unit">por persona</span></small></span><a href="/aprende/taller?id=w1" class="btn cy">Reservar</a></div></li>
+      <li class="out"><div class="date">8<small>Sáb · ago</small></div><span class="ws-mobile-date">Sáb. 8 ago</span><div><span class="lab">Nivel intermedio · Presencial</span><h3>Monogramas y composición</h3><span class="ws-mobile-meta">Presencial · Nivel intermedio</span><span class="place">Estudio, Santiago</span></div><div class="side-r"><span class="cupo">Agotado</span><span class="price-c">$45 <small><span class="ws-desktop-unit">/ persona</span><span class="ws-mobile-meta ws-mobile-unit">por persona</span></small></span><a href="/aprende/taller?id=w2" class="btn ghost">Lista de espera</a></div></li>
     </ul>
   </div>
 
   <div data-tab="gratis">
     <div class="free">
-      <article class="res"><span class="fmt">PDF</span><h3>Plantilla de práctica de trazos básicos</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g1">Ver detalle</a><a class="go" href="#">Descargar <i>›</i></a></div></article>
-      <article class="res"><span class="fmt">PDF</span><h3>Alfabeto completo para calcar</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g2">Ver detalle</a><a class="go" href="#">Descargar <i>›</i></a></div></article>
-      <article class="res"><span class="fmt">PDF</span><h3>Guía de proporciones y espaciado</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g3">Ver detalle</a><a class="go" href="#">Descargar <i>›</i></a></div></article>
-      <article class="res"><span class="fmt">PNG</span><h3>Set de fondos digitales para tablet</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g4">Ver detalle</a><a class="go" href="#">Descargar <i>›</i></a></div></article>
-      <article class="res"><span class="fmt">PDF</span><h3>Checklist: materiales para empezar</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g5">Ver detalle</a><a class="go" href="#">Descargar <i>›</i></a></div></article>
-      <article class="res"><span class="fmt">PDF</span><h3>Cuaderno de práctica de 30 días</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g6">Ver detalle</a><a class="go" href="#">Descargar <i>›</i></a></div></article>
+      <article class="res"><span class="fmt">PDF</span><h3>Plantilla de práctica de trazos básicos</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g1">Ver detalle</a><a class="go" role="link" aria-disabled="true" title="Archivo pendiente">Descargar <i class="editorial-arrow" aria-hidden="true">›</i></a></div></article>
+      <article class="res"><span class="fmt">PDF</span><h3>Alfabeto completo para calcar</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g2">Ver detalle</a><a class="go" role="link" aria-disabled="true" title="Archivo pendiente">Descargar <i class="editorial-arrow" aria-hidden="true">›</i></a></div></article>
+      <article class="res"><span class="fmt">PDF</span><h3>Guía de proporciones y espaciado</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g3">Ver detalle</a><a class="go" role="link" aria-disabled="true" title="Archivo pendiente">Descargar <i class="editorial-arrow" aria-hidden="true">›</i></a></div></article>
+      <article class="res"><span class="fmt">PNG</span><h3>Set de fondos digitales para tablet</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g4">Ver detalle</a><a class="go" role="link" aria-disabled="true" title="Archivo pendiente">Descargar <i class="editorial-arrow" aria-hidden="true">›</i></a></div></article>
+      <article class="res"><span class="fmt">PDF</span><h3>Checklist: materiales para empezar</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g5">Ver detalle</a><a class="go" role="link" aria-disabled="true" title="Archivo pendiente">Descargar <i class="editorial-arrow" aria-hidden="true">›</i></a></div></article>
+      <article class="res"><span class="fmt">PDF</span><h3>Cuaderno de práctica de 30 días</h3><div class="acts2"><a class="line" href="/aprende/recurso?id=g6">Ver detalle</a><a class="go" role="link" aria-disabled="true" title="Archivo pendiente">Descargar <i class="editorial-arrow" aria-hidden="true">›</i></a></div></article>
     </div>
   </div>
 
   <div data-tab="blog">
     <div class="posts">
-      <a class="post" href="/blog?id=b1"><div class="ph-box">Foto del artículo</div><span class="lab">Técnica</span><h3>Cómo sostener el marcador: el error que comete el 90% de las principiantes</h3><p>Un pequeño ajuste en la posición de tu mano puede cambiarlo todo.</p><div class="ft"><span>3 jul 2026 · 4 min</span><span class="go">Leer <i>›</i></span></div></a>
-      <a class="post" href="/blog?id=b2"><div class="ph-box">Foto del artículo</div><span class="lab">Materiales</span><h3>Mis herramientas favoritas: guía honesta para quien empieza</h3><p>Sin marcas de lujo ni listas interminables — lo que yo misma uso.</p><div class="ft"><span>26 jun 2026 · 6 min</span><span class="go">Leer <i>›</i></span></div></a>
-      <a class="post" href="/blog?id=b3"><div class="ph-box">Foto del artículo</div><span class="lab">Ideas creativas</span><h3>5 superficies que no sabías que podías usar para lettering</h3><p>El papel es solo el comienzo — cinco superficies sorprendentes.</p><div class="ft"><span>18 jun 2026 · 5 min</span><span class="go">Leer <i>›</i></span></div></a>
-      <a class="post" href="/blog?id=b4"><div class="ph-box">Foto del artículo</div><span class="lab">Diseño</span><h3>Combinaciones de tipografías que sí funcionan</h3><p>Pares clásicos para tus composiciones de lettering.</p><div class="ft"><span>10 jun 2026 · 5 min</span><span class="go">Leer <i>›</i></span></div></a>
-      <a class="post" href="/blog?id=b5"><div class="ph-box">Foto del artículo</div><span class="lab">Lettering</span><h3>De boceto a pieza final: mi proceso creativo</h3><p>Los pasos que sigo antes de dibujar la versión final.</p><div class="ft"><span>2 jun 2026 · 7 min</span><span class="go">Leer <i>›</i></span></div></a>
-      <a class="post" href="/blog?id=b6"><div class="ph-box">Foto del artículo</div><span class="lab">Manualidades</span><h3>3 manualidades con lettering para regalar</h3><p>Proyectos fáciles de hacer en una tarde.</p><div class="ft"><span>26 may 2026 · 4 min</span><span class="go">Leer <i>›</i></span></div></a>
+      <a class="post" href="/blog?id=b1"><div class="ph-box">Foto del artículo</div><span class="lab">Técnica</span><h3>Cómo sostener el marcador: el error que comete el 90% de las principiantes</h3><p>Un pequeño ajuste en la posición de tu mano puede cambiarlo todo.</p><div class="ft"><span>3 jul 2026 · 4 min</span><span class="go">Leer <i class="editorial-arrow" aria-hidden="true">›</i></span></div></a>
+      <a class="post" href="/blog?id=b2"><div class="ph-box">Foto del artículo</div><span class="lab">Materiales</span><h3>Mis herramientas favoritas: guía honesta para quien empieza</h3><p>Sin marcas de lujo ni listas interminables — lo que yo misma uso.</p><div class="ft"><span>26 jun 2026 · 6 min</span><span class="go">Leer <i class="editorial-arrow" aria-hidden="true">›</i></span></div></a>
+      <a class="post" href="/blog?id=b3"><div class="ph-box">Foto del artículo</div><span class="lab">Ideas creativas</span><h3>5 superficies que no sabías que podías usar para lettering</h3><p>El papel es solo el comienzo — cinco superficies sorprendentes.</p><div class="ft"><span>18 jun 2026 · 5 min</span><span class="go">Leer <i class="editorial-arrow" aria-hidden="true">›</i></span></div></a>
+      <a class="post" href="/blog?id=b4"><div class="ph-box">Foto del artículo</div><span class="lab">Diseño</span><h3>Combinaciones de tipografías que sí funcionan</h3><p>Pares clásicos para tus composiciones de lettering.</p><div class="ft"><span>10 jun 2026 · 5 min</span><span class="go">Leer <i class="editorial-arrow" aria-hidden="true">›</i></span></div></a>
+      <a class="post" href="/blog?id=b5"><div class="ph-box">Foto del artículo</div><span class="lab">Lettering</span><h3>De boceto a pieza final: mi proceso creativo</h3><p>Los pasos que sigo antes de dibujar la versión final.</p><div class="ft"><span>2 jun 2026 · 7 min</span><span class="go">Leer <i class="editorial-arrow" aria-hidden="true">›</i></span></div></a>
+      <a class="post" href="/blog?id=b6"><div class="ph-box">Foto del artículo</div><span class="lab">Manualidades</span><h3>3 manualidades con lettering para regalar</h3><p>Proyectos fáciles de hacer en una tarde.</p><div class="ft"><span>26 may 2026 · 4 min</span><span class="go">Leer <i class="editorial-arrow" aria-hidden="true">›</i></span></div></a>
     </div>
   </div>
 
   <div data-tab="comunidad">
     <div class="com">
       <div class="info">
-        <div class="card"><span class="lab">Reto de este mes</span><h3>"Tu nombre en 3 estilos"</h3><p>Practica el ejercicio y comparte tu resultado respondiendo el correo del reto — lo compartimos con toda la comunidad.</p></div>
-        <div class="card"><span class="lab">Próximo encuentro en vivo</span><h3>Sesión de preguntas y práctica</h3><p>Una vez al mes, por videollamada — el enlace llega por correo a quienes están en la comunidad.</p></div>
+        <div class="card community-challenge"><span class="lab">Reto de este mes</span><h3>"Tu nombre en 3 estilos"</h3><p>Practica el ejercicio y comparte tu resultado respondiendo el correo del reto — lo compartimos con toda la comunidad.</p></div>
+        <div class="card" data-encuentro><span class="lab">Próximo encuentro en vivo</span><h3>Sesión de preguntas y práctica</h3><p>Una vez al mes, por videollamada — el enlace llega por correo a quienes están en la comunidad.</p></div>
       </div>
       <form onsubmit="return false">
         <span class="lab">Suscríbete gratis</span>
         <div class="fld"><label for="cn">Tu nombre</label><input id="cn" type="text"></div>
         <div class="fld"><label for="ca">Tu apellido (opcional)</label><input id="ca" type="text"></div>
         <div class="fld"><label for="ce">Tu correo</label><input id="ce" type="email"></div>
-        <button class="btn cy" style="border:0;cursor:pointer;align-self:flex-start;margin-top:10px">Quiero unirme a la comunidad</button>
+        <button class="btn cy" style="border:0;cursor:pointer;margin-top:10px">Unirme a la comunidad</button>
         <small>Puedes darte de baja cuando quieras.</small>
       </form>
       <blockquote>"Participar en los retos me ayudó a no rendirme — ver el progreso de otras alumnas es súper motivante."<cite>Miembro de la comunidad</cite></blockquote>
@@ -520,74 +592,63 @@ header nav a[aria-current]{font-weight:600}
 <section class="faq"><div class="wrap">
   <div>
     <span class="lab">Preguntas frecuentes</span>
-    <div data-tab="esenciales"><h2>Transparencia sobre estos <span class="script">enlaces</span></h2><p class="intro-t">De dónde vienen estos productos y cómo funcionan los enlaces.</p></div>
-    <div data-tab="cursos"><h2>Aclaremos esto antes de tu <span class="script">primera</span> clase</h2><p class="intro-t">Requisitos, certificado y acceso a las clases.</p></div>
-    <div data-tab="talleres"><h2>Diseñado para que te <span class="script">salga bien</span></h2><p class="intro-t">Qué llevar, qué esperar y si necesitas experiencia previa.</p></div>
-    <div data-tab="gratis"><h2>Listo para usar en un <span class="script">clic</span></h2><p class="intro-t">Formato, uso y acceso.</p></div>
-    <div data-tab="blog"><h2>Contenido diseñado para <span class="script">sumarte</span></h2><p class="intro-t">Acceso, contenido y frecuencia.</p></div>
-    <div data-tab="comunidad"><h2>Lo que recibes en tu <span class="script">bandeja</span></h2><p class="intro-t">Costo (gratis), frecuencia y qué esperar de la comunidad.</p></div>
+    <div data-tab="esenciales"><h2>Transparencia sobre estos <span class="script" style="--camellia-size:1.50em;--camellia-mobile-size:1.40em;--camellia-align:-.05em">enlaces</span></h2><p class="intro-t">De dónde vienen estos productos y cómo funcionan los enlaces.</p></div>
+    <div data-tab="cursos"><h2>Aclaremos esto antes de tu <span class="script" style="--camellia-size:1.53em;--camellia-mobile-size:1.42em;--camellia-align:-.04em">primera</span> clase</h2><p class="intro-t">Requisitos, certificado y acceso a las clases.</p></div>
+    <div data-tab="talleres"><h2>Diseñado para que te salga <span class="script" style="--camellia-size:1.47em;--camellia-mobile-size:1.35em;--camellia-align:-.04em">bien</span></h2><p class="intro-t">Qué llevar, qué esperar y si necesitas experiencia previa.</p></div>
+    <div data-tab="gratis"><h2>Listo para usar en un <span class="script" style="--camellia-size:1.56em;--camellia-mobile-size:1.45em;--camellia-align:-.06em">clic</span></h2><p class="intro-t">Formato, uso y acceso.</p></div>
+    <div data-tab="blog"><h2>Contenido diseñado para <span class="script" style="--camellia-size:1.54em;--camellia-mobile-size:1.44em;--camellia-align:-.06em">sumarte</span></h2><p class="intro-t">Acceso, contenido y frecuencia.</p></div>
+    <div data-tab="comunidad"><h2>Lo que recibes en tu <span class="script" style="--camellia-size:1.48em;--camellia-mobile-size:1.39em;--camellia-align:-.04em">bandeja</span></h2><p class="intro-t">Costo (gratis), frecuencia y qué esperar de la comunidad.</p></div>
   </div>
   <div>
     <div class="qa" data-tab="esenciales">
-      <details><summary>¿Estos productos los vendes tú?<i>›</i></summary><p>No, son productos de terceros que uso o recomiendo — la compra se hace directo en la tienda correspondiente.</p></details>
-      <details><summary>¿Ganas algo si compro a través de estos enlaces?<i>›</i></summary><p>Sí, en algunos casos recibo una pequeña comisión, sin costo extra para ti.</p></details>
-      <details><summary>¿Con qué frecuencia agregan nuevas recomendaciones?<i>›</i></summary><p>Cada vez que encuentro algo que realmente uso y me gustaría compartir.</p></details>
-      <details><summary>¿Puedo pedir que recomiende algo en específico?<i>›</i></summary><p>Sí, escríbeme y con gusto lo considero para futuras recomendaciones.</p></details>
-      <details><summary>¿Los precios de los productos pueden cambiar?<i>›</i></summary><p>Sí, los precios los define la tienda correspondiente y pueden variar sin previo aviso.</p></details>
+      <details><summary>¿Estos productos los vendes tú?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>No, son productos de terceros que uso o recomiendo — la compra se hace directo en la tienda correspondiente.</p></details>
+      <details><summary>¿Ganas algo si compro a través de estos enlaces?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Sí, en algunos casos recibo una pequeña comisión, sin costo extra para ti.</p></details>
+      <details><summary>¿Con qué frecuencia agregan nuevas recomendaciones?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Cada vez que encuentro algo que realmente uso y me gustaría compartir.</p></details>
+      <details><summary>¿Puedo pedir que recomiende algo en específico?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Sí, escríbeme y con gusto lo considero para futuras recomendaciones.</p></details>
+      <details><summary>¿Los precios de los productos pueden cambiar?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Sí, los precios los define la tienda correspondiente y pueden variar sin previo aviso.</p></details>
     </div>
     <div class="qa" data-tab="cursos">
-      <details><summary>¿Necesito saber dibujar para tomar algún curso?<i>›</i></summary><p>Para nada. El lettering es una técnica que se aprende paso a paso, no un talento con el que se nace. Si puedes sostener un lápiz, puedes aprender lettering.</p></details>
-      <details><summary>¿Otorgan certificados al finalizar?<i>›</i></summary><p>Sí, al completar el curso recibes un certificado digital que confirma tu finalización.</p></details>
-      <details><summary>¿Hay límite de edad para participar?<i>›</i></summary><p>No hay límite de edad. Los cursos están abiertos a cualquier persona interesada en aprender lettering.</p></details>
-      <details><summary>¿Cuáles son las formas de pago disponibles?<i>›</i></summary><p>Transferencia bancaria: 50% de anticipo para reservar tu cupo y el resto antes de iniciar el curso.</p></details>
-      <details><summary>¿Puedo tomar el curso si vivo fuera del país?<i>›</i></summary><p>Sí, los cursos online se toman en vivo por videollamada, así que puedes unirte desde donde estés.</p></details>
+      <details><summary>¿Necesito saber dibujar para tomar algún curso?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Para nada. El lettering es una técnica que se aprende paso a paso, no un talento con el que se nace. Si puedes sostener un lápiz, puedes aprender lettering.</p></details>
+      <details><summary>¿Otorgan certificados al finalizar?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Sí, al completar el curso recibes un certificado digital que confirma tu finalización.</p></details>
+      <details><summary>¿Hay límite de edad para participar?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>No hay límite de edad. Los cursos están abiertos a cualquier persona interesada en aprender lettering.</p></details>
+      <details><summary>¿Cuáles son las formas de pago disponibles?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Transferencia bancaria: 50% de anticipo para reservar tu cupo y el resto antes de iniciar el curso.</p></details>
+      <details><summary>¿Puedo tomar el curso si vivo fuera del país?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Sí, los cursos online se toman en vivo por videollamada, así que puedes unirte desde donde estés.</p></details>
     </div>
     <div class="qa" data-tab="talleres">
-      <details><summary>¿Necesito saber dibujar para tomar un taller?<i>›</i></summary><p>Para nada. El lettering es una técnica que se aprende paso a paso, no un talento con el que se nace. Si puedes sostener un lápiz, puedes aprender lettering.</p></details>
-      <details><summary>¿Puedo asistir a un taller si ya tengo experiencia en lettering?<i>›</i></summary><p>Sí. Los talleres se adaptan al nivel del grupo. Si vienes con experiencia, el enfoque será perfeccionar tu técnica.</p></details>
-      <details><summary>¿Otorgan certificados al finalizar?<i>›</i></summary><p>Sí, al completar el taller recibes un certificado digital que confirma tu finalización.</p></details>
-      <details><summary>¿Hay límite de edad para participar?<i>›</i></summary><p>No hay límite de edad. Los talleres están abiertos a cualquier persona interesada en aprender lettering.</p></details>
-      <details><summary>¿Cuánto dura cada taller?<i>›</i></summary><p>La mayoría dura entre 3 y 4 horas, en una sola sesión presencial.</p></details>
+      <details><summary>¿Necesito saber dibujar para tomar un taller?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Para nada. El lettering es una técnica que se aprende paso a paso, no un talento con el que se nace. Si puedes sostener un lápiz, puedes aprender lettering.</p></details>
+      <details><summary>¿Puedo asistir a un taller si ya tengo experiencia en lettering?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Sí. Los talleres se adaptan al nivel del grupo. Si vienes con experiencia, el enfoque será perfeccionar tu técnica.</p></details>
+      <details><summary>¿Otorgan certificados al finalizar?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Sí, al completar el taller recibes un certificado digital que confirma tu finalización.</p></details>
+      <details><summary>¿Hay límite de edad para participar?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>No hay límite de edad. Los talleres están abiertos a cualquier persona interesada en aprender lettering.</p></details>
+      <details><summary>¿Cuánto dura cada taller?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>La mayoría dura entre 3 y 4 horas, en una sola sesión presencial.</p></details>
     </div>
     <div class="qa" data-tab="gratis">
-      <details><summary>¿Cómo recibo el material gratuito?<i>›</i></summary><p>Al descargarlo te pedimos tu correo — ahí te llega el archivo y podrás enterarte de futuras novedades.</p></details>
-      <details><summary>¿En qué formato están las plantillas y recursos?<i>›</i></summary><p>Principalmente en PDF, listos para imprimir o practicar en tablet.</p></details>
-      <details><summary>¿Puedo usar lo que aprenda o descargue para vender mis propias piezas?<i>›</i></summary><p>Sí, el contenido es para tu práctica y crecimiento personal, incluido uso en tus propios proyectos.</p></details>
-      <details><summary>¿Tiene algún costo oculto?<i>›</i></summary><p>No, el contenido gratuito es completamente gratis — solo pedimos tu correo para enviártelo.</p></details>
-      <details><summary>¿Cada cuánto publican contenido nuevo gratuito?<i>›</i></summary><p>Agregamos nuevas plantillas y recursos cada mes — el correo es la mejor forma de enterarte.</p></details>
+      <details><summary>¿Cómo recibo el material gratuito?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Al descargarlo te pedimos tu correo — ahí te llega el archivo y podrás enterarte de futuras novedades.</p></details>
+      <details><summary>¿En qué formato están las plantillas y recursos?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Principalmente en PDF, listos para imprimir o practicar en tablet.</p></details>
+      <details><summary>¿Puedo usar lo que aprenda o descargue para vender mis propias piezas?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Sí, el contenido es para tu práctica y crecimiento personal, incluido uso en tus propios proyectos.</p></details>
+      <details><summary>¿Tiene algún costo oculto?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>No, el contenido gratuito es completamente gratis — solo pedimos tu correo para enviártelo.</p></details>
+      <details><summary>¿Cada cuánto publican contenido nuevo gratuito?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Agregamos nuevas plantillas y recursos cada mes — el correo es la mejor forma de enterarte.</p></details>
     </div>
     <div class="qa" data-tab="blog">
-      <details><summary>¿Necesito registrarme para leer el blog?<i>›</i></summary><p>No, el blog es de acceso libre — puedes leer todos los artículos sin registrarte.</p></details>
-      <details><summary>¿Con qué frecuencia publican contenido nuevo?<i>›</i></summary><p>Publicamos artículos nuevos cada dos semanas, aproximadamente.</p></details>
-      <details><summary>¿Puedo sugerir un tema para el blog?<i>›</i></summary><p>Sí, escríbeme tu idea y con gusto la considero para un próximo artículo.</p></details>
-      <details><summary>¿Los artículos incluyen tutoriales paso a paso?<i>›</i></summary><p>Sí, muchos incluyen ejercicios y guías prácticas que puedes seguir en casa.</p></details>
-      <details><summary>¿Puedo compartir los artículos?<i>›</i></summary><p>Claro, compártelos con quien creas que le pueda servir — solo pedimos que menciones la fuente.</p></details>
+      <details><summary>¿Necesito registrarme para leer el blog?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>No, el blog es de acceso libre — puedes leer todos los artículos sin registrarte.</p></details>
+      <details><summary>¿Con qué frecuencia publican contenido nuevo?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Publicamos artículos nuevos cada dos semanas, aproximadamente.</p></details>
+      <details><summary>¿Puedo sugerir un tema para el blog?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Sí, escríbeme tu idea y con gusto la considero para un próximo artículo.</p></details>
+      <details><summary>¿Los artículos incluyen tutoriales paso a paso?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Sí, muchos incluyen ejercicios y guías prácticas que puedes seguir en casa.</p></details>
+      <details><summary>¿Puedo compartir los artículos?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Claro, compártelos con quien creas que le pueda servir — solo pedimos que menciones la fuente.</p></details>
     </div>
     <div class="qa" data-tab="comunidad">
-      <details><summary>¿Tiene algún costo unirme a la comunidad?<i>›</i></summary><p>No, el acceso es y será completamente gratuito.</p></details>
-      <details><summary>¿Cuándo abre la comunidad?<i>›</i></summary><p>Estamos preparando todo — quienes dejen su correo serán las primeras en enterarse.</p></details>
-      <details><summary>¿Qué voy a encontrar ahí?<i>›</i></summary><p>Un espacio para compartir tu trabajo, retos mensuales, encuentros en vivo y ofertas exclusivas.</p></details>
-      <details><summary>¿Necesito estar tomando un curso para unirme?<i>›</i></summary><p>No, la comunidad está abierta para cualquier persona interesada en el lettering, tome o no un curso.</p></details>
-      <details><summary>¿Cómo me entero cuando abran las inscripciones?<i>›</i></summary><p>Te escribimos directo al correo que nos dejes — solo cuando haya novedades reales.</p></details>
+      <details><summary>¿Tiene algún costo unirme a la comunidad?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>No, el acceso es y será completamente gratuito.</p></details>
+      <details><summary>¿Cuándo abre la comunidad?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Estamos preparando todo — quienes dejen su correo serán las primeras en enterarse.</p></details>
+      <details><summary>¿Qué voy a encontrar ahí?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Un espacio para compartir tu trabajo, retos mensuales, encuentros en vivo y ofertas exclusivas.</p></details>
+      <details><summary>¿Necesito estar tomando un curso para unirme?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>No, la comunidad está abierta para cualquier persona interesada en el lettering, tome o no un curso.</p></details>
+      <details><summary>¿Cómo me entero cuando abran las inscripciones?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Te escribimos directo al correo que nos dejes — solo cuando haya novedades reales.</p></details>
     </div>
   </div>
 </div></section>
 
-<section class="close">
-  <div class="wrap">
-    <div class="box rv">
-     <span class="lab">Encargo a medida</span>
-      <h2>¿Tienes otra idea<br>en <span class="script">mente</span>?</h2>
-      <p>Hagamos una pieza 100% a medida, creada desde cero para ti.</p>
-      <div class="row2"><a href="/encargo-personalizado" class="btn">Crear encargo</a><a href="/contacto" class="line">Correo</a></div>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
     <div class="top">
-      <div class="brand"><p class="motto">Letras<br><b>BONITAS</b><br>y con<br><span class="script">propósito</span>.</p></div>
+      <div class="brand"><p class="motto">Letras<br><b>BONITAS</b><br>y con<br><span class="camellia-motto">propósito</span><span class="motto-period">.</span></p></div>
       <div class="col nav"><h4>Explora</h4><ul><li><a href="/">Inicio</a></li><li><a href="/sobre-mi">Sobre mí</a></li><li><a href="/tienda">Tienda</a></li><li><a href="/aprende">Aprende</a></li><li><a href="/contacto">Contacto</a></li></ul></div>
       <div class="col soc"><h4>Sígueme</h4><div class="sq"><a href="https://web.facebook.com/lifedecoart/" aria-label="Facebook">FB</a><a href="https://www.instagram.com/lifedecoart" aria-label="Instagram">IG</a><a href="https://www.tiktok.com/@lifedecoart" aria-label="TikTok">TT</a><a href="https://www.pinterest.com/lifedecoart/" aria-label="Pinterest">PIN</a></div><ul><li><a href="mailto:hola@lifedecoart.com">hola@lifedecoart.com</a></li><li><a href="tel:+18495390410">+1 849-539-0410</a></li></ul></div>
       <div class="news"><h4>Comunidad</h4><form onsubmit="return false"><input type="email" placeholder="Tu correo" aria-label="Correo"><button>Unirme</button></form></div>
@@ -603,10 +664,81 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const tabsTrack = document.querySelector('.tabs .wrap');
 const tabButtons = [...tabsTrack.querySelectorAll('button')];
+const tabsToggle = document.querySelector('.tabs-toggle');
+const learnOrder = document.querySelector('#learn-order');
+const alphabetic = (a,b) => a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent,'es');
+const price = item => Number((item.querySelector('.price-c')?.firstChild?.textContent || '').replace(/[^\d.]/g,''));
+const byPrice = (a,b) => price(a) - price(b);
+const months = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const itemDate = item => {
+  if (item.dataset.date && Number.isFinite(Date.parse(item.dataset.date))) return Date.parse(item.dataset.date);
+  const post = item.querySelector('.ft span')?.textContent.match(/(\d+) (\w+) (\d{4})/);
+  if (post) return Date.UTC(Number(post[3]),months.indexOf(post[2]),Number(post[1]));
+  const workshop = item.querySelector('.date');
+  if (workshop) {
+    const month = workshop.querySelector('small')?.textContent.trim().slice(-3) || '';
+    return months.indexOf(month) * 31 + Number(workshop.firstChild.textContent);
+  }
+  return NaN;
+};
+const byDate = (direction) => (a,b) => {
+  const left = itemDate(a), right = itemDate(b);
+  if (!Number.isFinite(left)) return Number.isFinite(right) ? 1 : 0;
+  if (!Number.isFinite(right)) return -1;
+  return direction * (left - right);
+};
+const learnSorts = {
+  esenciales: ['.ess > li', [['A–Z',alphabetic],['Z–A',(a,b)=>alphabetic(b,a)]]],
+  cursos: ['.course', [['A–Z',alphabetic],['Precio de menor a mayor',byPrice],['Precio de mayor a menor',(a,b)=>byPrice(b,a)]]],
+  talleres: ['.ws > li', [['Fecha más próxima',byDate(1)],['Precio de menor a mayor',byPrice],['Precio de mayor a menor',(a,b)=>byPrice(b,a)]]],
+  gratis: ['.free > .res', [['Más recientes',byDate(-1)],['A–Z',alphabetic]]],
+  blog: ['.posts > .post', [['Más recientes',byDate(-1)],['Más antiguos',byDate(1)],['A–Z',alphabetic],['Z–A',(a,b)=>alphabetic(b,a)]]],
+  comunidad: ['[data-encuentro]', [['Fecha más próxima',byDate(1)]]],
+};
+for (const entry of Object.values(learnSorts)) {
+  entry[0] = [...document.querySelectorAll('.panel ' + entry[0])];
+}
+const learnSelections = {};
+let activeSortTab = 'esenciales';
+document.addEventListener('lda:learn-catalog',event=>{
+  const tab = {essentials:'esenciales',courses:'cursos',workshops:'talleres',resources:'gratis',posts:'blog'}[event.detail.type];
+  if (!tab) return;
+  learnSorts[tab][0] = event.detail.cards;
+  if (tab === activeSortTab) learnOrder.dispatchEvent(new Event('change'));
+});
+learnOrder.addEventListener('change',()=>{
+  const [original, options] = learnSorts[activeSortTab];
+  const compare = options[learnOrder.selectedIndex - 1]?.[1];
+  const items = compare ? [...original].sort(compare) : original;
+  if (original.length > 1) {
+    const slots = original.map(() => document.createComment(''));
+    const current = [...original[0].parentElement.children].filter(item => original.includes(item));
+    current.forEach((item,index)=>item.replaceWith(slots[index]));
+    slots.forEach((slot,index)=>slot.replaceWith(items[index]));
+  }
+  learnSelections[activeSortTab] = learnOrder.selectedIndex;
+});
+
+const setTabsOpen = open => {
+  tabsToggle.setAttribute('aria-expanded', String(open));
+};
+tabsToggle.addEventListener('click', () => setTabsOpen(tabsToggle.getAttribute('aria-expanded') === 'false'));
+tabsToggle.closest('nav').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && tabsToggle.getAttribute('aria-expanded') === 'true') {
+    setTabsOpen(false);
+    tabsToggle.focus({ preventScroll: true });
+  }
+});
 const show = tab => {
+  const selected = tabButtons.find(button => button.dataset.go === String(tab).toLowerCase()) || tabButtons[0];
+  tab = selected.dataset.go;
+  tabsToggle.querySelector('.mobile-filter-value').textContent = selected.textContent;
+  activeSortTab = tab;
+  learnOrder.replaceChildren(new Option('Predeterminado'), ...learnSorts[tab][1].map(([label])=>new Option(label)));
+  learnOrder.selectedIndex = learnSelections[tab] ?? 0;
+  learnOrder.dispatchEvent(new Event('change', {bubbles:true}));
   document.querySelectorAll('[data-tab]').forEach(element => element.classList.toggle('on', element.dataset.tab === tab));
   tabButtons.forEach(button => button.classList.toggle('on', button.dataset.go === tab));
-  const selected = tabButtons.find(button => button.dataset.go === tab);
   if (selected && tabsTrack.scrollWidth > tabsTrack.clientWidth) {
     const track = tabsTrack.getBoundingClientRect();
     const active = selected.getBoundingClientRect();
@@ -615,37 +747,16 @@ const show = tab => {
   }
   try { history.replaceState(null, '', location.href.split('?')[0] + '?tab=' + tab); } catch {}
 };
-const copyStatus=document.querySelector('.copy-status');
-document.querySelectorAll('.copy-essential').forEach(button=>{
-  const name=button.closest('li').querySelector('h3').textContent;
-  const label='Copiar enlace de '+name;
-  const icon=button.querySelector('use');
-  let reset;
-  button.setAttribute('aria-label',label);
-  button.addEventListener('click',async ()=>{
-    copyStatus.textContent='';
-    try {
-      await navigator.clipboard.writeText('https://lifedecoart.com/aprende?tab=Esenciales');
-    } catch {
-      copyStatus.textContent='No se pudo copiar el enlace.';
-      return;
-    }
-    clearTimeout(reset);
-    button.setAttribute('data-copied','');
-    icon.setAttribute('href','#essential-copied');
-    copyStatus.textContent='Enlace copiado.';
-    reset=setTimeout(()=>{
-      button.removeAttribute('data-copied');
-      icon.setAttribute('href','#essential-copy');
-    },1600);
-  });
-});
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+tabButtons.forEach(button => button.addEventListener('click', () => {
+  show(button.dataset.go);
+  if (tabsToggle.getAttribute('aria-expanded') === 'true') {
+    setTabsOpen(false);
+    tabsToggle.focus({ preventScroll: true });
+  }
+}));
 show(new URLSearchParams(location.search).get('tab')||'esenciales');
 document.querySelectorAll('.qa details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)d.parentElement.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false})}));
 </script>
-<script src="/web-publica/lda-camelia-fijo.js"></script>
-<script src="/web-publica/dda-formularios.js"></script>
-<script src="/web-publica/aprende-cms.js"></script>
-</body>
+<script src="/web-publica/editorial.js"></script><script src="/web-publica/filtros-movil.js"></script>
+<script src="/web-publica/dda-formularios.js"></script><script src="/web-publica/aprende-cms.js"></script></body>
 </html>

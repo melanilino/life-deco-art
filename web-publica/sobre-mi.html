@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="preload" href="/web-publica/fonts/camelia-beauty-latin.otf" as="font" type="font/otf" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Life Deco Art · Sobre mí</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Camelia Beauty';src:url('./fonts/camelia-beauty-latin.otf') format('opentype');font-weight:400;font-display:block}
+@font-face{font-family:'Camelia Beauty';src:url('/web-publica/fonts/camelia-beauty-latin.otf') format('opentype');font-weight:400;font-display:block}
 :root{--ink:#1C1A17;--paper:#FFFFFF;--cream:#F5EFE5;--pink:#F65091;--cyan:#0CC0DF;--muted:#1C1A17;--hair:rgba(28,26,23,.14);
 --sans:'Montserrat',Arial,sans-serif;--script:'Camelia Beauty',cursive}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -274,7 +272,7 @@ header nav a[aria-current]{font-weight:600}
 .philo{background:var(--ink);color:#FFFFFF;padding:150px 0;text-align:center}
 .philo .lab{display:block;color:rgba(255,255,255,.6);margin-bottom:40px}
 .philo p{font:200 clamp(30px,3.6vw,52px)/1.35 var(--sans);letter-spacing:-.025em;max-width:1000px;margin:0 auto}
-.philo .script{color:#FFFFFF;font-size:1.32em;line-height:0}
+.philo em{font-weight:inherit}
 /* 5. lo que dicen */
 .voices{padding:140px 0}
 .voices .head{text-align:center;margin-bottom:80px}
@@ -304,13 +302,10 @@ header nav a[aria-current]{font-weight:600}
 .philo .lab{color:#F5EFE5}
 .story h1 .script,.close h2 .script{color:var(--ink)}
 .close .lab{color:#8B795E}
-.philo .wrap{max-width:1440px}.philo p{max-width:25em}
 @media (min-width:901px){
   .philo .wrap{container-type:inline-size}
-  html body .philo .philo-copy{font-size:min(60px,4cqi);max-width:none}
   .philo-line{display:block;white-space:nowrap}
 }
-.philo .script{font-size:1.5em;vertical-align:-.03em;margin:0 .04em}
 .svc .n{font:400 34px/1 var(--script);letter-spacing:0;color:var(--pink);width:48px}
 
 /* solo dos tamaños en la historia y en qué hago / mi proceso: destacado 30px y texto 16px */
@@ -334,16 +329,23 @@ header nav a[aria-current]{font-weight:600}
 </style>
 <link rel="stylesheet" href="/web-publica/navegacion.css">
 <link rel="stylesheet" href="/web-publica/tipografia.css">
-<script src="/web-publica/contenido.js"></script>
-</head>
+<link rel="preload" href="/web-publica/fonts/montserrat-normal-300-5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web-publica/editorial.css">
+<style>
+html body{--about-section-gap:clamp(46px,7vw,94px)}
+html body .story:has(+ .work){padding-bottom:var(--about-section-gap)}
+html body .story + .work{padding-block:0}
+html body :is(.work + .feat,.philo + .voices){padding-top:var(--about-section-gap)}
+html body .philo .wrap{max-width:1280px}
+html body .philo p.philo-copy{font-size:clamp(30px,7.5vw,44px);max-width:25em}
+@media (min-width:901px){
+  html body .philo p.philo-copy{font-size:min(56px,4.25cqi);max-width:none}
+}
+</style>
+<script src="/web-publica/contenido.js"></script></head>
 <body>
 
-<header id="hd" class="solid">
-  <div class="wrap">
-    <a href="/" class="logo">Life Deco Art</a>
-    <nav><a href="/">Inicio</a><a href="/sobre-mi" aria-current="page">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto">Contacto</a><a href="/encargo-personalizado" class="enc">Crear encargo</a></nav><details class="lda-preview-menu"><summary>Menú</summary><div aria-label="Navegación principal"><a href="/">Inicio</a><a href="/sobre-mi" aria-current="page">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto">Contacto</a><a href="/encargo-personalizado" class="enc">Crear encargo</a></div></details>
-  </div>
-</header>
+<header class="editorial-header"><div class="editorial-wrap"><a class="editorial-logo" href="/">Life Deco Art</a><nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/sobre-mi" aria-current="page">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto">Contacto</a><a href="/?encargo-directo">Crear encargo</a></nav><details><summary aria-label="Menú"><span class="editorial-menu-icon" aria-hidden="true"></span></summary><nav aria-label="Navegación móvil"><a href="/">Inicio</a><a href="/sobre-mi" aria-current="page">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto">Contacto</a><a href="/?encargo-directo">Crear encargo</a></nav></details></div></header>
 
 <section class="story">
   <div class="wrap">
@@ -352,7 +354,7 @@ header nav a[aria-current]{font-weight:600}
     </div>
     <div>
       <span class="lab">Sobre mí</span>
-      <h1 class="big">Soy Melani,<br>me apasionan<br>los <span class="script">detalles.</span></h1>
+      <h1 class="big">Soy Melani,<br>me apasionan<br>los <span class="script" style="--camellia-size:1.40em;--camellia-mobile-size:1.50em;--camellia-align:-.025em">detalles.</span></h1>
       <p class="lead">"Cada encargo es único porque cada historia también lo es."</p>
       <div class="tx">
         <p>Mis manos nunca aprendieron a estar quietas. De niña dibujaba, reciclaba, transformaba, construía. Aprendí a escribir corrido, luego en molde. Y en algún punto entre todo eso, sin manual ni permiso, empecé a mezclarlo. A hacerlo mío.</p>
@@ -370,10 +372,10 @@ header nav a[aria-current]{font-weight:600}
     <div>
       <span class="lab">Qué hago</span>
       <ul class="svc">
-        <li><a href="/servicios/personalizados"><span class="n">1</span><b>Personalizados</b><i>›</i></a></li>
-        <li><a href="/servicios/rotulacion"><span class="n">2</span><b>Rotulación</b><i>›</i></a></li>
-        <li><a href="/servicios/packaging"><span class="n">3</span><b>Packaging</b><i>›</i></a></li>
-        <li><a href="/servicios/souvenirs"><span class="n">4</span><b>Souvenirs</b><i>›</i></a></li>
+        <li><a href="/servicios/personalizados"><span class="n">1</span><b>Personalizados</b><i class="editorial-arrow" aria-hidden="true">›</i></a></li>
+        <li><a href="/servicios/rotulacion"><span class="n">2</span><b>Rotulación</b><i class="editorial-arrow" aria-hidden="true">›</i></a></li>
+        <li><a href="/servicios/packaging"><span class="n">3</span><b>Packaging</b><i class="editorial-arrow" aria-hidden="true">›</i></a></li>
+        <li><a href="/servicios/souvenirs"><span class="n">4</span><b>Souvenirs</b><i class="editorial-arrow" aria-hidden="true">›</i></a></li>
       </ul>
     </div>
     <div class="proc">
@@ -392,9 +394,9 @@ header nav a[aria-current]{font-weight:600}
   <div class="wrap rv">
     <span class="lab">Filosofía</span>
     <p class="philo-copy">
-      <span class="philo-line">Diseñamos <span class="script">experiencias</span> visuales,</span>
-      <span class="philo-line"><span class="script">cuidando</span> cada trazo como parte de una historia</span>
-      <span class="philo-line">que <span class="script">merece</span> ser contada con <span class="script">excelencia.</span></span>
+      <span class="philo-line">Diseñamos <em style="--camellia-size:1.18em;--camellia-mobile-size:1.33em;--camellia-align:-.04em">experiencias</em> visuales,</span>
+      <span class="philo-line"><em style="--camellia-size:1.20em;--camellia-mobile-size:1.35em;--camellia-align:-.05em">cuidando</em> cada trazo como parte de una historia</span>
+      <span class="philo-line">que <em style="--camellia-size:1.24em;--camellia-mobile-size:1.39em;--camellia-align:-.05em">merece</em> ser contada con <em style="--camellia-size:1.20em;--camellia-mobile-size:1.35em;--camellia-align:-.05em">excelencia</em>.</span>
     </p>
   </div>
 </section>
@@ -403,27 +405,16 @@ header nav a[aria-current]{font-weight:600}
   <div class="wrap">
     <div class="head rv"><span class="lab">Lo que dicen</span></div>
     <div class="vgrid">
-      <div class="v rv"><p>"Melani capturó exactamente lo que quería sin que yo supiera cómo explicarlo. La bandeja quedó preciosa y mi mamá lloró cuando la vio."</p><cite class="quote-signature">Carolina Reyes</cite></div>
-      <div class="v rv"><p>"Pedí souvenirs para el lanzamiento de mi negocio y superaron todas mis expectativas. El detalle y el cuidado en cada pieza se nota desde el primer vistazo."</p><cite>Yamil Ortega</cite></div>
-      <div class="v rv"><p>"No sabía que algo tan sencillo como un sombrero con mi nombre podría hacerme sentir tan especial. Es un arte de verdad."</p><cite>Fernanda Peña</cite></div>
+      <div class="v rv"><p>"Melani capturó exactamente lo que quería sin que yo supiera cómo explicarlo. La bandeja quedó preciosa y mi mamá lloró cuando la vio."</p><cite class="quote-signature camellia-signature">Carolina Reyes</cite></div>
+      <div class="v rv"><p>"Pedí souvenirs para el lanzamiento de mi negocio y superaron todas mis expectativas. El detalle y el cuidado en cada pieza se nota desde el primer vistazo."</p><cite class="camellia-signature">Yamil Ortega</cite></div>
+      <div class="v rv"><p>"No sabía que algo tan sencillo como un sombrero con mi nombre podría hacerme sentir tan especial. Es un arte de verdad."</p><cite class="camellia-signature">Fernanda Peña</cite></div>
     </div>
   </div>
 </section>
-<section class="close">
-  <div class="wrap">
-    <div class="box rv">
-     <span class="lab">Encargo a medida</span>
-      <h2>¿Tienes otra idea<br>en <span class="script">mente</span>?</h2>
-      <p>Hagamos una pieza 100% a medida, creada desde cero para ti.</p>
-      <div class="row2"><a href="/encargo-personalizado" class="btn">Crear encargo</a><a href="/contacto" class="line">Correo</a></div>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
     <div class="top">
-      <div class="brand"><p class="motto">Letras<br><b>BONITAS</b><br>y con<br><span class="script">propósito</span>.</p></div>
+      <div class="brand"><p class="motto">Letras<br><b>BONITAS</b><br>y con<br><span class="camellia-motto">propósito</span><span class="motto-period">.</span></p></div>
       <div class="col nav"><h4>Explora</h4><ul><li><a href="/">Inicio</a></li><li><a href="/sobre-mi">Sobre mí</a></li><li><a href="/tienda">Tienda</a></li><li><a href="/aprende">Aprende</a></li><li><a href="/contacto">Contacto</a></li></ul></div>
       <div class="col soc"><h4>Sígueme</h4><div class="sq"><a href="https://web.facebook.com/lifedecoart/" aria-label="Facebook">FB</a><a href="https://www.instagram.com/lifedecoart" aria-label="Instagram">IG</a><a href="https://www.tiktok.com/@lifedecoart" aria-label="TikTok">TT</a><a href="https://www.pinterest.com/lifedecoart/" aria-label="Pinterest">PIN</a></div><ul><li><a href="mailto:hola@lifedecoart.com">hola@lifedecoart.com</a></li><li><a href="tel:+18495390410">+1 849-539-0410</a></li></ul></div>
       <div class="news"><h4>Comunidad</h4><form onsubmit="return false"><input type="email" placeholder="Tu correo" aria-label="Correo"><button>Unirme</button></form></div>
@@ -438,7 +429,6 @@ header nav a[aria-current]{font-weight:600}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
-<script src="/web-publica/lda-camelia-fijo.js"></script>
-<script src="/web-publica/dda-formularios.js"></script>
-</body>
+<script src="/web-publica/editorial.js"></script>
+<script src="/web-publica/dda-formularios.js"></script></body>
 </html>

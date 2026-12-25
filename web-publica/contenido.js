@@ -27,11 +27,47 @@
     return [...merged.entries()].filter(([, item]) => active(item)).map(([id, item]) => ({ ...item, id }));
   };
   window.ldaRichText = async (html, options) => (await cms).sanitizeRichHtml(String(html || ''), options);
+
+  async function updateHomeSpotlight(page) {
+    const sheet = document.querySelector('#aprende .workshop-sheet');
+    if (!sheet) return;
+    const type = page.spotlightDestinationType || 'section';
+    const target = page.spotlightDestinationId;
+    const collections = { course: 'courses', workshop: 'workshops', free: 'resources', blog: 'posts' };
+    const paths = { course: '/aprende/curso', workshop: '/aprende/taller', free: '/aprende/recurso', blog: '/blog' };
+    const section = { course: 'cursos', workshop: 'talleres', free: 'gratis', blog: 'blog', community: 'comunidad' };
+    const item = collections[type] && target ? (await window.ldaEntries(collections[type])).find(entry => String(entry.id) === String(target)) : null;
+    const label = sheet.querySelector('.space-y-6 > p:first-child');
+    const heading = sheet.querySelector('h2');
+    const description = sheet.querySelector('h2 + p');
+    const link = sheet.querySelector('.editorial-cta');
+    const title = item?.name || item?.title || page.spotlightTitle;
+    if (title && title.trim().toLowerCase() !== 'lettering desde cero') heading.textContent = title;
+    if (page.spotlightEyebrow) label.textContent = page.spotlightEyebrow;
+    if (item?.summary || item?.description || item?.desc || item?.excerpt || page.spotlightDescription) {
+      description.textContent = item?.summary || item?.description || item?.desc || item?.excerpt || page.spotlightDescription;
+    }
+    if (item || target) {
+      link.href = item && paths[type] ? paths[type] + '?id=' + encodeURIComponent(item.id) : '/aprende?tab=' + encodeURIComponent(section[type] || String(target || 'talleres').toLowerCase());
+    }
+    if (page.spotlightButtonLabel) link.textContent = page.spotlightButtonLabel;
+    const image = sheet.querySelector('img');
+    const url = item?.imageUrl || page.cursoSpotlightUrl;
+    if (/^https?:\/\//i.test(url || '')) image.src = url;
+    const fields = sheet.querySelectorAll('.border-t > div');
+    const date = item?.date || page.spotlightDate;
+    const modality = item?.modality || page.spotlightModality;
+    if (date && fields[0]) {
+      const parsed = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Intl.DateTimeFormat('es-DO', { dateStyle:'long', timeZone:'UTC' }).format(new Date(date + 'T12:00:00Z')) : date;
+      fields[0].lastElementChild.textContent = parsed;
+    }
+    if (modality && fields[1]) fields[1].lastElementChild.textContent = modality;
+  }
   document.addEventListener('DOMContentLoaded', async () => {
     const pictures = {
-      '/': { '.about img': 'melaniPhotoUrl', '.cmp img:first-child': 'cwCompareBeforeUrl', '.cmp img.after': 'cwCompareAfterUrl',
-        '.services .row:nth-of-type(1) img': 'servPersonalizadosUrl', '.services .row:nth-of-type(2) img': 'servRotulacionUrl',
-        '.services .row:nth-of-type(3) img': 'servPackagingUrl', '.services .row:nth-of-type(4) img': 'servSouvenirsUrl' },
+      '/': { '#sobre-mi img': 'melaniPhotoUrl', '#compare-before img': 'cwCompareBeforeUrl', '[aria-label="Pieza terminada"] img': 'cwCompareAfterUrl',
+        '#servicios [aria-label="Personalizados"] img': 'servPersonalizadosUrl', '#servicios [aria-label="Rotulación"] img': 'servRotulacionUrl',
+        '#servicios [aria-label="Packaging"] img': 'servPackagingUrl', '#servicios [aria-label="Souvenirs"] img': 'servSouvenirsUrl' },
       '/sobre-mi': { '.story img': 'heroImageUrl', '.feat img': 'featuredImageUrl' },
       '/tienda': { '.feat img': 'bannerImageUrl' },
     };
@@ -65,6 +101,7 @@
         if (whatsapp) link.href = 'https://wa.me/' + whatsapp;
         if (global.whatsappFloatingVisible === false) link.hidden = true;
       });
+      if (path === '/') await updateHomeSpotlight(page);
     } catch (error) {
       console.warn('No se pudo actualizar la configuración pública.', error);
     }

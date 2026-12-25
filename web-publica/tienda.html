@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="preload" href="/web-publica/fonts/camelia-beauty-latin.otf" as="font" type="font/otf" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Life Deco Art · Tienda</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Camelia Beauty';src:url('./fonts/camelia-beauty-latin.otf') format('opentype');font-weight:400;font-display:block}
+@font-face{font-family:'Camelia Beauty';src:url('/web-publica/fonts/camelia-beauty-latin.otf') format('opentype');font-weight:400;font-display:block}
 :root{--ink:#1C1A17;--paper:#FFFFFF;--cream:#F5EFE5;--pink:#F65091;--cyan:#0CC0DF;--muted:#1C1A17;--hair:rgba(28,26,23,.14);
 --sans:'Montserrat',Arial,sans-serif;--script:'Camelia Beauty',cursive}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -275,8 +273,8 @@ header nav a[aria-current]{font-weight:600}
 .item .meta{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
 .item .meta h3{margin-top:18px}
 .item .meta p{font-size:14px;color:#1C1A17;margin-top:6px;line-height:1.55}
-.item .add{flex:none;margin-top:18px;width:32px;height:32px;border-radius:50%;border:1px solid var(--ink);background:none;font:300 16px/1 var(--sans);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
-.item .add:hover{background:var(--pink);border-color:var(--pink);color:#FFFFFF}
+.item .add{flex:none;margin-top:18px;width:32px;height:32px;border:0;background:none;color:var(--ink);font:300 16px/1 var(--sans);cursor:pointer;transition:color .3s}
+.item .add:is(:hover,:focus-visible){color:var(--pink)}
 .item .foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid var(--hair)}
 .item .foot .price{margin:0}
 .item .days{font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
@@ -286,6 +284,7 @@ header nav a[aria-current]{font-weight:600}
 .more-btn button:hover{color:var(--pink)}
 /* foto */
 .feat{padding:0 0 140px}
+html body section.cat + section.feat{padding-top:0}
 .feat .ph{aspect-ratio:21/9;overflow:hidden;background:var(--cream)}
 .feat .ph img{width:100%;height:100%;object-fit:cover}
 /* preguntas frecuentes */
@@ -310,7 +309,7 @@ header nav a[aria-current]{font-weight:600}
   .side{position:relative;top:0}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 14px}
   .item .meta p{display:none}.item .add{width:28px;height:28px;font-size:16px}
-  .item .foot{flex-direction:column;gap:8px}
+  .item .foot{flex-direction:column;gap:0}
   .feat,.faq{padding-bottom:90px}.feat .ph{aspect-ratio:4/3}
   .faq .wrap{grid-template-columns:1fr;gap:40px}
   .qa summary{padding:20px 22px;font-size:16px}.qa details p{padding:0 22px 22px;font-size:16px}
@@ -342,20 +341,25 @@ header nav a[aria-current]{font-weight:600}
 </style>
 <link rel="stylesheet" href="/web-publica/navegacion.css">
 <link rel="stylesheet" href="/web-publica/tipografia.css">
-</head>
-<body>
+<link rel="preload" href="/web-publica/fonts/montserrat-normal-300-5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web-publica/editorial.css">
+<link rel="stylesheet" href="/web-publica/filtros-movil.css">
+<style>
+@media (max-width:900px){
+  .cat .item .meta>div{min-width:0}
+  .cat .item .meta h3{min-height:2.6em}
+  .cat .item .meta h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+}
+</style>
+<script src="/web-publica/contenido.js"></script></head>
+<body data-editorial-section="tienda">
 
-<header id="hd" class="solid">
-  <div class="wrap">
-    <a href="/" class="logo">Life Deco Art</a>
-    <nav><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda" aria-current="page">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto">Contacto</a><a href="/encargo-personalizado" class="enc">Crear encargo</a></nav><details class="lda-preview-menu"><summary>Menú</summary><div aria-label="Navegación principal"><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda" aria-current="page">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto">Contacto</a><a href="/encargo-personalizado" class="enc">Crear encargo</a></div></details>
-  </div>
-</header>
+<header class="editorial-header"><div class="editorial-wrap"><a class="editorial-logo" href="/">Life Deco Art</a><nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda" aria-current="page">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto">Contacto</a><a href="/?encargo-directo">Crear encargo</a></nav><details><summary aria-label="Menú"><span class="editorial-menu-icon" aria-hidden="true"></span></summary><nav aria-label="Navegación móvil"><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda" aria-current="page">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto">Contacto</a><a href="/?encargo-directo">Crear encargo</a></nav></details></div></header>
 
 <section class="intro">
   <div class="wrap">
     <span class="lab">El estudio</span>
-    <h1 class="big">Eso que <span class="script">buscas,</span><br>para ti o para alguien más</h1>
+    <h1 class="big">Eso que <span class="script" style="--camellia-size:1.49em;--camellia-mobile-size:1.40em;--camellia-align:-.02em">buscas,</span><br>para ti o para alguien más</h1>
     <p>Diseños listos y encargos a medida: cada pieza se dibuja a mano, trazo&nbsp;a&nbsp;trazo.</p>
   </div>
 </section>
@@ -364,12 +368,14 @@ header nav a[aria-current]{font-weight:600}
   <div class="wrap">
     <aside class="side">
       <span class="lab">Categorías</span>
-      <ul>
-        <li><button class="on">Todos</button></li>
-        <li><button>Digitales<i>›</i></button><ul class="sub"><li><a href="/tienda">Ebooks</a></li><li><a href="/tienda">Plantillas</a></li></ul></li>
-        <li><button>Personalizados<i>›</i></button><ul class="sub"><li><a href="/tienda">Bandejas</a></li><li><a href="/tienda">Bolsos</a></li><li><a href="/tienda">Cajas</a></li><li><a href="/tienda">Carteles</a></li><li><a href="/tienda">Cuadros</a></li><li><a href="/tienda">Llaveros</a></li><li><a href="/tienda">Vineras</a></li></ul></li>
-        <li><button>Ocasión<i>›</i></button><ul class="sub"><li><a href="/tienda">Bebés y Revelación</a></li><li><a href="/tienda">Belleza</a></li><li><a href="/tienda">Bodas</a></li><li><a href="/tienda">Corporativos</a></li><li><a href="/tienda">Cumpleaños</a></li><li><a href="/tienda">Escolares</a></li><li><a href="/tienda">Graduación</a></li><li><a href="/tienda">Madres</a></li><li><a href="/tienda">Navidad</a></li><li><a href="/tienda">Padres</a></li><li><a href="/tienda">Quinceañeras</a></li><li><a href="/tienda">San Valentín</a></li></ul></li>
+      <button class="category-toggle" type="button" aria-expanded="false" aria-controls="shop-categories"><span><small>Categorías</small><span class="mobile-filter-value">Todos</span></span><i class="mobile-filter-arrow" aria-hidden="true"></i></button>
+      <ul id="shop-categories">
+        <li><button class="on" aria-current="true">Todos</button></li>
+        <li><button>Digitales<i class="editorial-arrow" aria-hidden="true">›</i></button><ul class="sub"><li><a href="/tienda">Ebooks</a></li><li><a href="/tienda">Plantillas</a></li></ul></li>
+        <li><button>Personalizados<i class="editorial-arrow" aria-hidden="true">›</i></button><ul class="sub"><li><a href="/tienda">Bandejas</a></li><li><a href="/tienda">Bolsos</a></li><li><a href="/tienda">Cajas</a></li><li><a href="/tienda">Carteles</a></li><li><a href="/tienda">Cuadros</a></li><li><a href="/tienda">Llaveros</a></li><li><a href="/tienda">Vineras</a></li></ul></li>
+        <li><button>Ocasión<i class="editorial-arrow" aria-hidden="true">›</i></button><ul class="sub"><li><a href="/tienda">Bebés y Revelación</a></li><li><a href="/tienda">Belleza</a></li><li><a href="/tienda">Bodas</a></li><li><a href="/tienda">Corporativos</a></li><li><a href="/tienda">Cumpleaños</a></li><li><a href="/tienda">Escolares</a></li><li><a href="/tienda">Graduación</a></li><li><a href="/tienda">Madres</a></li><li><a href="/tienda">Navidad</a></li><li><a href="/tienda">Padres</a></li><li><a href="/tienda">Quinceañeras</a></li><li><a href="/tienda">San Valentín</a></li></ul></li>
       </ul>
+      <div class="mobile-sort" data-select="#ord"></div>
     </aside>
     <div>
       <div class="bar"><label for="ord">Ordenar</label><select id="ord"><option>Entrega más rápida</option><option>Precio, menor a mayor</option><option>Precio, mayor a menor</option><option>Más nuevos</option><option>Alfabético</option></select></div>
@@ -385,6 +391,7 @@ header nav a[aria-current]{font-weight:600}
       <article class="item more"><a class="ph" href="/tienda/producto?id=p9"><img src="https://firebasestorage.googleapis.com/v0/b/lifedecoart-cms.firebasestorage.app/o/content-images%2Fproducts%2F1794540037510_9.webp?alt=media&amp;token=8d958845-e370-4c50-bbda-d866f5beacfe" alt="Caja Recuerdo de Nacimiento" loading="lazy"><span class="lbl">Bestseller</span></a><div class="meta"><div><h3><a href="/tienda/producto?id=p9">Caja Recuerdo de Nacimiento</a></h3><p>Caja de resina en forma de corazón para ecografías y recuerdos.</p></div><button class="add" aria-label="Agregar Caja Recuerdo de Nacimiento">+</button></div><div class="foot"><div class="price">RD$1,870</div><span class="days">7-10 días</span></div></article>
       <article class="item more"><a class="ph" href="/tienda/producto?id=p11"><img src="https://firebasestorage.googleapis.com/v0/b/lifedecoart-cms.firebasestorage.app/o/content-images%2Fproducts%2F1794540000608_11.webp?alt=media&amp;token=c839ea71-b1fa-4ede-8f9a-0867620b5124" alt="Cartel de Propuesta" loading="lazy"></a><div class="meta"><div><h3><a href="/tienda/producto?id=p11">Cartel de Propuesta</a></h3><p>Cartel en lienzo con flores pintadas a mano para inmortalizar el "sí quiero".</p></div><button class="add" aria-label="Agregar Cartel de Propuesta">+</button></div><div class="foot"><div class="price">RD$1,600</div><span class="days">7-10 días</span></div></article>
       </div>
+      <p class="category-empty" hidden>No hay productos en esta selección.</p>
       <div class="more-btn"><button id="more">Ver más</button></div>
     </div>
   </div>
@@ -398,33 +405,22 @@ header nav a[aria-current]{font-weight:600}
   <div class="wrap">
     <div class="rv">
       <span class="lab">Preguntas frecuentes</span>
-      <h2>Todo lo que debes saber antes de <span class="script">comprar</span></h2>
+      <h2>Todo lo que debes saber antes de <span class="script" style="--camellia-size:1.55em;--camellia-mobile-size:1.43em;--camellia-align:-.04em">comprar</span></h2>
       <p class="intro-t">Tiempos, pagos y envíos, resueltos en un vistazo.</p>
     </div>
     <div class="qa rv">
-      <details><summary>¿Cómo sé si mi pieza quedará como la imagino?<i>›</i></summary><p>Antes de crear tu pieza te comparto un boceto digital para tu aprobación, con ajustes incluidos. Solo empiezo a producir una vez que lo apruebas.</p></details>
-      <details><summary>¿Cómo funcionan los envíos?<i>›</i></summary><p>Hacemos entregas a todo el país vía Uber Moto, Vimenpaq o BM Cargo, según tu ubicación.</p></details>
-      <details><summary>¿Qué pasa si necesito mi pedido con urgencia?<i>›</i></summary><p>Escríbeme antes de ordenar: si el tiempo lo permite, puedo priorizar tu pedido con un cargo adicional por urgencia.</p></details>
-      <details><summary>¿Qué pasa si quiero algo que no está en el catálogo?<i>›</i></summary><p>Acepto encargos especiales fuera de catálogo: instalaciones, piezas grandes, colaboraciones. Escríbeme tu idea y lo construimos juntos.</p></details>
-      <details><summary>¿Cuáles son las formas de pago disponibles?<i>›</i></summary><p>Transferencia bancaria: 50% de anticipo para separar tu encargo y el resto al momento de la entrega.</p></details>
+      <details><summary>¿Cómo sé si mi pieza quedará como la imagino?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Antes de crear tu pieza te comparto un boceto digital para tu aprobación, con ajustes incluidos. Solo empiezo a producir una vez que lo apruebas.</p></details>
+      <details><summary>¿Cómo funcionan los envíos?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Hacemos entregas a todo el país vía Uber Moto, Vimenpaq o BM Cargo, según tu ubicación.</p></details>
+      <details><summary>¿Qué pasa si necesito mi pedido con urgencia?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Escríbeme antes de ordenar: si el tiempo lo permite, puedo priorizar tu pedido con un cargo adicional por urgencia.</p></details>
+      <details><summary>¿Qué pasa si quiero algo que no está en el catálogo?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Acepto encargos especiales fuera de catálogo: instalaciones, piezas grandes, colaboraciones. Escríbeme tu idea y lo construimos juntos.</p></details>
+      <details><summary>¿Cuáles son las formas de pago disponibles?<i class="editorial-arrow" aria-hidden="true">›</i></summary><p>Transferencia bancaria: 50% de anticipo para separar tu encargo y el resto al momento de la entrega.</p></details>
     </div>
   </div>
 </section>
-<section class="close">
-  <div class="wrap">
-    <div class="box rv">
-     <span class="lab">Encargo a medida</span>
-      <h2>¿Tienes otra idea<br>en <span class="script">mente</span>?</h2>
-      <p>Hagamos una pieza 100% a medida, creada desde cero para ti.</p>
-      <div class="row2"><a href="/encargo-personalizado" class="btn">Crear encargo</a><a href="/contacto" class="line">Correo</a></div>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
     <div class="top">
-      <div class="brand"><p class="motto">Letras<br><b>BONITAS</b><br>y con<br><span class="script">propósito</span>.</p></div>
+      <div class="brand"><p class="motto">Letras<br><b>BONITAS</b><br>y con<br><span class="camellia-motto">propósito</span><span class="motto-period">.</span></p></div>
       <div class="col nav"><h4>Explora</h4><ul><li><a href="/">Inicio</a></li><li><a href="/sobre-mi">Sobre mí</a></li><li><a href="/tienda">Tienda</a></li><li><a href="/aprende">Aprende</a></li><li><a href="/contacto">Contacto</a></li></ul></div>
       <div class="col soc"><h4>Sígueme</h4><div class="sq"><a href="https://web.facebook.com/lifedecoart/" aria-label="Facebook">FB</a><a href="https://www.instagram.com/lifedecoart" aria-label="Instagram">IG</a><a href="https://www.tiktok.com/@lifedecoart" aria-label="TikTok">TT</a><a href="https://www.pinterest.com/lifedecoart/" aria-label="Pinterest">PIN</a></div><ul><li><a href="mailto:hola@lifedecoart.com">hola@lifedecoart.com</a></li><li><a href="tel:+18495390410">+1 849-539-0410</a></li></ul></div>
       <div class="news"><h4>Comunidad</h4><form onsubmit="return false"><input type="email" placeholder="Tu correo" aria-label="Correo"><button>Unirme</button></form></div>
@@ -434,13 +430,7 @@ header nav a[aria-current]{font-weight:600}
 </footer>
 
 <a class="wa" href="https://wa.me/18495390410" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.4.7 4.7 1.9 6.6L3.4 28.6l6.6-1.8c1.8 1 3.9 1.5 6 1.5 7.2 0 13-5.6 13-12.7S23.2 3 16 3z"/><path class="ph" transform="translate(5.8 5.4) scale(.85)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-document.querySelectorAll('.qa details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.qa details').forEach(o=>{if(o!==d)o.open=false})}));
-</script>
-<script src="/web-publica/lda-camelia-fijo.js"></script>
 <script src="/web-publica/catalogo.js"></script>
-<script src="/web-publica/dda-formularios.js"></script>
-</body>
+<script src="/web-publica/editorial.js"></script><script src="/web-publica/filtros-movil.js"></script>
+<script src="/web-publica/dda-formularios.js"></script></body>
 </html>

@@ -141,6 +141,11 @@
   ],
   "redirects": [
     {
+      "source": "/encargo-personalizado",
+      "destination": "/?encargo-directo=1",
+      "permanent": false
+    },
+    {
       "source": "/Inicio.dc.html",
       "destination": "/",
       "permanent": true
