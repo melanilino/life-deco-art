@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="preload" href="/web-publica/fonts/camelia-beauty-latin.otf" as="font" type="font/otf" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Life Deco Art · Contacto</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Camelia Beauty';src:url('./fonts/camelia-beauty-latin.otf') format('opentype');font-weight:400;font-display:block}
+@font-face{font-family:'Camelia Beauty';src:url('/web-publica/fonts/camelia-beauty-latin.otf') format('opentype');font-weight:400;font-display:block}
 :root{--ink:#1C1A17;--paper:#FFFFFF;--cream:#F5EFE5;--pink:#F65091;--cyan:#0CC0DF;--muted:#1C1A17;--hair:rgba(28,26,23,.14);
 --sans:'Montserrat',Arial,sans-serif;--script:'Camelia Beauty',cursive}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -243,24 +241,26 @@ footer .legal{display:flex;justify-content:space-between;padding-top:24px;font-s
 /* ===== CONTACTO ===== */
 header nav a[aria-current]{font-weight:600}
 .ct{padding:170px 0 140px}
-.ct .wrap{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start}
-.ct .lab{display:block;margin-bottom:30px}
-.ct h1 .script{font-size:1.5em;vertical-align:-.1em;margin-left:.04em;color:#8B795E}
-.ct .side p{font:300 16px/1.7 var(--sans);color:#1C1A17;max-width:440px;margin-top:34px}
-.ct form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 30px;align-items:end}
+.ct .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,7vw,90px);align-items:start;margin-inline:auto}
+.ct .side{text-align:left}
+.ct .lab{display:block;margin-bottom:16px}
+.ct .side p{font:300 16px/1.7 var(--sans);color:var(--ink);max-width:440px;margin:16px 0 0}
+.ct form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .fld{display:flex;flex-direction:column;gap:10px}
 .fld.full{grid-column:1/-1}
-.fld label{font:500 12px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
-.fld input,.fld select,.fld textarea{border:0;border-bottom:1px solid var(--hair);background:none;font:300 16px var(--sans);color:var(--ink);padding:8px 0;border-radius:0}
+.ct .fld label{font:500 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.ct .fld :is(input,select,textarea){border:1px solid #1113;background:#fff;font:400 14px/20px var(--sans);color:var(--ink);padding:14px 16px;width:100%}
 .fld select{cursor:pointer}
 .fld textarea{min-height:110px;resize:vertical}
-.fld input::placeholder,.fld textarea::placeholder{color:#1C1A17}
+.fld input::placeholder,.fld textarea::placeholder{color:#1116}
 .fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
-.ct form .btn{grid-column:1/-1;justify-content:center;border:0;cursor:pointer;margin-top:6px;background:var(--ink)}
-.ct form .btn:is(:hover,:active){background:#8B795E}
-@media (max-width:900px){
-  .ct{padding:110px 0 90px}.ct .wrap{grid-template-columns:1fr;gap:44px}
+.ct form .btn{grid-column:1/-1;justify-self:start;justify-content:center;border:0;cursor:pointer;margin-top:8px;background:var(--ink);color:#fff;height:48px;padding:0 40px;font-weight:600;letter-spacing:.18em}
+.ct form .btn:is(:hover,:active){background:#333}
+.ct form > [data-preview-status]{grid-column:1/-1}
+@media (max-width:900px){.ct .wrap{grid-template-columns:minmax(0,1fr);gap:44px}}
+@media (max-width:639px){
   .ct form{grid-template-columns:minmax(0,1fr)}
+  .ct form .btn{width:100%}
 }
 /* ===== ESCALA ÚNICA: 11 etiqueta · 18 texto · 30 destacado (24 móvil) · ~52 sección · ~80 página ===== */
 .close h2{font-size:clamp(38px,3.6vw,54px);line-height:1.1;letter-spacing:-.035em}
@@ -274,21 +274,17 @@ header nav a[aria-current]{font-weight:600}
 </style>
 <link rel="stylesheet" href="/web-publica/navegacion.css">
 <link rel="stylesheet" href="/web-publica/tipografia.css">
-<script src="/web-publica/contenido.js"></script>
-</head>
+<link rel="preload" href="/web-publica/fonts/montserrat-normal-300-5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web-publica/editorial.css">
+<script src="/web-publica/contenido.js"></script></head>
 <body>
 
-<header id="hd" class="solid">
-  <div class="wrap">
-    <a href="/" class="logo">Life Deco Art</a>
-    <nav><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto" aria-current="page">Contacto</a><a href="/encargo-personalizado" class="enc">Crear encargo</a></nav><details class="lda-preview-menu"><summary>Menú</summary><div aria-label="Navegación principal"><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto" aria-current="page">Contacto</a><a href="/encargo-personalizado" class="enc">Crear encargo</a></div></details>
-  </div>
-</header>
+<header class="editorial-header"><div class="editorial-wrap"><a class="editorial-logo" href="/">Life Deco Art</a><nav aria-label="Navegación principal"><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto" aria-current="page">Contacto</a><a href="/?encargo-directo">Crear encargo</a></nav><details><summary aria-label="Menú"><span class="editorial-menu-icon" aria-hidden="true"></span></summary><nav aria-label="Navegación móvil"><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="/tienda">Tienda</a><a href="/aprende">Aprende</a><a href="/contacto" aria-current="page">Contacto</a><a href="/?encargo-directo">Crear encargo</a></nav></details></div></header>
 
 <section class="ct"><div class="wrap">
   <div class="side">
     <span class="lab">Contacto</span>
-    <h1 class="big">Grandes historias inician con un <span class="script">hola.</span></h1>
+    <h1 class="big">Grandes historias<br>inician con<br><span class="camellia-phrase">un <span class="script" style="--camellia-size:1.51em;--camellia-mobile-size:1.43em;--camellia-align:0em">hola.</span></span></h1>
     <p>Cuéntame qué tienes en mente y te responderé en menos de 48 horas.</p>
   </div>
   <form onsubmit="return false">
@@ -303,7 +299,7 @@ header nav a[aria-current]{font-weight:600}
 <footer>
   <div class="wrap">
     <div class="top">
-      <div class="brand"><p class="motto">Letras<br><b>BONITAS</b><br>y con<br><span class="script">propósito</span>.</p></div>
+      <div class="brand"><p class="motto">Letras<br><b>BONITAS</b><br>y con<br><span class="camellia-motto">propósito</span><span class="motto-period">.</span></p></div>
       <div class="col nav"><h4>Explora</h4><ul><li><a href="/">Inicio</a></li><li><a href="/sobre-mi">Sobre mí</a></li><li><a href="/tienda">Tienda</a></li><li><a href="/aprende">Aprende</a></li><li><a href="/contacto">Contacto</a></li></ul></div>
       <div class="col soc"><h4>Sígueme</h4><div class="sq"><a href="https://web.facebook.com/lifedecoart/" aria-label="Facebook">FB</a><a href="https://www.instagram.com/lifedecoart" aria-label="Instagram">IG</a><a href="https://www.tiktok.com/@lifedecoart" aria-label="TikTok">TT</a><a href="https://www.pinterest.com/lifedecoart/" aria-label="Pinterest">PIN</a></div><ul><li><a href="mailto:hola@lifedecoart.com">hola@lifedecoart.com</a></li><li><a href="tel:+18495390410">+1 849-539-0410</a></li></ul></div>
       <div class="news"><h4>Comunidad</h4><form onsubmit="return false"><input type="email" placeholder="Tu correo" aria-label="Correo"><button>Unirme</button></form></div>
@@ -313,7 +309,6 @@ header nav a[aria-current]{font-weight:600}
 </footer>
 
 <a class="wa" href="https://wa.me/18495390410" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.4.7 4.7 1.9 6.6L3.4 28.6l6.6-1.8c1.8 1 3.9 1.5 6 1.5 7.2 0 13-5.6 13-12.7S23.2 3 16 3z"/><path class="ph" transform="translate(5.8 5.4) scale(.85)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
-<script src="/web-publica/lda-camelia-fijo.js"></script>
-<script src="/web-publica/dda-formularios.js"></script>
-</body>
+<script src="/web-publica/editorial.js"></script>
+<script src="/web-publica/dda-formularios.js"></script></body>
 </html>

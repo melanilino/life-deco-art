@@ -4,7 +4,7 @@
 (function () {
 const F = {
   inicio: '/', sobre: '/sobre-mi', tienda: '/tienda', aprende: '/aprende',
-  contacto: '/contacto', encargo: '/encargo-personalizado', producto: '/tienda/producto',
+  contacto: '/contacto', encargo: '/?encargo-directo#encargo', producto: '/tienda/producto',
   curso: '/aprende/curso', taller: '/aprende/taller', recurso: '/aprende/recurso',
   blog: '/blog', articulo: '/blog'
 };
@@ -59,9 +59,9 @@ const LEGAL = {
 function chrome(current) {
   const nav = [['inicio', 'Inicio'], ['sobre', 'Sobre mí'], ['tienda', 'Tienda'], ['aprende', 'Aprende'], ['contacto', 'Contacto']]
     .map(([k, t]) => `<a href="${u(k)}"${k === current ? ' aria-current="page"' : ''}>${t}</a>`).join('');
-  document.body.insertAdjacentHTML('afterbegin', `<header><div class="wrap"><a href="${u('inicio')}" class="logo">Life Deco Art</a><nav>${nav}<a href="${u('encargo')}" class="enc">Crear encargo</a></nav><details class="lda-preview-menu"><summary>Menú</summary><div aria-label="Navegación principal">${nav}<a href="${u('encargo')}" class="enc">Crear encargo</a></div></details></div></header>`);
+  document.body.insertAdjacentHTML('afterbegin', `<header class="editorial-header"><div class="editorial-wrap"><a href="${u('inicio')}" class="editorial-logo">Life Deco Art</a><nav>${nav}<a href="${u('encargo')}" class="enc">Crear encargo</a></nav><details><summary aria-label="Menú"><span class="editorial-menu-icon" aria-hidden="true"></span></summary><nav aria-label="Navegación móvil">${nav}<a href="${u('encargo')}" class="enc">Crear encargo</a></nav></details></div></header>`);
   document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap"><div class="top">
-    <div class="brand"><p class="motto">Letras<br><b>BONITAS</b><br>y con<br><span class="script">propósito</span>.</p></div>
+    <div class="brand"><p class="motto">Letras<br><b>BONITAS</b><br>y con<br><span class="camellia-motto">propósito</span><span class="motto-period">.</span></p></div>
     <div class="col nav"><h4>Explora</h4><ul><li><a href="${u('inicio')}">Inicio</a></li><li><a href="${u('sobre')}">Sobre mí</a></li><li><a href="${u('tienda')}">Tienda</a></li><li><a href="${u('aprende')}">Aprende</a></li><li><a href="${u('contacto')}">Contacto</a></li></ul></div>
     <div class="col soc"><h4>Sígueme</h4><div class="sq"><a href="https://web.facebook.com/lifedecoart/" aria-label="Facebook">FB</a><a href="https://www.instagram.com/lifedecoart" aria-label="Instagram">IG</a><a href="https://www.tiktok.com/@lifedecoart" aria-label="TikTok">TT</a><a href="https://www.pinterest.com/lifedecoart/" aria-label="Pinterest">PIN</a></div><ul><li><a href="mailto:hola@lifedecoart.com">hola@lifedecoart.com</a></li><li><a href="tel:+18495390410">+1 849-539-0410</a></li></ul></div>
     <div class="news"><h4>Comunidad</h4><form onsubmit="return false"><input type="email" placeholder="Tu correo" aria-label="Correo"><button>Unirme</button></form></div>
@@ -132,8 +132,8 @@ const PAGES = {
           <div class="acts"><a class="btn" data-product-order href="https://wa.me/${catalog.whatsapp}">Pedir por WhatsApp</a><span class="btn off">Comprar — próximamente</span></div>
         </div>
       </div></div></section>
-      <section class="related"><div class="wrap"><div class="top"><div><span class="lab" style="margin-bottom:22px">Sigue mirando</span><h2 class="h2">También te podría <span class="script">gustar</span></h2></div><a class="line" href="${u('tienda')}">Ver tienda</a></div>
-      <div class="items">${rel.map(card).join('')}</div></div></section>
+      <section class="related"><div class="wrap"><div class="top"><div><span class="lab" style="margin-bottom:22px">Sigue mirando</span><h2 class="h2">También te podría <span class="script">gustar</span></h2></div><a class="line shop-link-desktop" href="${u('tienda')}">Ver la tienda</a></div>
+      <div class="items">${rel.map(card).join('')}</div><div class="shop-link-mobile"><a class="line" href="${u('tienda')}">Ver la tienda</a></div></div></section>
       ${close('Encargo a medida', '¿Tienes otra idea<br>en <span class="script">mente</span>?', 'Hagamos una pieza 100% a medida, creada desde cero para ti.', 'Crear encargo', u('encargo'), `<a href="${u('contacto')}" class="line">Correo</a>`)}`);
     document.querySelectorAll('.sw button').forEach(b => b.onclick = () => { document.querySelectorAll('.sw button').forEach(x => x.classList.remove('on')); b.classList.add('on'); });
     document.querySelectorAll('.chips button').forEach(b => b.onclick = () => { b.parentElement.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); });
@@ -194,7 +194,7 @@ const PAGES = {
           <ul class="checks" style="margin-top:34px"><li class="lab" style="margin-bottom:10px;color:var(--gold)">Qué contiene</li>${(r.contains || []).map(x => `<li><b>✓</b>${esc(x)}</li>`).join('')}</ul>
           <div class="blk"><span class="lab">Para quién está pensado</span><p>${esc(r.audience)}</p></div>
           <div class="blk"><span class="lab">Cómo usarla</span><p>${esc(r.usage)}</p></div>
-          ${publicUrl(r.fileUrl || r.fileUrl || r.downloadUrl || r.url) ? `<a class="btn" href="${publicUrl(r.downloadUrl || r.url)}">Descargar gratis</a>` : `<span class="btn off">Descargar gratis</span>`}
+          ${publicUrl(r.fileUrl || r.downloadUrl || r.url) ? `<a class="btn" href="${publicUrl(r.fileUrl || r.downloadUrl || r.url)}" target="_blank" rel="noopener noreferrer">Descargar gratis</a>` : `<span class="btn off">Descargar gratis</span>`}
         </div>
       </div></div></section>
       <section class="sec"><div class="wrap"><div class="next rv"><div><span class="lab">Tu siguiente paso</span><h3>Explora los cursos y talleres</h3><p>Sigue aprendiendo con el contenido disponible en Aprende.</p></div><a class="btn" href="${u('aprende')}">Ir a Aprende</a></div></div></section>`);
@@ -216,7 +216,7 @@ const PAGES = {
     const others = Object.keys(POSTS).filter(x => x !== k).slice(0, 2);
     const body = await window.ldaRichText(p.content);
     main(`<section class="intro"><div class="wrap"><article class="art">
-      <a class="line back" href="${u('blog')}">‹ Volver al blog</a>
+      <a class="line back" href="${u('aprende')}?tab=blog">‹ Volver al blog</a>
       <span class="lab" style="color:var(--cyan)">${esc(p.category || p.cat)}</span><h1>${esc(p.title)}</h1><span class="when">${esc(p.meta)}</span>
       <div class="ph-box cover">Foto</div>
       <p class="dek">${esc(p.summary || p.excerpt || p.dek)}</p><div class="body">${body}</div>

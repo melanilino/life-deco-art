@@ -43,8 +43,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('footer .legal > span:first-child').forEach(element => {
-      if (/^©\s*\d{4}$/.test(element.textContent.trim())) element.textContent = '© ' + new Date().getFullYear();
+    document.querySelectorAll('footer .legal > span:first-child, footer p').forEach(element => {
+      if (/^©\s*\d{4}\b/.test(element.textContent.trim())) element.textContent = element.textContent.replace(/©\s*\d{4}/, '© ' + new Date().getFullYear());
     });
     const contact = document.querySelector('.ct form');
     if (contact) {
@@ -60,7 +60,7 @@
       }, 'Tu mensaje fue enviado para procesamiento.', 'No pudimos enviar el mensaje. Inténtalo nuevamente.');
     }
 
-    document.querySelectorAll('footer .news form, .com form').forEach(form => {
+    document.querySelectorAll('footer .news form, #newsletter-form, .com form').forEach(form => {
       const email = form.querySelector('input[type="email"]');
       if (!email) return;
       const community = form.matches('.com form');
@@ -75,6 +75,31 @@
         consentVersion: 'community-email-v2',
       }), '¡Ya eres parte de la comunidad!', 'No pudimos enviar la solicitud. Inténtalo nuevamente.');
     });
+
+    const inlineOrder = document.querySelector('#custom-order-form');
+    if (inlineOrder) {
+      const confirmation = document.querySelector('#order-confirmation');
+      inlineOrder.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!inlineOrder.reportValidity()) return;
+        const values = new FormData(inlineOrder);
+        const message = [
+          'Hola, quisiera solicitar un encargo a medida.',
+          'Nombre: ' + values.get('order-name'),
+          'Contacto: ' + values.get('order-contact'),
+          'Tipo: ' + values.get('order-type'),
+          'Fecha estimada: ' + (values.get('order-date') || 'Por definir'),
+          'Idea: ' + values.get('order-idea'),
+        ].join('\n');
+        const url = new URL(document.querySelector('a.wa')?.href || 'https://wa.me/18495390410');
+        url.searchParams.set('text', message);
+        window.open(url.href, '_blank', 'noopener,noreferrer');
+        if (confirmation) {
+          confirmation.textContent = 'Completa el envío de tu solicitud en WhatsApp.';
+          confirmation.classList.remove('hidden');
+        }
+      });
+    }
 
     const order = document.querySelector('.en form');
     const summary = document.querySelector('.en #msg');

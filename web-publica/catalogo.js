@@ -79,6 +79,15 @@
     const categoriesList = document.querySelector('.cat .side > ul');
     const sort = document.querySelector('#ord');
     const more = document.querySelector('#more');
+    const toggle = document.querySelector('.category-toggle');
+    const setOpen = open => toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    categoriesList.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus({ preventScroll: true });
+      }
+    });
     grid.replaceChildren(create('p', '', 'Cargando catálogo…'));
     try {
       const { products, categories } = await window.ldaCatalog;
@@ -98,15 +107,25 @@
         if (!list.length) grid.append(create('p', '', 'No hay productos en esta categoría.'));
         more.parentElement.hidden = list.length <= limit;
       }
-      function choose(button, predicate) {
-        categoriesList.querySelectorAll('button.on').forEach(item => item.classList.remove('on'));
+      function choose(button, predicate, label = button.textContent.replace('›', '').trim()) {
+        categoriesList.querySelectorAll('.on,[aria-current]').forEach(item => {
+          item.classList.remove('on');
+          item.removeAttribute('aria-current');
+        });
         button.classList.add('on');
+        button.setAttribute('aria-current', 'true');
+        if (toggle) toggle.querySelector('.mobile-filter-value').textContent = label;
+        if (matchMedia('(max-width:900px)').matches) {
+          setOpen(false);
+          toggle?.focus({ preventScroll: true });
+        }
         filter = predicate;
         limit = 9;
         render();
       }
       const all = create('button', 'on', 'Todos');
       all.type = 'button';
+      all.setAttribute('aria-current', 'true');
       all.addEventListener('click', () => choose(all, () => true));
       const first = create('li');
       first.append(all);
@@ -120,6 +139,13 @@
         const children = Array.isArray(category.subcategories) ? category.subcategories : [];
         if (children.length) {
           button.append(create('i', '', '›'));
+          const heading = create('div', 'mobile-category-heading');
+          const viewAll = create('button', '', 'Ver todo');
+          viewAll.type = 'button';
+          viewAll.setAttribute('aria-label', 'Ver todo de ' + category.name);
+          viewAll.addEventListener('click', () => choose(viewAll, inCategory, category.name));
+          heading.append(create('strong', '', category.name), viewAll);
+          item.append(heading);
           const list = create('ul', 'sub');
           for (const sub of children) {
             const name = typeof sub === 'string' ? sub : sub.name;
@@ -128,7 +154,7 @@
             link.href = '/tienda';
             link.addEventListener('click', event => {
               event.preventDefault();
-              choose(button, product => inCategory(product) && (product.subcategory === name || (sub.id && String(product.subcategoryId) === String(sub.id))));
+              choose(link, product => inCategory(product) && (product.subcategory === name || (sub.id && String(product.subcategoryId) === String(sub.id))), name);
             });
             row.append(link);
             list.append(row);
@@ -148,7 +174,7 @@
   }
 
   async function renderRecent() {
-    const cards = [...document.querySelectorAll('.lda-home .shop a.item')];
+    const cards = [...document.querySelectorAll('#piezas-recientes a.item, .lda-home .shop a.item')];
     if (!cards.length) return;
     try {
       const [{ products }, home] = await Promise.all([window.ldaCatalog, window.ldaPageContent('inicio')]);
