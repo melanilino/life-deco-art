@@ -23,8 +23,8 @@
         await send();
         status.textContent = success;
         form.reset();
-      } catch {
-        status.textContent = failure;
+      } catch (error) {
+        status.textContent = error?.status === 429 ? 'Has enviado varios mensajes. Espera unos minutos antes de intentarlo nuevamente.' : failure;
       } finally {
         submit.disabled = false;
         form.removeAttribute('aria-busy');
@@ -38,7 +38,11 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     });
-    if (!response.ok) throw new Error('Solicitud rechazada');
+    if (!response.ok) {
+      const error = new Error('Solicitud rechazada');
+      error.status = response.status;
+      throw error;
+    }
     return response;
   }
 
@@ -52,9 +56,10 @@
       const email = contact.querySelector('#e');
       const type = contact.querySelector('#t');
       const message = contact.querySelector('#m');
+      const website = contact.querySelector('#contact-website');
       connect(contact, [name, email, message], async () => {
         const response = await post('/api/contact', {
-          name: name.value, email: email.value, type: type.value, message: message.value,
+          name: name.value, email: email.value, type: type.value, message: message.value, website: website?.value || '',
         });
         if (!(await response.json()).ok) throw new Error('Mensaje sin confirmar');
       }, 'Tu mensaje fue enviado para procesamiento.', 'No pudimos enviar el mensaje. Inténtalo nuevamente.');
