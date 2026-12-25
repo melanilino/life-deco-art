@@ -239,15 +239,15 @@ html body[data-editorial-home] #inicio{
   --notebook-spacing:72px;
   min-height:0;
   background-color:#fff;
-  background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--notebook-spacing) - 1px),rgba(12,192,223,.34) calc(var(--notebook-spacing) - 1px) var(--notebook-spacing));
+  background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--notebook-spacing) - 2px),rgba(12,192,223,.23) calc(var(--notebook-spacing) - 2px) var(--notebook-spacing));
 }
 html body[data-editorial-home] #inicio::before{
   content:"";position:absolute;left:var(--notebook-margin);
   top:calc(var(--notebook-spacing)/2);bottom:calc(var(--notebook-spacing)/2);
-  width:2px;background:rgba(246,80,145,.75);pointer-events:none;
+  width:3px;background:rgba(246,80,145,.48);pointer-events:none;
 }
 html body[data-editorial-home] > header{border-bottom-color:#fff}
-html body[data-editorial-home].notebook-header > header{border-bottom-color:rgba(12,192,223,.34)}
+html body[data-editorial-home].notebook-header > header{border-bottom-color:rgba(12,192,223,.23)}
 html body[data-editorial-home] #inicio .notebook-layout{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc(8 * var(--notebook-spacing) * .7));
   align-items:center;gap:48px;
@@ -372,7 +372,7 @@ html body[data-editorial-home] :is(#piezas-recientes,#aprende) .title-emphasis{c
   }
   html body[data-editorial-home] #inicio::before{
     display:block;
-    width:1.5px;
+    width:2.5px;
     top:calc(var(--notebook-spacing)/2);
     bottom:calc(var(--notebook-spacing)/2);
   }
