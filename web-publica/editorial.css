@@ -520,3 +520,6 @@ html body[data-editorial-home] #sobre-mi [aria-label="Retrato del taller"] img{p
 @media(max-width:767px){
   html body[data-editorial-home] #sobre-mi [aria-label="Retrato del taller"]{aspect-ratio:2/3;width:calc(100% + 10px);margin-inline:-5px}
 }
+
+/* El comparador conserva el mismo formato que las imágenes del CMS. */
+html body[data-editorial-home] .process-comparator{aspect-ratio:16/9;max-height:none}

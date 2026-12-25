@@ -63,6 +63,33 @@
     }
     if (modality && fields[1]) fields[1].lastElementChild.textContent = modality;
   }
+  function applyComparisonFraming(image, adjustment) {
+    // Same 16:9 cover geometry and frame-relative offsets as the CMS image editor.
+    const zoom = Math.min(3, Math.max(1, Number(adjustment?.zoom) / 100 || 1));
+    const update = () => {
+      if (!image.naturalWidth || !image.naturalHeight) return;
+      const ratio = image.naturalWidth / image.naturalHeight;
+      const frameRatio = 16 / 9;
+      const width = Math.max(1, ratio / frameRatio) * zoom * 100;
+      const height = Math.max(1, frameRatio / ratio) * zoom * 100;
+      const clampOffset = (value, size) => {
+        const limit = (size - 100) / 2;
+        return Math.max(-limit, Math.min(limit, Number(value) || 0));
+      };
+      Object.assign(image.style, {
+        position: 'absolute',
+        width: `${width}%`,
+        height: `${height}%`,
+        maxWidth: 'none',
+        left: `${50 + clampOffset(adjustment?.x, width)}%`,
+        top: `${50 + clampOffset(adjustment?.y, height)}%`,
+        transform: 'translate(-50%, -50%)',
+      });
+    };
+    image.addEventListener('load', update);
+    if (image.complete) update();
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     const pictures = {
       '/': { '#sobre-mi img': 'melaniPhotoUrl', '#compare-before img': 'cwCompareBeforeUrl', '[aria-label="Pieza terminada"] img': 'cwCompareAfterUrl',
@@ -80,7 +107,11 @@
       ]);
       for (const [selector, key] of Object.entries(pictures[path] || {})) {
         const image = document.querySelector(selector);
-        if (!image || !/^https?:\/\//i.test(page[key] || '')) continue;
+        if (!image) continue;
+        if (key === 'cwCompareBeforeUrl' || key === 'cwCompareAfterUrl') {
+          applyComparisonFraming(image, page.imageAdjustments?.[key]);
+        }
+        if (!/^https?:\/\//i.test(page[key] || '')) continue;
         image.src = page[key];
         if (page.imageAlts?.[key]) image.alt = page.imageAlts[key];
         if (page.imageMeta?.[key]?.srcset) image.srcset = page.imageMeta[key].srcset;
