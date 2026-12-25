@@ -278,13 +278,15 @@ html body[data-editorial-home] [aria-label="10% off primera compra"]{
   background:#0cc0df;color:#fff;border-color:#0cc0df;
 }
 html body[data-editorial-home] #sobre-mi{background-color:#f5efe5}
+html body[data-editorial-home]{--home-section-transition-gap:60px}
 html body[data-editorial-home] #piezas-recientes{background-color:#fee9f1}
+html body[data-editorial-home] #piezas-recientes > .max-w-6xl{padding-block-end:var(--home-section-transition-gap)}
 html body[data-editorial-home] #aprende{
   --workshop-cyan:#0cc0df;
   --workshop-paper:#e5f8fb;
   background:var(--workshop-cyan);
   border:0;
-  padding:60px clamp(20px,4vw,60px);
+  padding:var(--home-section-transition-gap) clamp(20px,4vw,60px);
 }
 html body[data-editorial-home] #aprende > .workshop-sheet{
   position:relative;
@@ -342,7 +344,8 @@ html body[data-editorial-home] #aprende .free-resource a{
 }
 html body[data-editorial-home] #aprende .free-resource a:hover{color:#5b544c}
 @media(max-width:900px){
-  html body[data-editorial-home] #aprende{padding:28px 20px}
+  html body[data-editorial-home]{--home-section-transition-gap:28px}
+  html body[data-editorial-home] #aprende{padding:var(--home-section-transition-gap) 20px}
   html body[data-editorial-home] #aprende > .workshop-sheet{padding:50px 20px 28px;gap:28px}
   html body[data-editorial-home] #aprende .workshop-sheet::before{
     height:23px;
