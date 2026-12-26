@@ -346,11 +346,11 @@ html body section.cat + section.feat{padding-top:0}
 <link rel="stylesheet" href="/web-publica/editorial.css">
 <link rel="stylesheet" href="/web-publica/filtros-movil.css">
 <style>
-@media (max-width:900px){
-  .cat .item .meta>div{min-width:0}
-  .cat .item .meta h3{min-height:2.6em}
-  .cat .item .meta h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-}
+html body .cat .item .meta>div{min-width:0;flex:1}
+html body .cat .item .meta h3{height:3.9em;min-height:3.9em;overflow:hidden;text-wrap:balance}
+html body .cat .item .meta h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+html body .cat .item .meta p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.5;height:4.5em;min-height:4.5em;overflow-wrap:anywhere}
+.more-btn[hidden]{display:none}
 </style>
 <script src="/web-publica/contenido.js"></script></head>
 <body data-editorial-section="tienda">
