@@ -35,8 +35,8 @@
     const template = parent.firstElementChild.cloneNode(true);
     const state = document.createElement('p');
     state.setAttribute('role','status');
-    state.textContent = 'Cargando contenido…';
-    parent.replaceChildren(state);
+    // Replace the initial cards only when the published catalog is available.
+    parent.setAttribute('aria-busy', 'true');
     try {
       const items = await window.ldaEntries(type);
       const cards = items.map(item => {
@@ -50,10 +50,16 @@
         return card;
       });
       if (cards.length) parent.replaceChildren(...cards);
-      else state.textContent = 'Aún no hay contenido disponible.';
+      else {
+        state.textContent = 'Aún no hay contenido disponible.';
+        parent.replaceChildren(state);
+      }
       document.dispatchEvent(new CustomEvent('lda:learn-catalog', { detail: { type, cards } }));
     } catch {
       state.textContent = 'No se pudo cargar este contenido. Recarga la página para volver a intentarlo.';
+      parent.replaceChildren(state);
+    } finally {
+      parent.removeAttribute('aria-busy');
     }
   }
 

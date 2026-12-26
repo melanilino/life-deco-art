@@ -88,7 +88,8 @@
         toggle.focus({ preventScroll: true });
       }
     });
-    grid.replaceChildren(create('p', '', 'Cargando catálogo…'));
+    // Keep the initial catalog visible while the published data is fetched.
+    grid.setAttribute('aria-busy', 'true');
     try {
       const { products, categories } = await window.ldaCatalog;
       let filter = () => true;
@@ -170,6 +171,8 @@
     } catch {
       grid.replaceChildren(create('p', '', 'No se pudo cargar el catálogo. Recarga la página para volver a intentarlo.'));
       more.parentElement.hidden = true;
+    } finally {
+      grid.removeAttribute('aria-busy');
     }
   }
 
