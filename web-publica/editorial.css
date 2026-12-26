@@ -240,7 +240,7 @@ html body[data-editorial-home] #inicio{
   min-height:0;
   background-color:#fff;
   background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--notebook-spacing) - 2px),rgba(12,192,223,.23) calc(var(--notebook-spacing) - 2px) var(--notebook-spacing));
-  background-size:100% calc(100% - 2px);
+  background-size:100% calc(100% - 8px);
   background-repeat:no-repeat;
 }
 html body[data-editorial-home] #inicio::before{
@@ -277,7 +277,7 @@ html body[data-editorial-home] #inicio .notebook-photo{
   grid-column:2;
 }
 html body[data-editorial-home] [aria-label="10% off primera compra"]{
-  background:#0cc0df;color:#fff;border-color:#0cc0df;
+  background:#0cc0df;color:#fff;border-color:#0cc0df;border-top:0;
 }
 html body[data-editorial-home] #sobre-mi{background-color:#f5efe5}
 html body[data-editorial-home]{--home-section-transition-gap:60px;--home-content-gutter:48px}
