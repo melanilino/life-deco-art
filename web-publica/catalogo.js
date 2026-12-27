@@ -139,7 +139,9 @@
         const inCategory = product => product.category === category.name || String(product.categoryId) === String(category.id);
         const children = Array.isArray(category.subcategories) ? category.subcategories : [];
         if (children.length) {
-          button.append(create('i', '', '›'));
+          const arrow = create('i', 'editorial-arrow', '›');
+          arrow.setAttribute('aria-hidden', 'true');
+          button.append(arrow);
           const heading = create('div', 'mobile-category-heading');
           const viewAll = create('button', '', 'Ver todo');
           viewAll.type = 'button';

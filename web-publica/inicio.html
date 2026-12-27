@@ -23,7 +23,24 @@
         try {
           await document.fonts.ready;
           await new Promise(resolve => requestAnimationFrame(resolve));
-          section.scrollIntoView({ behavior: 'instant', block: 'start' });
+          const alignOrder = () => {
+            const header = document.querySelector('header');
+            const headerHeight = header?.getBoundingClientRect().height || 81;
+            window.scrollTo({top:section.getBoundingClientRect().top + window.scrollY - headerHeight + 3,behavior:'instant'});
+          };
+          alignOrder();
+          // Keep the initial destination aligned while fonts and CMS content settle.
+          // Release it as soon as the visitor starts interacting with the page.
+          let observer;
+          const stopAligning = () => {
+            observer?.disconnect();
+            window.removeEventListener('load',alignOrder);
+            ['pointerdown','touchstart','wheel','keydown'].forEach(type=>window.removeEventListener(type,stopAligning));
+          };
+          observer = new ResizeObserver(alignOrder);
+          observer.observe(document.querySelector('main') || document.body);
+          window.addEventListener('load',alignOrder,{once:true});
+          ['pointerdown','touchstart','wheel','keydown'].forEach(type=>window.addEventListener(type,stopAligning,{passive:true,once:true}));
           orderEntryUrl.searchParams.delete('encargo-directo');
           orderEntryUrl.hash = 'encargo';
           history.replaceState(history.state, '', orderEntryUrl);
@@ -448,7 +465,7 @@
             id="compare-divider"
             class="pointer-events-none absolute top-0 bottom-0 w-px bg-brandWhite"
             style="left: 50%;"
-          ></div>
+          ><span class="compare-handle" aria-hidden="true"><i></i><i></i></span></div>
 
           <input
             id="compare-range"
@@ -470,9 +487,7 @@
          ========================================================= -->
     <section id="testimonio" class="w-full bg-brandBlack text-brandWhite">
       <div class="max-w-5xl mx-auto px-6 sm:px-10 py-24 sm:py-28 text-center space-y-8">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-brandWhite/70">
-          Testimonio
-        </p>
+        <div class="testimonial-dots" role="img" aria-label="Testimonio"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div>
         <blockquote class="shared-title text-brandWhite" style="color: #FFFFFF;">
           «La bandeja quedó preciosa, mi mamá lloró al verla».
         </blockquote>
@@ -908,9 +923,39 @@
       }
 
       if (slider) {
+        const comparator = slider.closest('.process-comparator');
+        let animationFrame = null;
+        let observer;
+        function stopDemo() {
+          observer?.disconnect();
+          if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
         slider.addEventListener('input', function (e) {
+          stopDemo();
           updateCompare(e.target.value);
         });
+        slider.addEventListener('pointerdown', stopDemo, {once:true});
+        slider.addEventListener('keydown', stopDemo, {once:true});
+        slider.addEventListener('focus', stopDemo, {once:true});
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+          observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            let start;
+            function demonstrate(time) {
+              if (start === undefined) start = time;
+              const progress = Math.min(1,(time-start)/1800);
+              updateCompare(50 + 8 * Math.sin(progress * Math.PI * 2));
+              if (progress < 1) animationFrame = requestAnimationFrame(demonstrate);
+              else { updateCompare(50); animationFrame = null; }
+            }
+            animationFrame = requestAnimationFrame(demonstrate);
+          }, {threshold:0.5});
+          observer.observe(comparator);
+          reducedMotion.addEventListener('change', event => { if(event.matches) stopDemo(); });
+        }
       }
 
     })();

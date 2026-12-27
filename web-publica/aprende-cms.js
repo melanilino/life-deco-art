@@ -67,7 +67,12 @@
     setText(card,'h3',item.name);
     setText(card,'.lab',[item.level,item.modality].filter(Boolean).join(' · '));
     setText(card,'p',description(item));
-    setText(card,'.price-c',item.price);
+    const price = card.querySelector('.price-c');
+    if (price) {
+      const units = price.querySelector('small');
+      price.replaceChildren(document.createTextNode(String(item.price ?? '').replace(/(?:\s*(?:\/\s*|por\s+)persona\s*)+$/i,'')));
+      if (units) price.append(units);
+    }
     setLink(card,'.row3 a',route('/aprende/curso',item));
     image(card,item);
   });
@@ -92,7 +97,7 @@
     const price = card.querySelector('.price-c');
     if (price) {
       const units = price.querySelector('small');
-      price.replaceChildren(document.createTextNode(String(item.price || '').replace(/\s*\/\s*persona\s*$/i,'')));
+      price.replaceChildren(document.createTextNode(String(item.price || '').replace(/(?:\s*(?:\/\s*|por\s+)persona\s*)+$/i,'')));
       if (units) price.append(units);
     }
     setLink(card,'.side-r a',route('/aprende/taller',item));
