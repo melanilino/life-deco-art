@@ -262,6 +262,7 @@ header nav a[aria-current]{font-weight:600}
 .tabs button.on{color:var(--cyan);font-weight:600}
 .tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:calc(22px - var(--lda-underline-gap));border-bottom:1px solid var(--cyan)}
 .tabs button:focus-visible{outline:1px solid currentColor;outline-offset:-2px}
+@media(min-width:901px){html body .tabs #learn-tabs button:not(.on){color:var(--ink)}}
 .panel{--panel-bottom-space:140px;padding:80px 0 var(--panel-bottom-space)}
 .learn-banner{height:clamp(560px,36vw,680px);background:var(--cream)}
 .learn-banners{margin-bottom:clamp(48px,7vw,110px)}
@@ -572,7 +573,7 @@ header nav a[aria-current]{font-weight:600}
         <div class="card community-challenge"><span class="lab">Reto de este mes</span><h3>"Tu nombre en 3 estilos"</h3><p>Practica el ejercicio y comparte tu resultado respondiendo el correo del reto — lo compartimos con toda la comunidad.</p></div>
         <div class="card" data-encuentro><span class="lab">Próximo encuentro en vivo</span><h3>Sesión de preguntas y práctica</h3><p>Una vez al mes, por videollamada — el enlace llega por correo a quienes están en la comunidad.</p></div>
       </div>
-      <form onsubmit="return false">
+      <form id="comunidad-inscripcion" onsubmit="return false">
         <span class="lab">Suscríbete gratis</span>
         <div class="fld"><label for="cn">Tu nombre</label><input id="cn" type="text"></div>
         <div class="fld"><label for="ca">Tu apellido (opcional)</label><input id="ca" type="text"></div>
@@ -651,6 +652,7 @@ header nav a[aria-current]{font-weight:600}
   </div>
 </div></section>
 
+<section class="editorial-closing-section"><div class="wrap"><div data-tab="esenciales"><div class="next learn-quote"><div><span class="lab">Materiales y herramientas</span><h2>Pon tus materiales en <span class="script">práctica</span></h2><p>Explora las plantillas, guías y ejercicios gratuitos para seguir aprendiendo.</p></div><a class="btn" href="/aprende?tab=gratis#learn-catalog-gratis">Ver recursos gratuitos</a></div></div><div data-tab="cursos"><div class="next learn-quote"><div><span class="lab">Aprende lettering</span><h2>Encuentra tu próximo <span class="script">curso</span></h2><p>Empieza desde cero o perfecciona tu técnica, a tu ritmo.</p></div><a class="btn" href="/aprende?tab=cursos#learn-catalog-cursos">Explorar cursos</a></div></div><div data-tab="talleres"><div class="next learn-quote"><div><span class="lab">Aprende haciendo</span><h2>Practica y aprende en <span class="script">compañía</span></h2><p>Descubre las próximas sesiones prácticas en grupos pequeños.</p></div><a class="btn" href="/aprende?tab=talleres#learn-catalog-talleres">Ver talleres</a></div></div><div data-tab="gratis"><div class="next learn-quote"><div><span class="lab">Sigue aprendiendo</span><h2>Da el siguiente <span class="script">paso</span></h2><p>Complementa tus ejercicios con los cursos de lettering.</p></div><a class="btn" href="/aprende?tab=cursos#learn-catalog-cursos">Explorar cursos</a></div></div><div data-tab="blog"><div class="next learn-quote"><div><span class="lab">Ideas y consejos</span><h2>Más inspiración en tu <span class="script">bandeja</span></h2><p>Únete a la comunidad para seguir aprendiendo y participar en los retos.</p></div><a class="btn" href="/aprende?tab=comunidad#comunidad-inscripcion">Unirme a la comunidad</a></div></div><div data-tab="comunidad"><div class="next learn-quote"><div><span class="lab">Comunidad</span><h2>Sigue aprendiendo en <span class="script">comunidad</span></h2><p>Comparte tu trabajo, participa en los retos mensuales y entérate primero de encuentros y ofertas.</p></div><a class="btn" href="/aprende?tab=comunidad#comunidad-inscripcion">Unirme a la comunidad</a></div></div></div></section>
 <footer>
   <div class="wrap">
     <div class="top">
@@ -787,7 +789,7 @@ const show = tab => {
     if (active.left < track.left) tabsTrack.scrollLeft += active.left - track.left - 20;
     if (active.right > track.right) tabsTrack.scrollLeft += active.right - track.right + 20;
   }
-  try { history.replaceState(null, '', location.href.split('?')[0] + '?tab=' + tab); } catch {}
+  try { history.replaceState(null, '', location.pathname + '?tab=' + tab); } catch {}
 };
 tabButtons.forEach(button => button.addEventListener('click', () => {
   show(button.dataset.go);
@@ -796,7 +798,24 @@ tabButtons.forEach(button => button.addEventListener('click', () => {
     tabsToggle.focus({ preventScroll: true });
   }
 }));
-show(new URLSearchParams(location.search).get('tab')||'esenciales');
+const initialTab = new URLSearchParams(location.search).get('tab') || 'esenciales';
+const initialAnchor = location.hash.slice(1);
+const closingTargets = { 'learn-catalog-gratis':'gratis', 'learn-catalog-cursos':'cursos', 'learn-catalog-talleres':'talleres', 'comunidad-inscripcion':'comunidad' };
+function reachClosingTarget(id) {
+  const tab = closingTargets[id];
+  if (!tab) return;
+  show(tab);
+  const destination = document.getElementById(id);
+  if (!destination) return;
+  history.replaceState(null,'',location.pathname+'?tab='+tab+'#'+id);
+  destination.scrollIntoView({block:'start',behavior:'instant'});
+}
+show(initialTab);
+document.querySelectorAll('.learn-quote .btn').forEach(link=>link.addEventListener('click',event=>{
+  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault(); reachClosingTarget(new URL(link.href).hash.slice(1));
+}));
+if(closingTargets[initialAnchor])requestAnimationFrame(()=>reachClosingTarget(initialAnchor));
 document.querySelectorAll('.qa details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)d.parentElement.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false})}));
 </script>
 <script src="/web-publica/editorial.js"></script><script src="/web-publica/filtros-movil.js"></script>

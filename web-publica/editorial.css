@@ -243,7 +243,7 @@ html body[data-editorial-home] #inicio{
   --notebook-spacing:72px;
   min-height:0;
   background-color:#fff;
-  background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--notebook-spacing) - var(--notebook-rule-width)),var(--notebook-rule-color) calc(var(--notebook-spacing) - var(--notebook-rule-width)) var(--notebook-spacing));
+  background-image:repeating-linear-gradient(to bottom,var(--notebook-rule-color) 0 var(--notebook-rule-width),transparent var(--notebook-rule-width) var(--notebook-spacing));
   background-size:100% calc(100% - 8px);
   background-repeat:no-repeat;
 }
@@ -253,11 +253,6 @@ html body[data-editorial-home] #inicio::before{
   width:3px;background:rgba(246,80,145,.48);pointer-events:none;
 }
 html body[data-editorial-home] > header{border-bottom:0;padding-bottom:1px}
-html body[data-editorial-home] > header::after{
-  content:"";position:absolute;inset:auto 0 0;height:var(--notebook-rule-width);
-  background-color:#fff;pointer-events:none;
-}
-html body[data-editorial-home].notebook-header > header::after{background-color:var(--notebook-rule-color)}
 html body[data-editorial-home] #inicio .notebook-layout{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc(8 * var(--notebook-spacing) * .7));
   align-items:center;gap:48px;
@@ -500,6 +495,7 @@ html body :is(header nav,#mobile-menu) a[aria-current]{font-weight:700!important
   html body:not([data-editorial-home]) .tabs{top:72px}
 }
 #encargo{scroll-margin-top:82px}
+html body[data-editorial-home] #encargo{scroll-margin-top:78px}
 body:not([data-editorial-home]) #encargo {padding:clamp(52px,8vw,100px) 20px;border-top:1px solid #1112;background:#fff;color:#111}
 body:not([data-editorial-home]) #encargo>div{max-width:780px;margin:auto}
 body:not([data-editorial-home]) #encargo .text-center{text-align:center;margin-bottom:36px}
@@ -536,3 +532,93 @@ html body[data-editorial-home] #sobre-mi [aria-label="Retrato del taller"] img{p
 
 /* El comparador conserva el mismo formato que las imágenes del CMS. */
 html body[data-editorial-home] .process-comparator{aspect-ratio:16/9;max-height:none}
+
+/* A pointer indicates a card has an available primary destination. */
+#servicios article:has(h3 a[href]),
+.svc > li:has(a[href]),
+#grid article.item:has(h3 a[href]),
+.ess > li:has(a.view-essential[href]:not([aria-disabled="true"])),
+.courses > .course:has(.row3 a[href]:not([aria-disabled="true"])),
+.ws > li:has(.side-r a[href]:not([aria-disabled="true"])),
+.free > .res:has(.acts2 a.line[href]:not([aria-disabled="true"])),
+.workshop-sheet:has(a.editorial-cta[href]),
+.free-resource:has(a[href]),
+.next:has(a.btn[href]){cursor:pointer}
+
+/* Service detail emphasis follows the gold editorial palette. */
+html body[data-page="servicio"] :is(#app h1 .script,#app h2 .script,#app .types .n){color:#8b795e!important}
+
+/* Compact service quotation, using the same layout as course closing cards. */
+html body[data-page="servicio"] .service-quote{background:var(--cream);color:var(--ink)}
+html body[data-page="servicio"] .service-quote .lab{color:#8b795e}
+html body[data-page="servicio"] .service-quote h2{font-size:30px!important;font-weight:200!important;line-height:1.2!important}
+html body[data-page="servicio"] .service-quote .btn{background:var(--ink);color:#fff}
+html body[data-page="servicio"] .service-quote .btn:is(:hover,:active,:focus-visible){background:#8b795e;color:#fff}
+@media(max-width:900px){html body[data-page="servicio"] .service-quote h2{font-size:24px!important}}
+
+/* Shop closing card uses the same compact geometry as service quotations. */
+html body .shop-quote{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:60px 64px;background:#f65091;color:#fff}
+html body .shop-quote .lab{display:block;color:#fff;margin-bottom:18px}
+html body .shop-quote h2{font-size:30px!important;font-weight:200!important;line-height:1.2!important}
+html body .shop-quote h2 .script{color:#fff!important}
+html body .shop-quote p{margin-top:8px;opacity:.9}
+html body .shop-quote .btn{background:#fff;color:var(--ink)}
+html body .shop-quote .btn:is(:hover,:focus-visible,:active){background:var(--ink);color:#fff}
+@media(max-width:900px){
+  html body .shop-quote{grid-template-columns:minmax(0,1fr);gap:26px;padding:36px clamp(16px,7vw,28px)}
+  html body .shop-quote h2{font-size:24px!important}
+  html body .shop-quote .lab{margin-bottom:12px}
+  html body .shop-quote p{line-height:1.35}
+}
+
+/* Selected comparison handle: white circle with black chevrons. */
+.process-comparator .compare-handle{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  display:flex;justify-content:center;align-items:center;gap:7px;width:38px;height:38px;
+  border-radius:50%!important;background:#fff;color:#111;box-shadow:0 1px 7px #0002;
+}
+.process-comparator .compare-handle i{width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(135deg)}
+.process-comparator .compare-handle i+i{transform:rotate(-45deg)}
+.process-comparator:focus-within .compare-handle{outline:2px solid #111;outline-offset:3px}
+
+/* Compact closing cards on the main editorial pages. */
+html body .editorial-closing-section{padding-bottom:clamp(46px,7vw,94px)}
+html body :is(.about-quote,.learn-quote){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:60px 64px}
+html body :is(.about-quote,.learn-quote) .lab{display:block;margin-bottom:18px}
+html body :is(.about-quote,.learn-quote) h2{font-size:30px!important;font-weight:200!important;line-height:1.2!important}
+html body :is(.about-quote,.learn-quote) p{margin-top:8px;opacity:.9}
+html body .about-quote{background:var(--cream);color:var(--ink)}
+html body .about-quote :is(.lab,h2 .script){color:#8b795e!important}
+html body .about-quote .btn{background:var(--ink);color:#fff}
+html body .about-quote .btn:is(:hover,:focus-visible){background:#8b795e;color:#fff}
+html body .learn-quote{background:#0cc0df;color:#fff}
+html body .learn-quote :is(.lab,h2 .script){color:#fff!important}
+html body .learn-quote .btn{background:#fff;color:var(--ink)}
+html body .learn-quote .btn:is(:hover,:focus-visible){background:var(--ink);color:#fff}
+:is(#comunidad-inscripcion,#learn-catalog-gratis,#learn-catalog-cursos,#learn-catalog-talleres){scroll-margin-top:150px}
+/* The listing banners share the same dimensions. */
+html body[data-editorial-section="tienda"] .feat .ph,
+html body[data-editorial-section="aprende"] .learn-banner{height:clamp(560px,36vw,680px);aspect-ratio:auto}
+html body[data-editorial-section="aprende"] .ess > li:not([hidden]):not(:has(~ li:not([hidden]))){border-bottom-color:transparent}
+@media(max-width:900px){
+  html body :is(.about-quote,.learn-quote){grid-template-columns:minmax(0,1fr);gap:26px;padding:36px clamp(16px,7vw,28px)}
+  html body :is(.about-quote,.learn-quote) .lab{margin-bottom:12px}
+  html body :is(.about-quote,.learn-quote) h2{font-size:24px!important}
+  html body :is(.about-quote,.learn-quote) p{line-height:1.35}
+  html body[data-editorial-section="tienda"] .feat .ph,
+  html body[data-editorial-section="aprende"] .learn-banner{height:clamp(300px,50vw,450px)}
+}
+
+/* Three understated dots introduce the testimonial. */
+html body #testimonio .testimonial-dots{display:flex;justify-content:center;align-items:center;gap:7px;min-height:18px}
+html body #testimonio .testimonial-dots i{display:block;width:5px;height:5px;border-radius:50%!important;background:#8b795e}
+
+/* Keep the whitespace between content, closing cards and footer consistent. */
+html body:not([data-editorial-home]){--editorial-section-gap:clamp(46px,7vw,94px)}
+html body:is([data-editorial-section="tienda"],[data-editorial-section="aprende"]) .faq{padding-bottom:var(--editorial-section-gap)}
+html body[data-editorial-section="tienda"] .feat{padding-bottom:var(--editorial-section-gap)}
+html body[data-editorial-section="aprende"] .learn-banners{margin-bottom:var(--editorial-section-gap)}
+html body .editorial-closing-section{padding-block:0 var(--editorial-section-gap)}
+html body .voices:has(+ .editorial-closing-section){padding-bottom:var(--editorial-section-gap)}
+html body #app > section:has(+ section > .wrap > .next){padding-bottom:var(--editorial-section-gap)!important}
+html body #app > section:has(> .wrap > .next){padding-block:0 var(--editorial-section-gap)}
