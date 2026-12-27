@@ -11,6 +11,8 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char =>
 function emailOf(value) {
   const email = clean(value, 255).toLowerCase();
   if (email.length > 254 || !/^[^\s@<>,;:"\\()[\]]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/i.test(email)) return '';
+  const [local, domain] = email.split('@');
+  if (local.length > 64 || local.startsWith('.') || local.endsWith('.') || local.includes('..') || domain.split('.').some(label => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label))) return '';
   return email;
 }
 

@@ -8,6 +8,7 @@ const { backupPage } = require('../marketing/backup.cjs');
 const {randomUUID}=require('node:crypto');
 const {auditAction}=require('../marketing/audit.cjs');
 const {reindexStep}=require('../marketing/query-index.cjs');
+const signupGuard = require('../marketing/signup-guard.cjs');
 
 const site = 'https://lifedecoart.com';
 const unsubscribePattern = /^[a-f0-9]{64}\.[a-f0-9]{64}$/;
@@ -197,6 +198,13 @@ module.exports = async function handler(req, res) {
       return res.end(Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7','base64'));
     }
     if (action === 'test-unsubscribe') return publicPage(res, 'Correo de prueba', '<p>En los envíos reales, este enlace cancela la suscripción del destinatario.</p>');
+    if (action === 'subscribe-challenge') {
+      if (req.method !== 'POST' || req.headers.origin !== site) return res.status(403).end();
+      const email = core.emailOf(req.body?.email);
+      const ip = req.headers['x-forwarded-for']?.split(',')[0].trim();
+      if (!email || !ip) return res.status(400).json({ error: 'Escribe un correo válido.' });
+      return res.json(signupGuard.issue(secret, ip, email));
+    }
     if (action === 'subscribe') {
       if (req.method !== 'POST') return res.status(405).end();
       if (req.headers.origin !== site) return res.status(403).end();
@@ -206,13 +214,14 @@ module.exports = async function handler(req, res) {
       if (!signup) return res.status(400).json({ error: 'Escribe un correo válido y acepta recibir comunicaciones.' });
       const ip = req.headers['x-forwarded-for'];
       if (typeof ip !== 'string' || !ip.length) return res.status(503).end();
-      const rateId = core.digest(secret, `rate:${ip.split(',')[0].trim()}`);
+      const address = ip.split(',')[0].trim();
+      const rateId = core.digest(secret, `rate:${address}`);
       const now = Date.now();
-      const rate = await db.update(`marketingRate/${rateId}`, entry => {
-        if (!entry || entry.expiresAt <= now) return { count: 1, expiresAt: now + 3600000 };
-        return entry.count >= 10 ? null : { ...entry, count: entry.count + 1 };
-      });
+      const nonce = signupGuard.verify(secret, address, signup.email, body.token, body.answer, now);
+      if (!nonce) return res.status(400).json({ error: 'Resuelve correctamente la verificación e inténtalo nuevamente.' });
+      const rate = await db.update(`marketingRate/${rateId}`, entry => signupGuard.consume(entry, nonce, now));
       if (!rate) return res.status(429).json({ error: 'Espera un momento antes de volver a intentar.' });
+      if (!await signupGuard.mailDomain(signup.email)) return res.status(400).json({ error: 'El dominio del correo no admite correo electrónico.' });
       const day = new Date(now).toISOString().slice(0, 10);
       const daily = await db.update('marketingRate/daily', entry => {
         if (!entry || entry.day !== day) return { day, count: 1 };
