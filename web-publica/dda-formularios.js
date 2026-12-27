@@ -24,7 +24,7 @@
         status.textContent = success;
         form.reset();
       } catch (error) {
-        status.textContent = error?.status === 429 ? 'Has enviado varios mensajes. Espera unos minutos antes de intentarlo nuevamente.' : failure;
+        status.textContent = error?.status === 429 ? 'Has enviado varios mensajes. Espera unos minutos antes de intentarlo nuevamente.' : error?.status === 400 ? 'Revisa los datos y la verificación e inténtalo nuevamente.' : error?.cancelled ? 'Verificación cancelada. Puedes volver a intentarlo.' : failure;
       } finally {
         submit.disabled = false;
         form.removeAttribute('aria-busy');
@@ -44,6 +44,34 @@
       throw error;
     }
     return response;
+  }
+
+  function askChallenge(question) {
+    return new Promise((resolve, reject) => {
+      const dialog = document.createElement('dialog');
+      dialog.style.cssText = 'max-width:min(90vw,360px);padding:24px;border:1px solid #111;background:white;color:#111;font:inherit;';
+      const form = document.createElement('form');
+      form.method = 'dialog';
+      const label = document.createElement('label');
+      label.textContent = 'Verificación de seguridad. ' + question;
+      const input = document.createElement('input');
+      input.type = 'text'; input.inputMode = 'numeric'; input.pattern = '[0-9]{1,2}'; input.required = true;
+      input.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:10px;border:1px solid #aaa;';
+      label.append(input);
+      const confirm = document.createElement('button');
+      confirm.type = 'submit'; confirm.textContent = 'Continuar'; confirm.value = 'continue';
+      const cancel = document.createElement('button');
+      cancel.type = 'button'; cancel.textContent = 'Cancelar'; cancel.style.marginLeft = '12px';
+      cancel.addEventListener('click', () => dialog.close());
+      form.append(label, confirm, cancel); dialog.append(form); document.body.append(dialog);
+      dialog.addEventListener('close', () => {
+        const accepted = dialog.returnValue === 'continue';
+        dialog.remove();
+        if (accepted) resolve(input.value);
+        else reject(Object.assign(new Error('Verificación cancelada'), { cancelled: true }));
+      }, { once: true });
+      dialog.showModal(); input.focus();
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -69,8 +97,13 @@
       const email = form.querySelector('input[type="email"]');
       if (!email) return;
       const community = form.matches('.com form');
-      connect(form, [email], () => post('/api/marketing?action=subscribe', {
-        email: email.value,
+      connect(form, [email], async () => {
+        const address = email.value;
+        const response = await post('/api/marketing?action=subscribe-challenge', { email: address });
+        const challenge = await response.json();
+        const answer = await askChallenge(challenge.question);
+        return post('/api/marketing?action=subscribe', {
+        email: address, token: challenge.token, answer,
         source: community ? 'community' : 'footer',
         ...(community ? {
           name: form.querySelector('#cn').value.trim(),
@@ -78,7 +111,8 @@
         } : {}),
         consent: true,
         consentVersion: 'community-email-v2',
-      }), '¡Ya eres parte de la comunidad!', 'No pudimos enviar la solicitud. Inténtalo nuevamente.');
+        });
+      }, '¡Ya eres parte de la comunidad!', 'No pudimos enviar la solicitud. Inténtalo nuevamente.');
     });
 
     const inlineOrder = document.querySelector('#custom-order-form');

@@ -5,6 +5,7 @@ const actions=new Set(['internal','backup','automations','flow-wait-test-status'
 actions.add('prepare-queries');
 actions.add('recovery-import');
 actions.add('draft');actions.add('publish');
+actions.add('subscribe-challenge');
 const auditAction=value=>actions.has(value)?value:'unknown';
 function mutationReceipt(path,previous,next,version,context,id=randomUUID()){
  if(!/^[\w-]+\/[\w-]{1,128}$/.test(path)||!collections.has(path.split('/')[0]))throw Error('Ruta de escritura de Marketing no válida.');
